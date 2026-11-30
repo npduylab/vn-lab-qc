@@ -1,6 +1,7 @@
 # 🔬 VN-Lab-QC — Hệ Sinh Thái Nguồn Mở Quản Lý Nội Kiểm Chất Lượng Xét Nghiệm Đa Nền Tảng
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-teal.svg)](LICENSE)
+[![GitHub Pages](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-success.svg)](https://npduylab.github.io/vn-lab-qc/)
 [![Platform](https://img.shields.io/badge/Platforms-Excel%20%7C%20Web%20%7C%20Python%20%7C%20R%20%7C%20AI%20Agent-004aad.svg)](https://github.com/npduylab/vn-lab-qc)
 [![Author](https://img.shields.io/badge/Author-CN.%20Nguy%E1%BB%85n%20Ph%C3%BAc%20Duy%20(NPDuyLab)-0a2540.svg)](https://npduylab.com)
 
@@ -54,15 +55,19 @@ vn-lab-qc/
 ## 🚀 Hướng Dẫn Sử Dụng Nhanh
 
 ### 1. Sử dụng Bản Excel Chuẩn Công thức (`.xlsx`)
-- Tải trực tiếp file [`excel/VN-Lab-QC-Standard-v1.xlsx`](excel/VN-Lab-QC-Standard-v1.xlsx) và mở trên Microsoft Excel, LibreOffice hoặc tải lên Google Sheets.
+- **Tải trực tiếp:** [Tải File Excel Mẫu VN-Lab-QC-Standard-v1.xlsx](https://github.com/npduylab/vn-lab-qc/raw/main/excel/VN-Lab-QC-Standard-v1.xlsx) (hoặc qua trang Web App [https://npduylab.github.io/vn-lab-qc/VN-Lab-QC-Standard-v1.xlsx](https://npduylab.github.io/vn-lab-qc/VN-Lab-QC-Standard-v1.xlsx)) và mở trên Microsoft Excel, LibreOffice hoặc Google Sheets.
 - File gồm 3 Sheet chuyên biệt:
   1. `1_Nhat_Ky_IQC_Westgard`: Nhập kết quả hằng ngày, tự động tính Z-score, Six Sigma, phát hiện lỗi `1-3s`, `2-2s`, `R-4s`, `4-1s`, `10x` và vẽ biểu đồ Levey-Jennings.
   2. `2_Thiet_Lap_Mean_SD_Grubbs`: Tính Mean/SD ban đầu từ 20 ngày và tự động lọc điểm ngoại lai bằng kiểm định Grubbs.
   3. `3_Nhat_Ky_CAPA_ISO15189`: Biểu mẫu ghi chép hành động khắc phục và phòng ngừa sự cố nội kiểm.
 
-### 2. Sử dụng Bản Web App (Offline-First HTML5/JS)
-- Mở trực tiếp file [`web/index.html`](web/index.html) trên bất kỳ trình duyệt nào (hoặc truy cập qua GitHub Pages / công cụ trực tuyến tại [https://npduylab.com](https://npduylab.com)).
-- Mọi dữ liệu nội kiểm của phòng xét nghiệm được lưu cục bộ trên trình duyệt (`localStorage`), đảm bảo bảo mật tuyệt đối dữ liệu y tế, hỗ trợ xuất CSV và in báo cáo A4.
+### 2. Sử dụng Bản Web App (Trải nghiệm Online 1-Click trên GitHub Pages)
+- **Truy cập trực tiếp tại:** 🌐 **[https://npduylab.github.io/vn-lab-qc/](https://npduylab.github.io/vn-lab-qc/)** (hoặc mở file cục bộ [`web/index.html`](web/index.html) hay [`docs/index.html`](docs/index.html)).
+- **Đặc điểm nổi bật:**
+  - Hoạt động 100% Offline-first (lưu cục bộ trên trình duyệt qua `localStorage`), không tải dữ liệu bệnh nhân lên bất kỳ server nào.
+  - Vẽ biểu đồ Levey-Jennings SVG độ phân giải cao thời gian thực.
+  - Tự động bắt lỗi Westgard, tính Six Sigma và kiểm định ngoại lai Grubbs (20 ngày).
+  - Hỗ trợ xuất dữ liệu ra file `.csv` và in báo cáo chuẩn A4 lưu hồ sơ phòng xét nghiệm.
 
 ### 3. Chạy Động cơ Phân tích bằng Python
 ```bash

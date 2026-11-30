@@ -6,6 +6,12 @@
   <title>VN-Lab-QC | Phần mềm Nội kiểm Chất lượng Xét nghiệm Mở (Levey-Jennings & Westgard Sigma)</title>
   <meta name="description" content="Phần mềm mã nguồn mở quản lý nội kiểm chất lượng xét nghiệm y học (IQC): Vẽ biểu đồ Levey-Jennings, kiểm tra quy tắc Westgard cổ điển & đa mức, tính Six Sigma và kiểm định ngoại lai Grubbs. Phát triển bởi CN. Nguyễn Phúc Duy (NPDuyLab)." />
   <meta name="author" content="CN. Nguyễn Phúc Duy - NPDuyLab (https://npduylab.com)" />
+  <meta property="og:title" content="VN-Lab-QC | Phần mềm Nội kiểm Chất lượng Xét nghiệm Mở (Levey-Jennings & Westgard Sigma)" />
+  <meta property="og:description" content="Hệ thống Quản lý Nội kiểm Xét nghiệm (IQC) Đa nền tảng miễn phí 100%: Biểu đồ Levey-Jennings SVG, Westgard Sigma Rules, Kiểm định ngoại lai Grubbs và Sổ CAPA ISO 15189." />
+  <meta property="og:url" content="https://npduylab.github.io/vn-lab-qc/" />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://npduylab.github.io/vn-lab-qc/" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2572516842767283" crossorigin="anonymous"></script>
   <style>
     :root {
       --navy: #0a2540;
@@ -285,10 +291,12 @@
       </div>
     </div>
     <div class="header-actions">
-      <button class="btn btn-primary" onclick="loadSample30Days()">🔄 Nạp dữ liệu mẫu 30 ngày</button>
+      <a class="btn btn-primary" href="VN-Lab-QC-Standard-v1.xlsx" download="VN-Lab-QC-Standard-v1.xlsx">📊 Tải Excel Mẫu (.xlsx)</a>
+      <button class="btn btn-outline" onclick="loadSample30Days()">🔄 Nạp mẫu 30 ngày</button>
       <button class="btn btn-outline" onclick="exportCSV()">📥 Xuất CSV</button>
-      <button class="btn btn-outline" onclick="window.print()">🖨️ In Báo cáo ISO 15189</button>
+      <button class="btn btn-outline" onclick="window.print()">🖨️ In Báo cáo A4</button>
       <a class="btn btn-outline" href="https://github.com/npduylab/vn-lab-qc" target="_blank" rel="noopener">⭐ GitHub Repo</a>
+      <a class="btn btn-outline" href="https://npduylab.com" target="_blank" rel="noopener">🌐 NPDuyLab.com</a>
     </div>
   </div>
 </header>
@@ -407,11 +415,28 @@
 </main>
 
 <footer>
+  <div style="max-width: 960px; margin: 0 auto 1.5rem auto; padding: 1.25rem; background: var(--blue-light); border: 1px solid #bfdbfe; border-radius: 12px; text-align: left;">
+    <div style="font-size: 0.82rem; font-weight: 800; color: var(--blue); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.4rem;">
+      🛡️ Hệ Sinh Thái Y Khoa & Quản Lý Chất Lượng Xét Nghiệm NPDuyLab
+    </div>
+    <div style="font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 0.6rem;">
+      Bạn cần hỗ trợ Thẩm định Phương pháp Xét nghiệm, Xây dựng Quy trình ISO 15189 hoặc Đặt lịch Xét nghiệm?
+    </div>
+    <p style="font-size: 0.88rem; color: var(--gray-600); margin-bottom: 1rem; line-height: 1.6;">
+      Dự án <strong>VN-Lab-QC</strong> được phát triển bởi <strong>CN. Nguyễn Phúc Duy</strong> (Cử nhân Xét nghiệm Y học – Trường Đại học Y Dược Cần Thơ) nhằm cung cấp giải pháp chuyển đổi số miễn phí, minh bạch và chính xác cho các phòng xét nghiệm tại Việt Nam.
+    </p>
+    <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+      <a class="btn btn-blue" href="https://npduylab.com/dich-vu-xet-nghiem-tai-nha-can-tho" target="_blank" rel="noopener">🧪 Đặt lịch Xét nghiệm Cần Thơ</a>
+      <a class="btn btn-primary" href="https://npduylab.com/lien-he" target="_blank" rel="noopener">📊 Đăng ký Tư vấn NCKH & Thống kê Y sinh</a>
+      <a class="btn btn-gray" href="https://npduylab.com/cong-cu-tinh" target="_blank" rel="noopener">🧮 13+ Công cụ Tính Xét nghiệm Online</a>
+      <a class="btn btn-gray" href="https://npduylab.com/category/xet-nghiem/chat-luong-xet-nghiem/tai-lieu-va-ho-so" target="_blank" rel="noopener">📥 Tải Hồ sơ QC ISO 15189 / 2429</a>
+    </div>
+  </div>
   <p>
     Dự án Nguồn mở <strong>VN-Lab-QC v1.0</strong> (MIT License) • Kiến tạo bởi <strong>CN. Nguyễn Phúc Duy</strong> (<a href="https://npduylab.com" target="_blank" rel="noopener">https://npduylab.com</a>) — Trường Đại học Y Dược Cần Thơ.
   </p>
-  <p style="margin-top:0.35rem;">
-    Hệ sinh thái 13+ Công cụ Tính Xét nghiệm Y học, Thống kê Y sinh & Quản lý Chất lượng Phòng xét nghiệm ISO 15189 / QĐ 2429.
+  <p style="margin-top:0.35rem; font-size: 0.82rem; color: var(--gray-600);">
+    Mọi dữ liệu nội kiểm được lưu trữ an toàn trên thiết bị của bạn (Offline-First). Phần mềm hỗ trợ theo dõi theo chuẩn ISO 15189:2022, CLSI C24-Ed4 và QĐ 2429/QĐ-BYT.
   </p>
 </footer>
 
