@@ -633,7 +633,187 @@
     }
     footer a { color: var(--blue); text-decoration: none; font-weight: 600; }
     footer a:hover { text-decoration: underline; }
+  
+    /* Data Scenario & Management Toolbar */
+    .data-mgmt-bar {
+      background: #fff;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 8px rgba(10,37,64,0.04);
+    }
+    .scenario-select-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--navy);
+      flex-wrap: wrap;
+    }
+    .scenario-dropdown {
+      padding: 0.45rem 0.85rem;
+      border: 1.5px solid var(--blue);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: #fff;
+      cursor: pointer;
+      outline: none;
+      transition: all 0.2s;
+    }
+    .scenario-dropdown:focus {
+      box-shadow: 0 0 0 3px rgba(0,74,173,0.15);
+    }
+    .data-mgmt-buttons {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-danger-outline {
+      border: 1.5px solid var(--red);
+      color: var(--red);
+      background: #fff;
+      font-weight: 600;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+    .btn-danger-outline:hover {
+      background: var(--red-bg);
+    }
+
+    /* Scenario Callout */
+    .scenario-callout {
+      background: var(--blue-light);
+      border-left: 4px solid var(--blue);
+      border-radius: 8px;
+      padding: 0.85rem 1.25rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      color: var(--navy);
+    }
+    .scenario-callout.warning {
+      background: var(--amber-bg);
+      border-left-color: var(--amber);
+      color: #78350f;
+    }
+    .scenario-callout.danger {
+      background: var(--red-bg);
+      border-left-color: var(--red);
+      color: #7f1d1d;
+    }
+    .scenario-callout.success {
+      background: var(--green-bg);
+      border-left-color: var(--green);
+      color: #064e3b;
+    }
+    .scenario-icon {
+      font-size: 1.3rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    /* QC Logbook Quality KPI Header */
+    .logbook-kpi-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .log-kpi-card {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      padding: 0.65rem 0.9rem;
+      text-align: center;
+    }
+    .log-kpi-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--gray-600);
+      margin-bottom: 0.2rem;
+    }
+    .log-kpi-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .log-kpi-val.green { color: var(--green); }
+    .log-kpi-val.amber { color: var(--amber); }
+    .log-kpi-val.red { color: var(--red); }
+
+    /* QC Log Filter Tabs */
+    .log-filter-group {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .log-filter-btn {
+      padding: 0.3rem 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--gray-200);
+      background: #fff;
+      color: var(--gray-700);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .log-filter-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+    .log-filter-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+
+    /* Editable CAPA cell */
+    .capa-edit-input {
+      width: 100%;
+      padding: 0.25rem 0.5rem;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      background: transparent;
+      color: var(--gray-800);
+      transition: all 0.2s;
+    }
+    .capa-edit-input:hover {
+      border-color: var(--gray-200);
+      background: #fff;
+    }
+    .capa-edit-input:focus {
+      border-color: var(--blue);
+      background: #fff;
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(0,74,173,0.1);
+    }
+
   </style>
+  <!-- SheetJS (XLSX) for Excel Import & Export -->
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 </head>
 <body>
 
@@ -712,6 +892,35 @@
       <a class="btn btn-amber" style="font-size:0.78rem; padding:0.35rem 0.75rem;" href="VN-Lab-QC-CBC-Hematology-v1.xlsx" download>📕 Tải Excel CBC</a>
     </div>
   </div>
+
+    <!-- Data Management & Scenarios Toolbar -->
+  <div class="data-mgmt-bar no-print">
+    <div class="scenario-select-wrap">
+      <label for="selScenario">🎯 Kịch Bản Mô Phỏng QC (ISO 15189):</label>
+      <select id="selScenario" class="scenario-dropdown" onchange="applyScenario(this.value)">
+        <option value="stable">🟢 1. Hệ Thống Ổn Định (Đạt Chuẩn ISO 15189 - 100% Pass)</option>
+        <option value="random_error" selected>🔴 2. Lỗi Ngẫu Nhiên (Random Error: Vi phạm 1-3s, R-4s)</option>
+        <option value="trend">🟡 3. Độ Trôi Dạt Xu Hướng (Systematic Trend / Drift: 7-T)</option>
+        <option value="shift">🟠 4. Dịch Chuyển Hệ Thống (Systematic Shift: 10x, 4-1s)</option>
+        <option value="multi_rule">🟣 5. Lỗi Đa Mức CLSI C24 (Multi-Rule: 2-2s, 2of3-2s)</option>
+      </select>
+    </div>
+    <div class="data-mgmt-buttons">
+      <button class="btn btn-outline-dark" onclick="triggerExcelImport()">📤 Nhập Bằng Excel</button>
+      <button class="btn btn-green" onclick="exportExcelTemplate()">📥 Xuất File Excel Mẫu</button>
+      <button class="btn btn-danger-outline" onclick="openClearDataModal()">🗑️ Xóa Tất Cả (Làm Sạch)</button>
+    </div>
+  </div>
+
+  <!-- Scenario Explanation Callout -->
+  <div id="scenarioCallout" class="scenario-callout warning no-print">
+    <div class="scenario-icon" id="scenarioIcon">🔴</div>
+    <div id="scenarioText">
+      <strong>Kịch bản 2 — Lỗi Ngẫu Nhiên (Random Error):</strong> Phát hiện vi phạm quy tắc <code>1-3s</code> tại Ngày 10 và <code>R-4s</code> tại Ngày 21. Nguyên nhân phổ biến: Bọt khí trong kim hút, mẫu QC bị đông vón hạt vi thể hoặc dao động điện áp quang học. Khắc phục: Pha lại ống QC mới, rửa sạch kim hút và đo lại.
+    </div>
+  </div>
+
+  <input type="file" id="excelFileInput" accept=".xlsx,.xls,.csv" style="display:none;" onchange="handleExcelImport(event)" />
 
   <!-- Metric Summary Cards -->
   <div class="metrics-grid">
@@ -979,10 +1188,37 @@
       <div class="panel-title">
         📋 Nhật Ký Kết Quả & Sổ Đánh Giá Quy Tắc Westgard (ISO 15189)
       </div>
-      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+        <div class="log-filter-group no-print">
+          <button class="log-filter-btn active" id="btnFilterAll" onclick="setLogFilter('all')">Tất Cả (<span id="cntAll">30</span>)</button>
+          <button class="log-filter-btn" id="btnFilterPass" onclick="setLogFilter('pass')">🟢 Đạt (<span id="cntPass">26</span>)</button>
+          <button class="log-filter-btn" id="btnFilterWarn" onclick="setLogFilter('warn')">🟡 Cảnh Báo (<span id="cntWarn">1</span>)</button>
+          <button class="log-filter-btn" id="btnFilterReject" onclick="setLogFilter('reject')">🔴 Vi Phạm (<span id="cntReject">3</span>)</button>
+        </div>
         <button class="btn btn-green" onclick="openAddDayModal()">➕ Thêm Ngày Mới</button>
-        <button class="btn btn-blue" onclick="window.print()">🖨️ In Báo Cáo</button>
-        <button class="btn btn-amber" onclick="exportWordDocument()">📄 Xuất File Word (.docx)</button>
+        <button class="btn btn-outline-dark" onclick="exportQCLogbookExcel()">📥 Xuất Sổ Excel</button>
+        <button class="btn btn-blue" onclick="window.print()">🖨️ In Sổ Nhật Ký (A4)</button>
+        <button class="btn btn-amber" onclick="exportWordDocument()">📄 Xuất File Word</button>
+      </div>
+    </div>
+
+    <!-- Quality KPI Summary Bar -->
+    <div class="logbook-kpi-bar no-print">
+      <div class="log-kpi-card">
+        <div class="log-kpi-title">Tổng Ngày Đã Ghi</div>
+        <div class="log-kpi-val" id="kpiTotalDays">30</div>
+      </div>
+      <div class="log-kpi-card">
+        <div class="log-kpi-title">Tỷ Lệ Đạt (Pass)</div>
+        <div class="log-kpi-val green" id="kpiPassRate">86.7%</div>
+      </div>
+      <div class="log-kpi-card">
+        <div class="log-kpi-title">Cảnh Báo (1-2s)</div>
+        <div class="log-kpi-val amber" id="kpiWarnCount">1</div>
+      </div>
+      <div class="log-kpi-card">
+        <div class="log-kpi-title">Từ Chối Lô (Reject)</div>
+        <div class="log-kpi-val red" id="kpiRejectCount">3</div>
       </div>
     </div>
     <table class="qc-table" id="qcTable">
@@ -1013,6 +1249,34 @@
     </div>
   </div>
 </main>
+
+
+<!-- Modal: Xác Nhận Xóa Dữ Liệu -->
+<div class="modal-overlay" id="clearDataModal">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div class="modal-title" style="color:var(--red);">⚠️ Xác Nhận Làm Sạch Toàn Bộ Dữ Liệu</div>
+      <button class="modal-close" onclick="closeClearDataModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <p style="font-size:0.95rem; color:var(--gray-800); margin-bottom:0.85rem; font-weight:600;">
+        Bạn có chắc chắn muốn xóa sạch toàn bộ kết quả đo của cả 31 ngày để bắt đầu tháng nội kiểm mới không?
+      </p>
+      <div style="background:var(--red-bg); padding:0.85rem 1rem; border-radius:8px; border-left:4px solid var(--red); font-size:0.85rem; color:#7f1d1d; line-height:1.5;">
+        <strong>Hành động này sẽ:</strong>
+        <ul style="margin-left:1.25rem; margin-top:0.35rem;">
+          <li>Đặt lại tất cả kết quả nồng độ Mức 1, Mức 2 và Mức 3 về ô trống.</li>
+          <li>Xóa sạch các ghi nhận cảnh báo và hành động CAPA.</li>
+          <li>Giữ nguyên thông số thiết bị (Target Mean, SD, TEa%) sẵn sàng cho chu kỳ mới.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeClearDataModal()">Hủy Bỏ</button>
+      <button class="btn btn-danger" onclick="executeClearAllData()">🗑️ Đồng Ý Xóa Tất Cả</button>
+    </div>
+  </div>
+</div>
 
 <!-- Modal: Thêm Ngày Mới -->
 <div class="modal-overlay" id="addDayModal">
@@ -1201,7 +1465,8 @@
       document.getElementById("cfgMeanL3").value = 18.00;
       document.getElementById("cfgMeanL3Sd").value = 0.35;
       document.getElementById("cfgTEa").value = 7.0;
-      qcData = JSON.parse(JSON.stringify(CBC_SAMPLE));
+      const scenCBC = (SCENARIOS.cbc && SCENARIOS.cbc[currentScenarioKey]) || SCENARIOS.cbc.random_error;
+      qcData = JSON.parse(JSON.stringify(scenCBC.data));
     } else {
       document.getElementById("cfgTestName").value = "Glucose Sinh hóa";
       document.getElementById("cfgUnit").value = "mmol/L";
@@ -1220,16 +1485,602 @@
       document.getElementById("cfgMeanL2").value = 14.20;
       document.getElementById("cfgSdL2").value = 0.30;
       document.getElementById("cfgTEa").value = 10.0;
-      qcData = JSON.parse(JSON.stringify(CHEM_SAMPLE));
+      const scenChem = (SCENARIOS.chem && SCENARIOS.chem[currentScenarioKey]) || SCENARIOS.chem.random_error;
+      qcData = JSON.parse(JSON.stringify(scenChem.data));
     }
     recalculate();
   }
 
+  
+  // ===================================================================
+  // CÁC KỊCH BẢN DỮ LIỆU MÔ PHỎNG QC CHUẨN ISO 15189 & CLSI C24
+  // ===================================================================
+  const SCENARIOS = {
+    chem: {
+      stable: {
+        title: "🟢 1. Hệ Thống Ổn Định (Đạt Chuẩn ISO 15189)",
+        icon: "🟢",
+        badgeCls: "success",
+        desc: "<strong>Kịch bản 1 — Hệ Thống Ổn Định (In-Control):</strong> Toàn bộ 30 ngày kết quả đo dao động ngẫu nhiên xung quanh đường Mean trong phạm vi ±1.5SD, hệ số biến thiên CV% < 2.0%. Không có vi phạm bất kỳ quy tắc Westgard nào. Phòng xét nghiệm đủ điều kiện trả kết quả an toàn 100%.",
+        data: [
+          { day: 1, date: "2026-11-01", l1: 5.51, l2: 14.18, capa: "Đủ điều kiện trả kết quả xét nghiệm." },
+          { day: 2, date: "2026-11-02", l1: 5.48, l2: 14.22, capa: "Đủ điều kiện trả kết quả xét nghiệm." },
+          { day: 3, date: "2026-11-03", l1: 5.53, l2: 14.15, capa: "Đủ điều kiện trả kết quả xét nghiệm." },
+          { day: 4, date: "2026-11-04", l1: 5.49, l2: 14.25, capa: "Đủ điều kiện trả kết quả xét nghiệm." },
+          { day: 5, date: "2026-11-05", l1: 5.52, l2: 14.19, capa: "Đủ điều kiện trả kết quả xét nghiệm." },
+          { day: 6, date: "2026-11-06", l1: 5.47, l2: 14.24, capa: "Đủ điều kiện trả kết quả xét nghiệm." },
+          { day: 7, date: "2026-11-07", l1: 5.54, l2: 14.16, capa: "Đủ điều kiện trả kết quả xét nghiệm." },
+          { day: 8, date: "2026-11-08", l1: 5.50, l2: 14.21, capa: "Đủ điều kiện trả kết quả xét nghiệm." },
+          { day: 9, date: "2026-11-09", l1: 5.48, l2: 14.26, capa: "Đủ điều kiện trả kết quả xét nghiệm." },
+          { day: 10, date: "2026-11-10", l1: 5.52, l2: 14.18, capa: "Đủ điều kiện trả kết quả xét nghiệm." },
+          { day: 11, date: "2026-11-11", l1: 5.51, l2: 14.20, capa: "Đủ điều kiện trả kết quả xét nghiệm." },
+          { day: 12, date: "2026-11-12", l1: 5.49, l2: 14.23, capa: "Đủ điều kiện trả kết quả xét nghiệm." },
+          { day: 13, date: "2026-11-13", l1: 5.53, l2: 14.17, capa: "Đủ điều kiện trả kết quả xét nghiệm." },
+          { day: 14, date: "2026-11-14", l1: 5.50, l2: 14.22, capa: "Đủ điều kiện trả kết quả xét nghiệm." },
+          { day: 15, date: "2026-11-15", l1: 5.48, l2: 14.25, capa: "Đủ điều kiện trả kết quả xét nghiệm." },
+          { day: 16, date: "2026-11-16", l1: 5.52, l2: 14.19, capa: "Đủ điều kiện trả kết quả xét nghiệm." },
+          { day: 17, date: "2026-11-17", l1: 5.51, l2: 14.21, capa: "Đủ điều kiện trả kết quả xét nghiệm." },
+          { day: 18, date: "2026-11-18", l1: 5.49, l2: 14.24, capa: "Đủ điều kiện trả kết quả xét nghiệm." },
+          { day: 19, date: "2026-11-19", l1: 5.54, l2: 14.16, capa: "Đủ điều kiện trả kết quả xét nghiệm." },
+          { day: 20, date: "2026-11-20", l1: 5.50, l2: 14.22, capa: "Đủ điều kiện trả kết quả xét nghiệm." },
+          { day: 21, date: "2026-11-21", l1: 5.52, l2: 14.18, capa: "Đủ điều kiện trả kết quả xét nghiệm." },
+          { day: 22, date: "2026-11-22", l1: 5.48, l2: 14.25, capa: "Đủ điều kiện trả kết quả xét nghiệm." },
+          { day: 23, date: "2026-11-23", l1: 5.53, l2: 14.19, capa: "Đủ điều kiện trả kết quả xét nghiệm." },
+          { day: 24, date: "2026-11-24", l1: 5.51, l2: 14.23, capa: "Đủ điều kiện trả kết quả xét nghiệm." },
+          { day: 25, date: "2026-11-25", l1: 5.49, l2: 14.20, capa: "Đủ điều kiện trả kết quả xét nghiệm." },
+          { day: 26, date: "2026-11-26", l1: 5.52, l2: 14.24, capa: "Đủ điều kiện trả kết quả xét nghiệm." },
+          { day: 27, date: "2026-11-27", l1: 5.50, l2: 14.17, capa: "Đủ điều kiện trả kết quả xét nghiệm." },
+          { day: 28, date: "2026-11-28", l1: 5.53, l2: 14.21, capa: "Đủ điều kiện trả kết quả xét nghiệm." },
+          { day: 29, date: "2026-11-29", l1: 5.48, l2: 14.23, capa: "Đủ điều kiện trả kết quả xét nghiệm." },
+          { day: 30, date: "2026-11-30", l1: 5.51, l2: 14.20, capa: "Đủ điều kiện trả kết quả xét nghiệm." }
+        ]
+      },
+      random_error: {
+        title: "🔴 2. Lỗi Ngẫu Nhiên (Random Error: 1-3s, R-4s)",
+        icon: "🔴",
+        badgeCls: "danger",
+        desc: "<strong>Kịch bản 2 — Lỗi Ngẫu Nhiên (Random Error):</strong> Ngày 10 vi phạm quy tắc <code>1-3s</code> (L1 vượt +3.5SD). Ngày 21 vi phạm <code>R-4s</code> (L1 ở +2.17SD và L2 ở -2.07SD, chênh lệch > 4SD). Nguyên nhân: Bọt khí kim hút, bọt mẫu QC đông hạt vi thể, hoặc dao động nguồn quang học.",
+        data: [
+          { day: 1, date: "2026-11-01", l1: 5.54, l2: 14.15 },
+          { day: 2, date: "2026-11-02", l1: 5.46, l2: 14.32 },
+          { day: 3, date: "2026-11-03", l1: 5.58, l2: 14.05 },
+          { day: 4, date: "2026-11-04", l1: 5.42, l2: 14.28 },
+          { day: 5, date: "2026-11-05", l1: 5.51, l2: 14.18 },
+          { day: 6, date: "2026-11-06", l1: 5.76, l2: 14.42 }, // 1-2s warning
+          { day: 7, date: "2026-11-07", l1: 5.53, l2: 14.12 },
+          { day: 8, date: "2026-11-08", l1: 5.49, l2: 14.25 },
+          { day: 9, date: "2026-11-09", l1: 5.45, l2: 14.10 },
+          { day: 10, date: "2026-11-10", l1: 5.92, l2: 14.35, capa: "DỪNG TRẢ KẾT QUẢ: Phát hiện bọt khí kim hút. Rửa kim và chạy lại QC." }, // 1-3s reject
+          { day: 11, date: "2026-11-11", l1: 5.52, l2: 14.22 },
+          { day: 12, date: "2026-11-12", l1: 5.48, l2: 14.19 },
+          { day: 13, date: "2026-11-13", l1: 5.56, l2: 14.27 },
+          { day: 14, date: "2026-11-14", l1: 5.50, l2: 14.16 },
+          { day: 15, date: "2026-11-15", l1: 5.75, l2: 14.82, capa: "DỪNG TRẢ KẾT QUẢ: Vi phạm 2-2s. Kiểm tra nhiệt độ buồng ủ." }, // 2-2s violation
+          { day: 16, date: "2026-11-16", l1: 5.49, l2: 14.21 },
+          { day: 17, date: "2026-11-17", l1: 5.53, l2: 14.15 },
+          { day: 18, date: "2026-11-18", l1: 5.47, l2: 14.30 },
+          { day: 19, date: "2026-11-19", l1: 5.55, l2: 14.18 },
+          { day: 20, date: "2026-11-20", l1: 5.51, l2: 14.24 },
+          { day: 21, date: "2026-11-21", l1: 5.76, l2: 13.56, capa: "DỪNG TRẢ KẾT QUẢ: Vi phạm R-4s. Pha lại ống QC mới và đo lại." }, // R-4s violation
+          { day: 22, date: "2026-11-22", l1: 5.52, l2: 14.19 },
+          { day: 23, date: "2026-11-23", l1: 5.48, l2: 14.22 },
+          { day: 24, date: "2026-11-24", l1: 5.54, l2: 14.17 },
+          { day: 25, date: "2026-11-25", l1: 5.50, l2: 14.25 },
+          { day: 26, date: "2026-11-26", l1: 5.53, l2: 14.20 },
+          { day: 27, date: "2026-11-27", l1: 5.49, l2: 14.18 },
+          { day: 28, date: "2026-11-28", l1: 5.52, l2: 14.23 },
+          { day: 29, date: "2026-11-29", l1: 5.56, l2: 14.26 },
+          { day: 30, date: "2026-11-30", l1: 5.51, l2: 14.21 }
+        ]
+      },
+      trend: {
+        title: "🟡 3. Độ Trôi Dạt Xu Hướng (Systematic Drift / Trend: 7-T)",
+        icon: "🟡",
+        badgeCls: "warning",
+        desc: "<strong>Kịch bản 3 — Độ Trôi Dạt Xu Hướng (Trend):</strong> Từ Ngày 10 đến Ngày 17 (8 ngày liên tục), kết quả đo Mức 1 liên tục tăng dần (từ 5.40 lên 5.82). Nguyên nhân: Hóa chất phân hủy dần theo nhiệt độ, bóng đèn suy giảm quang năng, hoặc bay hơi dung môi chất chuẩn.",
+        data: [
+          { day: 1, date: "2026-11-01", l1: 5.50, l2: 14.20 },
+          { day: 2, date: "2026-11-02", l1: 5.49, l2: 14.19 },
+          { day: 3, date: "2026-11-03", l1: 5.52, l2: 14.22 },
+          { day: 4, date: "2026-11-04", l1: 5.51, l2: 14.21 },
+          { day: 5, date: "2026-11-05", l1: 5.48, l2: 14.23 },
+          { day: 6, date: "2026-11-06", l1: 5.50, l2: 14.18 },
+          { day: 7, date: "2026-11-07", l1: 5.53, l2: 14.24 },
+          { day: 8, date: "2026-11-08", l1: 5.49, l2: 14.20 },
+          { day: 9, date: "2026-11-09", l1: 5.47, l2: 14.19 },
+          // Xu hướng tăng 8 ngày (Trend 7-T)
+          { day: 10, date: "2026-11-10", l1: 5.40, l2: 14.15, capa: "Bắt đầu xuất hiện xu hướng trôi dạt." },
+          { day: 11, date: "2026-11-11", l1: 5.46, l2: 14.22 },
+          { day: 12, date: "2026-11-12", l1: 5.52, l2: 14.28 },
+          { day: 13, date: "2026-11-13", l1: 5.58, l2: 14.35 },
+          { day: 14, date: "2026-11-14", l1: 5.64, l2: 14.42 },
+          { day: 15, date: "2026-11-15", l1: 5.70, l2: 14.48, capa: "CẢNH BÁO: Xu hướng tăng 6 ngày liên tiếp." },
+          { day: 16, date: "2026-11-16", l1: 5.76, l2: 14.55, capa: "DỪNG TRẢ KẾT QUẢ: Vi phạm quy tắc 7-T (Trôi dạt hệ thống)." },
+          { day: 17, date: "2026-11-17", l1: 5.82, l2: 14.62, capa: "Thay lọ thuốc thử mới và hiệu chuẩn lại xét nghiệm." },
+          // Sau khi thay hóa chất mới, hệ thống trở về bình thường
+          { day: 18, date: "2026-11-18", l1: 5.51, l2: 14.20, capa: "Hệ thống đã phục hồi sau khi calib lại." },
+          { day: 19, date: "2026-11-19", l1: 5.50, l2: 14.18 },
+          { day: 20, date: "2026-11-20", l1: 5.52, l2: 14.22 },
+          { day: 21, date: "2026-11-21", l1: 5.48, l2: 14.24 },
+          { day: 22, date: "2026-11-22", l1: 5.53, l2: 14.19 },
+          { day: 23, date: "2026-11-23", l1: 5.49, l2: 14.21 },
+          { day: 24, date: "2026-11-24", l1: 5.51, l2: 14.23 },
+          { day: 25, date: "2026-11-25", l1: 5.50, l2: 14.20 },
+          { day: 26, date: "2026-11-26", l1: 5.52, l2: 14.25 },
+          { day: 27, date: "2026-11-27", l1: 5.48, l2: 14.17 },
+          { day: 28, date: "2026-11-28", l1: 5.53, l2: 14.22 },
+          { day: 29, date: "2026-11-29", l1: 5.51, l2: 14.19 },
+          { day: 30, date: "2026-11-30", l1: 5.50, l2: 14.21 }
+        ]
+      },
+      shift: {
+        title: "🟠 4. Dịch Chuyển Hệ Thống (Systematic Shift: 10x, 4-1s)",
+        icon: "🟠",
+        badgeCls: "warning",
+        desc: "<strong>Kịch bản 4 — Dịch Chuyển Hệ Thống (Shift):</strong> Từ Ngày 12 đến Ngày 23 (12 ngày liên tiếp), tất cả các kết quả Mức 1 đều nằm ở phía trên đường Mean (+0.7SD đến +1.8SD). Nguyên nhân: Thay đổi lô hóa chất mới chưa calib lại hoặc nồng độ chất chuẩn Calibrator bị bias.",
+        data: [
+          { day: 1, date: "2026-11-01", l1: 5.50, l2: 14.20 },
+          { day: 2, date: "2026-11-02", l1: 5.48, l2: 14.18 },
+          { day: 3, date: "2026-11-03", l1: 5.52, l2: 14.22 },
+          { day: 4, date: "2026-11-04", l1: 5.49, l2: 14.19 },
+          { day: 5, date: "2026-11-05", l1: 5.51, l2: 14.21 },
+          { day: 6, date: "2026-11-06", l1: 5.50, l2: 14.23 },
+          { day: 7, date: "2026-11-07", l1: 5.53, l2: 14.17 },
+          { day: 8, date: "2026-11-08", l1: 5.48, l2: 14.20 },
+          { day: 9, date: "2026-11-09", l1: 5.51, l2: 14.22 },
+          { day: 10, date: "2026-11-10", l1: 5.49, l2: 14.18 },
+          { day: 11, date: "2026-11-11", l1: 5.52, l2: 14.21 },
+          // Shift liên tục 12 ngày trên Mean
+          { day: 12, date: "2026-11-12", l1: 5.62, l2: 14.42, capa: "Bắt đầu dịch chuyển sau khi thay lô thuốc thử." },
+          { day: 13, date: "2026-11-13", l1: 5.65, l2: 14.45 },
+          { day: 14, date: "2026-11-14", l1: 5.68, l2: 14.48 },
+          { day: 15, date: "2026-11-15", l1: 5.71, l2: 14.52, capa: "CẢNH BÁO: Vi phạm quy tắc 4-1s (4 ngày > +1SD)." },
+          { day: 16, date: "2026-11-16", l1: 5.66, l2: 14.46 },
+          { day: 17, date: "2026-11-17", l1: 5.69, l2: 14.49 },
+          { day: 18, date: "2026-11-18", l1: 5.72, l2: 14.53 },
+          { day: 19, date: "2026-11-19", l1: 5.67, l2: 14.47 },
+          { day: 20, date: "2026-11-20", l1: 5.70, l2: 14.51 },
+          { day: 21, date: "2026-11-21", l1: 5.68, l2: 14.48, capa: "DỪNG TRẢ KẾT QUẢ: Vi phạm quy tắc 10x (10 điểm cùng phía Mean)." },
+          { day: 22, date: "2026-11-22", l1: 5.71, l2: 14.50 },
+          { day: 23, date: "2026-11-23", l1: 5.69, l2: 14.49, capa: "Hiệu chuẩn (Calib) lại máy với Calibrator mới." },
+          // Trở lại bình thường
+          { day: 24, date: "2026-11-24", l1: 5.51, l2: 14.20, capa: "Hệ thống đã phục hồi sau khi Calib." },
+          { day: 25, date: "2026-11-25", l1: 5.49, l2: 14.22 },
+          { day: 26, date: "2026-11-26", l1: 5.52, l2: 14.19 },
+          { day: 27, date: "2026-11-27", l1: 5.50, l2: 14.21 },
+          { day: 28, date: "2026-11-28", l1: 5.48, l2: 14.23 },
+          { day: 29, date: "2026-11-29", l1: 5.53, l2: 14.18 },
+          { day: 30, date: "2026-11-30", l1: 5.51, l2: 14.20 }
+        ]
+      },
+      multi_rule: {
+        title: "🟣 5. Lỗi Đa Mức CLSI C24 (Multi-Rule: 2-2s, 2of3-2s)",
+        icon: "🟣",
+        badgeCls: "danger",
+        desc: "<strong>Kịch bản 5 — Lỗi Đa Mức Phức Hợp (CLSI C24):</strong> Ngày 14 và Ngày 15 cả Mức 1 và Mức 2 đồng thời vượt quá ngưỡng +2SD trong 2 ngày liên tiếp (Vi phạm 2-2s liên mức và trong mức). Nguyên nhân: Lỗi hệ thống nghiêm trọng tại bộ ủ quang học hoặc bước sóng máy đo.",
+        data: [
+          { day: 1, date: "2026-11-01", l1: 5.50, l2: 14.20 },
+          { day: 2, date: "2026-11-02", l1: 5.48, l2: 14.18 },
+          { day: 3, date: "2026-11-03", l1: 5.52, l2: 14.22 },
+          { day: 4, date: "2026-11-04", l1: 5.51, l2: 14.21 },
+          { day: 5, date: "2026-11-05", l1: 5.49, l2: 14.23 },
+          { day: 6, date: "2026-11-06", l1: 5.53, l2: 14.17 },
+          { day: 7, date: "2026-11-07", l1: 5.50, l2: 14.20 },
+          { day: 8, date: "2026-11-08", l1: 5.52, l2: 14.19 },
+          { day: 9, date: "2026-11-09", l1: 5.48, l2: 14.24 },
+          { day: 10, date: "2026-11-10", l1: 5.51, l2: 14.22 },
+          { day: 11, date: "2026-11-11", l1: 5.50, l2: 14.21 },
+          { day: 12, date: "2026-11-12", l1: 5.53, l2: 14.18 },
+          { day: 13, date: "2026-11-13", l1: 5.49, l2: 14.25 },
+          // Lỗi đa mức liên tiếp
+          { day: 14, date: "2026-11-14", l1: 5.76, l2: 14.85, capa: "CẢNH BÁO: Cả 2 mức cùng vượt +2SD (2-2s liên mức)." },
+          { day: 15, date: "2026-11-15", l1: 5.78, l2: 14.88, capa: "DỪNG TRẢ KẾT QUẢ: Vi phạm 2-2s ngày thứ 2 liên tiếp. Lỗi hệ thống nghiêm trọng." },
+          { day: 16, date: "2026-11-16", l1: 5.51, l2: 14.20, capa: "Bảo dưỡng buồng ủ nhiệt độ và hiệu chuẩn lại thành công." },
+          { day: 17, date: "2026-11-17", l1: 5.50, l2: 14.19 },
+          { day: 18, date: "2026-11-18", l1: 5.52, l2: 14.22 },
+          { day: 19, date: "2026-11-19", l1: 5.49, l2: 14.21 },
+          { day: 20, date: "2026-11-20", l1: 5.51, l2: 14.23 },
+          { day: 21, date: "2026-11-21", l1: 5.53, l2: 14.17 },
+          { day: 22, date: "2026-11-22", l1: 5.48, l2: 14.20 },
+          { day: 23, date: "2026-11-23", l1: 5.50, l2: 14.22 },
+          { day: 24, date: "2026-11-24", l1: 5.52, l2: 14.18 },
+          { day: 25, date: "2026-11-25", l1: 5.49, l2: 14.24 },
+          { day: 26, date: "2026-11-26", l1: 5.51, l2: 14.21 },
+          { day: 27, date: "2026-11-27", l1: 5.50, l2: 14.19 },
+          { day: 28, date: "2026-11-28", l1: 5.53, l2: 14.23 },
+          { day: 29, date: "2026-11-29", l1: 5.48, l2: 14.20 },
+          { day: 30, date: "2026-11-30", l1: 5.51, l2: 14.22 }
+        ]
+      }
+    },
+    cbc: {
+      stable: {
+        title: "🟢 1. Hệ Thống CBC Ổn Định (ISO 15189)",
+        icon: "🟢",
+        badgeCls: "success",
+        desc: "<strong>Kịch bản 1 — CBC Ổn Định:</strong> Cả 3 mức Low, Normal, High dao động quanh Mean trong phạm vi ±1.5SD, không có vi phạm quy tắc CLSI C24.",
+        data: Array.from({ length: 30 }, (_, i) => ({
+          day: i + 1,
+          date: `2026-11-${String(i + 1).padStart(2, '0')}`,
+          l1: +(8.20 + (Math.sin(i) * 0.12)).toFixed(2),
+          l2: +(13.50 + (Math.cos(i) * 0.16)).toFixed(2),
+          l3: +(18.00 + (Math.sin(i * 1.5) * 0.22)).toFixed(2),
+          capa: "Đủ điều kiện trả kết quả xét nghiệm."
+        }))
+      },
+      random_error: {
+        title: "🔴 2. Lỗi Ngẫu Nhiên CBC (1-3s, R-4s)",
+        icon: "🔴",
+        badgeCls: "danger",
+        desc: "<strong>Kịch bản 2 — Lỗi Ngẫu Nhiên CBC:</strong> Ngày 10 Mức 1 vọt lên 8.82 (+3.44SD, vi phạm 1-3s). Ngày 21 chênh lệch Z giữa L1 và L2 vượt 4.5SD (vi phạm R-4s).",
+        data: JSON.parse(JSON.stringify(CBC_SAMPLE))
+      },
+      trend: {
+        title: "🟡 3. Độ Trôi Dạt CBC (Trend)",
+        icon: "🟡",
+        badgeCls: "warning",
+        desc: "<strong>Kịch bản 3 — Độ Trôi Dạt CBC:</strong> Mức 1 có 7 ngày tăng liên tục từ Ngày 10 đến 16 do bám cặn buồng đếm tế bào. Cần rửa buồng đếm (Clean Transducer).",
+        data: Array.from({ length: 30 }, (_, i) => {
+          let add = 0;
+          if (i >= 9 && i <= 15) add = (i - 9) * 0.08;
+          return {
+            day: i + 1,
+            date: `2026-11-${String(i + 1).padStart(2, '0')}`,
+            l1: +(8.20 + add + (i < 9 || i > 15 ? (Math.sin(i) * 0.08) : 0)).toFixed(2),
+            l2: +(13.50 + (Math.cos(i) * 0.14)).toFixed(2),
+            l3: +(18.00 + (Math.sin(i * 1.2) * 0.20)).toFixed(2),
+            capa: i === 15 ? "DỪNG TRẢ KẾT QUẢ: Vi phạm 7-T. Chạy chu trình ngâm rửa Cellclean." : "Đủ điều kiện trả kết quả."
+          };
+        })
+      },
+      shift: {
+        title: "🟠 4. Dịch Chuyển Hệ Thống CBC (Shift 10x)",
+        icon: "🟠",
+        badgeCls: "warning",
+        desc: "<strong>Kịch bản 4 — Dịch Chuyển Hệ Thống CBC:</strong> 10 ngày liên tiếp Mức 2 nằm hoàn toàn phía trên đường Mean do thay đổi lô hóa chất ly giải hồng ngoại chưa hiệu chuẩn.",
+        data: Array.from({ length: 30 }, (_, i) => {
+          const shiftVal = (i >= 11 && i <= 21) ? 0.35 : 0;
+          return {
+            day: i + 1,
+            date: `2026-11-${String(i + 1).padStart(2, '0')}`,
+            l1: +(8.20 + (Math.sin(i) * 0.09)).toFixed(2),
+            l2: +(13.50 + shiftVal + (Math.cos(i) * 0.08)).toFixed(2),
+            l3: +(18.00 + (Math.sin(i * 1.1) * 0.18)).toFixed(2),
+            capa: i === 20 ? "DỪNG TRẢ KẾT QUẢ: Vi phạm 10x Mức 2. Calib lại kênh HGB." : "Đủ điều kiện trả kết quả."
+          };
+        })
+      },
+      multi_rule: {
+        title: "🟣 5. Vi Phạm Đa Mức 3 Level CBC (2of3-2s)",
+        icon: "🟣",
+        badgeCls: "danger",
+        desc: "<strong>Kịch bản 5 — Đa Mức CBC:</strong> Ngày 15 có 2 trong 3 mức (L1 và L2) cùng vượt +2SD (vi phạm 2of3-2s). Lỗi hệ thống cần kiểm tra ngay.",
+        data: Array.from({ length: 30 }, (_, i) => ({
+          day: i + 1,
+          date: `2026-11-${String(i + 1).padStart(2, '0')}`,
+          l1: i === 14 ? 8.62 : +(8.20 + (Math.sin(i) * 0.10)).toFixed(2),
+          l2: i === 14 ? 14.08 : +(13.50 + (Math.cos(i) * 0.12)).toFixed(2),
+          l3: +(18.00 + (Math.sin(i) * 0.18)).toFixed(2),
+          capa: i === 14 ? "DỪNG TRẢ KẾT QUẢ: Vi phạm 2of3-2s (L1 và L2 > +2SD). Kiểm tra hút mẫu." : "Đủ điều kiện trả kết quả."
+        }))
+      }
+    }
+  };
+
+  let currentScenarioKey = "random_error";
+  let currentLogFilter = "all"; // "all", "pass", "warn", "reject"
+
+  function applyScenario(key) {
+    currentScenarioKey = key;
+    const modScenarios = SCENARIOS[currentModule] || SCENARIOS.chem;
+    const scen = modScenarios[key] || modScenarios.random_error;
+
+    // Cập nhật giao diện giải thích kịch bản
+    const callout = document.getElementById("scenarioCallout");
+    const iconEl = document.getElementById("scenarioIcon");
+    const textEl = document.getElementById("scenarioText");
+
+    if (callout && iconEl && textEl) {
+      callout.className = `scenario-callout ${scen.badgeCls} no-print`;
+      iconEl.innerText = scen.icon;
+      textEl.innerHTML = scen.desc;
+    }
+
+    // Nạp dữ liệu
+    qcData = JSON.parse(JSON.stringify(scen.data));
+    recalculate();
+    showToast(`🎯 Đã áp dụng kịch bản: ${scen.title}`);
+  }
+
+  // ===================================================================
+  // CHỨC NĂNG LÀM SẠCH DỮ LIỆU (CLEAR DATA)
+  // ===================================================================
+  function openClearDataModal() {
+    document.getElementById("clearDataModal").classList.add("active");
+  }
+
+  function closeClearDataModal() {
+    document.getElementById("clearDataModal").classList.remove("active");
+  }
+
+  function executeClearAllData() {
+    const isCBC = (currentModule === "cbc");
+    const emptyRows = [];
+    for (let i = 1; i <= 31; i++) {
+      emptyRows.push({
+        day: i,
+        date: `2026-12-${String(i).padStart(2, '0')}`,
+        l1: null,
+        l2: null,
+        l3: isCBC ? null : undefined,
+        capa: ""
+      });
+    }
+    qcData = emptyRows;
+    closeClearDataModal();
+    recalculate();
+    showToast("✨ Đã làm sạch toàn bộ dữ liệu 31 ngày! Sẵn sàng nhập mới.");
+  }
+
+  // ===================================================================
+  // CHỨC NĂNG XUẤT FILE EXCEL MẪU (SHEETJS XLSX TEMPLATE)
+  // ===================================================================
+  function exportExcelTemplate() {
+    if (typeof XLSX === "undefined") {
+      showToast("⚠️ Thư viện Excel đang tải, vui lòng thử lại sau 2 giây!");
+      return;
+    }
+
+    const testName = document.getElementById("cfgTestName").value || "Glucose";
+    const unit = document.getElementById("cfgUnit").value || "mmol/L";
+    const m1 = parseFloat(document.getElementById("cfgMeanL1").value) || 5.50;
+    const sd1 = parseFloat(document.getElementById("cfgSdL1").value) || 0.12;
+    const m2 = parseFloat(document.getElementById("cfgMeanL2").value) || 14.20;
+    const sd2 = parseFloat(document.getElementById("cfgSdL2").value) || 0.30;
+    const isCBC = (currentModule === "cbc");
+    const m3 = isCBC ? (parseFloat(document.getElementById("cfgMeanL3").value) || 18.00) : null;
+    const sd3 = isCBC ? (parseFloat(document.getElementById("cfgMeanL3Sd").value) || 0.35) : null;
+    const tea = parseFloat(document.getElementById("cfgTEa").value) || 10.0;
+
+    // Sheet 1: Dữ liệu mẫu 31 ngày
+    const dataRows = [];
+    for (let i = 1; i <= 31; i++) {
+      const row = {
+        "Ngay": i,
+        "Ngay_Do (YYYY-MM-DD)": `2026-12-${String(i).padStart(2, '0')}`,
+        [`Muc_1_${unit}`]: i <= 5 ? +(m1 + (Math.sin(i) * sd1 * 0.8)).toFixed(2) : "",
+        [`Muc_2_${unit}`]: i <= 5 ? +(m2 + (Math.cos(i) * sd2 * 0.8)).toFixed(2) : ""
+      };
+      if (isCBC) {
+        row[`Muc_3_${unit}`] = i <= 5 ? +(m3 + (Math.sin(i * 1.5) * sd3 * 0.8)).toFixed(2) : "";
+      }
+      row["Hanh_Dong_CAPA_Ghi_Chu"] = i <= 5 ? "Đủ điều kiện trả kết quả xét nghiệm." : "";
+      dataRows.push(row);
+    }
+    const wsData = XLSX.utils.json_to_sheet(dataRows);
+
+    // Sheet 2: Thông số thiết bị & Target Mean/SD
+    const infoRows = [
+      { "THÔNG SỐ": "Tên xét nghiệm", "GIÁ TRỊ": testName },
+      { "THÔNG SỐ": "Đơn vị đo", "GIÁ TRỊ": unit },
+      { "THÔNG SỐ": "Loại module", "GIÁ TRỊ": isCBC ? "Huyết học CBC (3 Mức QC)" : "Sinh hóa / Miễn dịch (2 Mức QC)" },
+      { "THÔNG SỐ": "Target Mean Mức 1", "GIÁ TRỊ": m1 },
+      { "THÔNG SỐ": "Target SD Mức 1", "GIÁ TRỊ": sd1 },
+      { "THÔNG SỐ": "Target Mean Mức 2", "GIÁ TRỊ": m2 },
+      { "THÔNG SỐ": "Target SD Mức 2", "GIÁ TRỊ": sd2 }
+    ];
+    if (isCBC) {
+      infoRows.push({ "THÔNG SỐ": "Target Mean Mức 3", "GIÁ TRỊ": m3 });
+      infoRows.push({ "THÔNG SỐ": "Target SD Mức 3", "GIÁ TRỊ": sd3 });
+    }
+    infoRows.push({ "THÔNG SỐ": "Sai số cho phép TEa (%)", "GIÁ TRỊ": tea });
+    infoRows.push({ "THÔNG SỐ": "Tiêu chuẩn áp dụng", "GIÁ TRỊ": "ISO 15189:2022 / QĐ 2429/QĐ-BYT / CLSI C24" });
+    const wsInfo = XLSX.utils.json_to_sheet(infoRows);
+
+    // Sheet 3: Bảng hướng dẫn Quy tắc Westgard
+    const guideRows = [
+      { "QUY TẮC": "1-3s", "LOẠI LỖI": "Sai số Ngẫu nhiên (Random)", "Ý NGHĨA": "1 kết quả QC vượt quá ±3SD", "HÀNH ĐỘNG": "TỪ CHỐI LÔ (Reject): Dừng trả KQ, kiểm tra bọt khí, pha ống QC mới." },
+      { "QUY TẮC": "2-2s", "LOẠI LỖI": "Sai số Hệ thống (Systematic)", "Ý NGHĨA": "2 kết quả liên tiếp vượt quá ±2SD về cùng một phía", "HÀNH ĐỘNG": "TỪ CHỐI LÔ: Hiệu chuẩn lại (Calib), kiểm tra thuốc thử." },
+      { "QUY TẮC": "R-4s", "LOẠI LỖI": "Sai số Ngẫu nhiên (Random)", "Ý NGHĨA": "Chênh lệch giữa 2 mức QC trong cùng lượt chạy vượt 4SD", "HÀNH ĐỘNG": "TỪ CHỐI LÔ: Pha lại ống QC, bảo dưỡng kim hút." },
+      { "QUY TẮC": "4-1s", "LOẠI LỖI": "Sai số Hệ thống (Systematic)", "Ý NGHĨA": "4 kết quả liên tiếp vượt quá ±1SD về cùng một phía", "HÀNH ĐỘNG": "CẢNH BÁO / TỪ CHỐI: Bảo dưỡng định kỳ hoặc calib lại." },
+      { "QUY TẮC": "10x", "LOẠI LỖI": "Sai số Hệ thống (Systematic)", "Ý NGHĨA": "10 kết quả liên tiếp nằm cùng một phía so với Mean", "HÀNH ĐỘNG": "TỪ CHỐI LÔ: Hiệu chuẩn lại thiết bị, kiểm tra chất chuẩn." },
+      { "QUY TẮC": "1-2s", "LOẠI LỖI": "Quy tắc Cảnh báo (Warning)", "Ý NGHĨA": "1 kết quả QC vượt quá ±2SD nhưng trong ±3SD", "HÀNH ĐỘNG": "CẢNH BÁO: Vẫn được trả kết quả, giám sát lượt chạy tiếp theo." }
+    ];
+    const wsGuide = XLSX.utils.json_to_sheet(guideRows);
+
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, wsData, "Du_Lieu_QC");
+    XLSX.utils.book_append_sheet(wb, wsInfo, "Thong_So_Thiet_Bi");
+    XLSX.utils.book_append_sheet(wb, wsGuide, "Huong_Dan_Westgard");
+
+    const sanitizedName = testName.toLowerCase().replace(/[^a-z0-9]/g, '-');
+    XLSX.writeFile(wb, `VN-Lab-QC-Mau-Nhap-Noi-Kiem-${sanitizedName}-ISO15189.xlsx`);
+    showToast("📥 Đã xuất file Excel mẫu (.xlsx đa sheet) thành công!");
+  }
+
+  // ===================================================================
+  // CHỨC NĂNG NHẬP DỮ LIỆU TỪ EXCEL (SHEETJS IMPORT)
+  // ===================================================================
+  function triggerExcelImport() {
+    const input = document.getElementById("excelFileInput");
+    if (input) {
+      input.value = "";
+      input.click();
+    }
+  }
+
+  function handleExcelImport(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+
+    if (typeof XLSX === "undefined") {
+      showToast("⚠️ Thư viện Excel đang tải, vui lòng thử lại sau vài giây!");
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const data = new Uint8Array(e.target.result);
+        const workbook = XLSX.read(data, { type: "array" });
+
+        // Lấy sheet đầu tiên hoặc sheet chứa chữ "Du_Lieu" / "Data"
+        let sheetName = workbook.SheetNames[0];
+        for (const name of workbook.SheetNames) {
+          if (name.toLowerCase().includes("du_lieu") || name.toLowerCase().includes("data") || name.toLowerCase().includes("qc")) {
+            sheetName = name;
+            break;
+          }
+        }
+
+        const worksheet = workbook.Sheets[sheetName];
+        const rawJson = XLSX.utils.sheet_to_json(worksheet, { defval: "" });
+
+        if (!rawJson || rawJson.length === 0) {
+          showToast("⚠️ File Excel rỗng hoặc không đúng định dạng!");
+          return;
+        }
+
+        const isCBC = (currentModule === "cbc");
+        const importedData = [];
+
+        rawJson.forEach((row, idx) => {
+          let day = idx + 1;
+          let dateStr = "";
+          let l1 = null;
+          let l2 = null;
+          let l3 = isCBC ? null : undefined;
+          let capa = "";
+
+          // Tìm các cột tương ứng
+          for (const key in row) {
+            const k = key.trim().toLowerCase();
+            const val = row[key];
+
+            if (k === "ngay" || k === "day" || k === "stt") {
+              const d = parseInt(val);
+              if (!isNaN(d)) day = d;
+            } else if (k.includes("date") || k.includes("ngay_do") || k.includes("ngày đo")) {
+              dateStr = String(val).trim();
+            } else if (k.includes("muc_1") || k.includes("mức 1") || k.includes("l1") || k.includes("level 1") || k.includes("low") || k.includes("normal")) {
+              const num = parseFloat(val);
+              if (!isNaN(num)) l1 = num;
+            } else if (k.includes("muc_2") || k.includes("mức 2") || k.includes("l2") || k.includes("level 2") || k.includes("pathol")) {
+              const num = parseFloat(val);
+              if (!isNaN(num)) l2 = num;
+            } else if (isCBC && (k.includes("muc_3") || k.includes("mức 3") || k.includes("l3") || k.includes("level 3") || k.includes("high"))) {
+              const num = parseFloat(val);
+              if (!isNaN(num)) l3 = num;
+            } else if (k.includes("capa") || k.includes("ghi chu") || k.includes("ghi chú") || k.includes("hành động")) {
+              capa = String(val).trim();
+            }
+          }
+
+          if (!dateStr) {
+            dateStr = `2026-11-${String(day).padStart(2, '0')}`;
+          }
+
+          if (l1 !== null || l2 !== null) {
+            importedData.push({ day, date: dateStr, l1, l2, l3, capa });
+          }
+        });
+
+        if (importedData.length === 0) {
+          showToast("⚠️ Không tìm thấy cột nồng độ Mức 1 hoặc Mức 2 hợp lệ!");
+          return;
+        }
+
+        // Sắp xếp theo ngày
+        importedData.sort((a, b) => a.day - b.day);
+        qcData = importedData;
+        recalculate();
+        showToast(`✅ Đã nhập thành công ${importedData.length} ngày từ file Excel!`);
+      } catch (err) {
+        console.error("Lỗi đọc Excel:", err);
+        showToast("❌ Lỗi khi đọc file Excel: " + err.message);
+      }
+    };
+    reader.readAsArrayBuffer(file);
+  }
+
+  // ===================================================================
+  // CHỨC NĂNG XUẤT SỔ NHẬT KÝ WESTGARD (ISO 15189) RA EXCEL
+  // ===================================================================
+  function exportQCLogbookExcel() {
+    if (typeof XLSX === "undefined") {
+      showToast("⚠️ Thư viện Excel đang tải, vui lòng thử lại sau!");
+      return;
+    }
+
+    const testName = document.getElementById("cfgTestName").value || "Glucose";
+    const unit = document.getElementById("cfgUnit").value || "mmol/L";
+    const isCBC = (currentModule === "cbc");
+    const m1 = parseFloat(document.getElementById("cfgMeanL1").value) || 5.50;
+    const sd1 = parseFloat(document.getElementById("cfgSdL1").value) || 0.12;
+    const m2 = parseFloat(document.getElementById("cfgMeanL2").value) || 14.20;
+    const sd2 = parseFloat(document.getElementById("cfgSdL2").value) || 0.30;
+    const m3 = isCBC ? (parseFloat(document.getElementById("cfgMeanL3").value) || 18.00) : null;
+    const sd3 = isCBC ? (parseFloat(document.getElementById("cfgMeanL3Sd").value) || 0.35) : null;
+
+    const evaluated = evaluateWestgard(qcData, { m1, sd1, m2, sd2, m3, sd3 });
+
+    const exportRows = evaluated.map(r => {
+      const row = {
+        "Ngày": r.day,
+        "Ngày Đo": r.date,
+        [`Mức 1 (${unit})`]: r.l1 !== null && r.l1 !== undefined ? r.l1 : "",
+        "Z-Score L1": r.z1 !== null && !isNaN(r.z1) ? +r.z1.toFixed(2) : "",
+        [`Mức 2 (${unit})`]: r.l2 !== null && r.l2 !== undefined ? r.l2 : "",
+        "Z-Score L2": r.z2 !== null && !isNaN(r.z2) ? +r.z2.toFixed(2) : ""
+      };
+      if (isCBC) {
+        row[`Mức 3 (${unit})`] = r.l3 !== null && r.l3 !== undefined ? r.l3 : "";
+        row["Z-Score L3"] = r.z3 !== null && !isNaN(r.z3) ? +r.z3.toFixed(2) : "";
+      }
+      row["Trạng Thái"] = r.status;
+      row["Quy Tắc Westgard"] = r.rules.join(", ") || "ĐẠT (PASS)";
+      row["Hành Động CAPA (Xử Lý Sự Cố)"] = r.capa;
+      row["Người Thực Hiện"] = "KTV Xét Nghiệm";
+      return row;
+    });
+
+    const ws = XLSX.utils.json_to_sheet(exportRows);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "So_Danh_Gia_Westgard");
+
+    const sanitizedName = testName.toLowerCase().replace(/[^a-z0-9]/g, '-');
+    XLSX.writeFile(wb, `So-Danh-Gia-Quy-Tac-Westgard-ISO15189-${sanitizedName}-Thang-11-2026.xlsx`);
+    showToast("📥 Đã xuất Sổ Đánh Giá Quy Tắc Westgard (Excel) thành công!");
+  }
+
+  // ===================================================================
+  // BỘ LỌC VÀ CHỈ SỐ KPI CHẤT LƯỢNG CHO SỔ NHẬT KÝ
+  // ===================================================================
+  function setLogFilter(filter) {
+    currentLogFilter = filter;
+    document.querySelectorAll(".log-filter-btn").forEach(btn => btn.classList.remove("active"));
+    if (filter === "all") document.getElementById("btnFilterAll")?.classList.add("active");
+    else if (filter === "pass") document.getElementById("btnFilterPass")?.classList.add("active");
+    else if (filter === "warn") document.getElementById("btnFilterWarn")?.classList.add("active");
+    else if (filter === "reject") document.getElementById("btnFilterReject")?.classList.add("active");
+
+    recalculate();
+  }
+
+  function updateCapaCell(idx, val) {
+    if (qcData[idx]) {
+      qcData[idx].capa = val.trim();
+    }
+  }
+
+
   function loadSampleData() {
     if (currentModule === "cbc") {
-      qcData = JSON.parse(JSON.stringify(CBC_SAMPLE));
+      const scenCBC = (SCENARIOS.cbc && SCENARIOS.cbc[currentScenarioKey]) || SCENARIOS.cbc.random_error;
+      qcData = JSON.parse(JSON.stringify(scenCBC.data));
     } else {
-      qcData = JSON.parse(JSON.stringify(CHEM_SAMPLE));
+      const scenChem = (SCENARIOS.chem && SCENARIOS.chem[currentScenarioKey]) || SCENARIOS.chem.random_error;
+      qcData = JSON.parse(JSON.stringify(scenChem.data));
     }
     recalculate();
   }
@@ -1778,8 +2629,45 @@
   // ==========================================
   // RENDER BẢNG DỮ LIỆU ĐÁNH GIÁ ISO
   // ==========================================
-  function renderTable(evaluated) {
+    function renderTable(evaluated) {
     const isCBC = (currentModule === "cbc");
+
+    // 1. Cập nhật các chỉ số KPI & đếm số lượng
+    const totalDays = evaluated.length;
+    const passCount = evaluated.filter(r => r.status && r.status.includes("ĐẠT")).length;
+    const warnCount = evaluated.filter(r => r.status && r.status.includes("CẢNH BÁO")).length;
+    const rejectCount = evaluated.filter(r => r.status && r.status.includes("VI PHẠM")).length;
+    const passRate = totalDays > 0 ? ((passCount / totalDays) * 100).toFixed(1) + "%" : "0%";
+
+    const elCntAll = document.getElementById("cntAll");
+    const elCntPass = document.getElementById("cntPass");
+    const elCntWarn = document.getElementById("cntWarn");
+    const elCntReject = document.getElementById("cntReject");
+    const elKpiTotal = document.getElementById("kpiTotalDays");
+    const elKpiPassRate = document.getElementById("kpiPassRate");
+    const elKpiWarn = document.getElementById("kpiWarnCount");
+    const elKpiReject = document.getElementById("kpiRejectCount");
+
+    if (elCntAll) elCntAll.innerText = totalDays;
+    if (elCntPass) elCntPass.innerText = passCount;
+    if (elCntWarn) elCntWarn.innerText = warnCount;
+    if (elCntReject) elCntReject.innerText = rejectCount;
+    if (elKpiTotal) elKpiTotal.innerText = totalDays;
+    if (elKpiPassRate) elKpiPassRate.innerText = passRate;
+    if (elKpiWarn) elKpiWarn.innerText = warnCount;
+    if (elKpiReject) elKpiReject.innerText = rejectCount;
+
+    // 2. Lọc danh sách theo currentLogFilter
+    let filteredList = evaluated;
+    if (currentLogFilter === "pass") {
+      filteredList = evaluated.filter(r => r.status && r.status.includes("ĐẠT"));
+    } else if (currentLogFilter === "warn") {
+      filteredList = evaluated.filter(r => r.status && r.status.includes("CẢNH BÁO"));
+    } else if (currentLogFilter === "reject") {
+      filteredList = evaluated.filter(r => r.status && r.status.includes("VI PHẠM"));
+    }
+
+    // 3. Render Header
     const thead = document.getElementById("tableHeaderRow");
     if (isCBC) {
       thead.innerHTML = `
@@ -1793,7 +2681,7 @@
         <th>Z-score L3</th>
         <th>Trạng thái</th>
         <th>Quy tắc Westgard</th>
-        <th>Hành động CAPA</th>
+        <th style="min-width:260px;">Hành động CAPA (ISO 15189)</th>
         <th class="no-print">Thao tác</th>
       `;
     } else {
@@ -1806,32 +2694,54 @@
         <th>Z-score L2</th>
         <th>Trạng thái</th>
         <th>Quy tắc Westgard</th>
-        <th>Hành động CAPA</th>
+        <th style="min-width:260px;">Hành động CAPA (ISO 15189)</th>
         <th class="no-print">Thao tác</th>
       `;
     }
 
+    // 4. Render Body
     const tbody = document.getElementById("qcTableBody");
-    tbody.innerHTML = evaluated.map((r, idx) => {
+    if (filteredList.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="${isCBC ? 12 : 10}" style="text-align:center; padding:1.5rem; color:var(--gray-600);">Không có bản ghi nào phù hợp với bộ lọc hiện tại.</td></tr>`;
+      return;
+    }
+
+    tbody.innerHTML = filteredList.map((r) => {
+      // Tìm index gốc trong qcData theo r.day
+      const origIdx = qcData.findIndex(item => item.day === r.day);
+      const actualIdx = origIdx !== -1 ? origIdx : 0;
+
       let badgeCls = "badge-ok";
       if (r.status.includes("VI PHẠM")) badgeCls = "badge-err";
       else if (r.status.includes("CẢNH BÁO")) badgeCls = "badge-warn";
+
+      const valL1 = (r.l1 !== null && r.l1 !== undefined && !isNaN(r.l1)) ? r.l1 : "";
+      const valL2 = (r.l2 !== null && r.l2 !== undefined && !isNaN(r.l2)) ? r.l2 : "";
+      const valL3 = (r.l3 !== null && r.l3 !== undefined && !isNaN(r.l3)) ? r.l3 : "";
+
+      const z1Str = (r.z1 !== null && !isNaN(r.z1)) ? r.z1.toFixed(2) : "--";
+      const z2Str = (r.z2 !== null && !isNaN(r.z2)) ? r.z2.toFixed(2) : "--";
+      const z3Str = (r.z3 !== null && !isNaN(r.z3)) ? r.z3.toFixed(2) : "--";
+
+      const capaVal = (r.capa || "").replace(/"/g, '&quot;');
 
       if (isCBC) {
         return `
           <tr>
             <td><strong>${r.day}</strong></td>
             <td>${r.date}</td>
-            <td><input class="table-input" type="number" step="0.01" value="${r.l1}" onchange="updateCell(${idx}, 'l1', this.value)" /></td>
-            <td>${r.z1.toFixed(2)}</td>
-            <td><input class="table-input" type="number" step="0.01" value="${r.l2}" onchange="updateCell(${idx}, 'l2', this.value)" /></td>
-            <td>${r.z2.toFixed(2)}</td>
-            <td><input class="table-input" type="number" step="0.01" value="${r.l3 !== undefined ? r.l3 : ''}" onchange="updateCell(${idx}, 'l3', this.value)" /></td>
-            <td>${r.z3 !== null ? r.z3.toFixed(2) : '--'}</td>
+            <td><input class="table-input" type="number" step="0.01" value="${valL1}" onchange="updateCell(${actualIdx}, 'l1', this.value)" /></td>
+            <td>${z1Str}</td>
+            <td><input class="table-input" type="number" step="0.01" value="${valL2}" onchange="updateCell(${actualIdx}, 'l2', this.value)" /></td>
+            <td>${z2Str}</td>
+            <td><input class="table-input" type="number" step="0.01" value="${valL3}" onchange="updateCell(${actualIdx}, 'l3', this.value)" /></td>
+            <td>${z3Str}</td>
             <td><span class="badge-rule ${badgeCls}">${r.status}</span></td>
             <td><strong>${r.rules.join(", ") || "PASS"}</strong></td>
-            <td style="text-align:left; font-size:0.75rem;">${r.capa}</td>
-            <td class="no-print"><button class="btn btn-danger" style="padding:0.2rem 0.5rem; font-size:0.7rem;" onclick="deleteRow(${idx})">🗑️ Xóa</button></td>
+            <td style="text-align:left;">
+              <input class="capa-edit-input" list="capaQuickSuggestions" value="${capaVal}" onchange="updateCapaCell(${actualIdx}, this.value)" placeholder="Gõ hoặc chọn biện pháp CAPA..." />
+            </td>
+            <td class="no-print"><button class="btn btn-danger" style="padding:0.2rem 0.5rem; font-size:0.7rem;" onclick="deleteRow(${actualIdx})">🗑️ Xóa</button></td>
           </tr>
         `;
       } else {
@@ -1839,14 +2749,16 @@
           <tr>
             <td><strong>${r.day}</strong></td>
             <td>${r.date}</td>
-            <td><input class="table-input" type="number" step="0.01" value="${r.l1}" onchange="updateCell(${idx}, 'l1', this.value)" /></td>
-            <td>${r.z1.toFixed(2)}</td>
-            <td><input class="table-input" type="number" step="0.01" value="${r.l2}" onchange="updateCell(${idx}, 'l2', this.value)" /></td>
-            <td>${r.z2.toFixed(2)}</td>
+            <td><input class="table-input" type="number" step="0.01" value="${valL1}" onchange="updateCell(${actualIdx}, 'l1', this.value)" /></td>
+            <td>${z1Str}</td>
+            <td><input class="table-input" type="number" step="0.01" value="${valL2}" onchange="updateCell(${actualIdx}, 'l2', this.value)" /></td>
+            <td>${z2Str}</td>
             <td><span class="badge-rule ${badgeCls}">${r.status}</span></td>
             <td><strong>${r.rules.join(", ") || "PASS"}</strong></td>
-            <td style="text-align:left; font-size:0.75rem;">${r.capa}</td>
-            <td class="no-print"><button class="btn btn-danger" style="padding:0.2rem 0.5rem; font-size:0.7rem;" onclick="deleteRow(${idx})">🗑️ Xóa</button></td>
+            <td style="text-align:left;">
+              <input class="capa-edit-input" list="capaQuickSuggestions" value="${capaVal}" onchange="updateCapaCell(${actualIdx}, this.value)" placeholder="Gõ hoặc chọn biện pháp CAPA..." />
+            </td>
+            <td class="no-print"><button class="btn btn-danger" style="padding:0.2rem 0.5rem; font-size:0.7rem;" onclick="deleteRow(${actualIdx})">🗑️ Xóa</button></td>
           </tr>
         `;
       }
@@ -2080,8 +2992,186 @@
           .sig-table td { border: none; text-align: center; padding-top: 35pt; font-size: 11pt; }
           .img-box { text-align: center; margin: 10pt 0; }
           .img-box img { max-width: 620px; height: auto; }
-        </style>
-      </head>
+        
+    /* Data Scenario & Management Toolbar */
+    .data-mgmt-bar {
+      background: #fff;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 8px rgba(10,37,64,0.04);
+    }
+    .scenario-select-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--navy);
+      flex-wrap: wrap;
+    }
+    .scenario-dropdown {
+      padding: 0.45rem 0.85rem;
+      border: 1.5px solid var(--blue);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: #fff;
+      cursor: pointer;
+      outline: none;
+      transition: all 0.2s;
+    }
+    .scenario-dropdown:focus {
+      box-shadow: 0 0 0 3px rgba(0,74,173,0.15);
+    }
+    .data-mgmt-buttons {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-danger-outline {
+      border: 1.5px solid var(--red);
+      color: var(--red);
+      background: #fff;
+      font-weight: 600;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+    .btn-danger-outline:hover {
+      background: var(--red-bg);
+    }
+
+    /* Scenario Callout */
+    .scenario-callout {
+      background: var(--blue-light);
+      border-left: 4px solid var(--blue);
+      border-radius: 8px;
+      padding: 0.85rem 1.25rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.88rem;
+      line-height: 1.5;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      color: var(--navy);
+    }
+    .scenario-callout.warning {
+      background: var(--amber-bg);
+      border-left-color: var(--amber);
+      color: #78350f;
+    }
+    .scenario-callout.danger {
+      background: var(--red-bg);
+      border-left-color: var(--red);
+      color: #7f1d1d;
+    }
+    .scenario-callout.success {
+      background: var(--green-bg);
+      border-left-color: var(--green);
+      color: #064e3b;
+    }
+    .scenario-icon {
+      font-size: 1.3rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    /* QC Logbook Quality KPI Header */
+    .logbook-kpi-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .log-kpi-card {
+      background: var(--gray-50);
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      padding: 0.65rem 0.9rem;
+      text-align: center;
+    }
+    .log-kpi-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--gray-600);
+      margin-bottom: 0.2rem;
+    }
+    .log-kpi-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .log-kpi-val.green { color: var(--green); }
+    .log-kpi-val.amber { color: var(--amber); }
+    .log-kpi-val.red { color: var(--red); }
+
+    /* QC Log Filter Tabs */
+    .log-filter-group {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .log-filter-btn {
+      padding: 0.3rem 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--gray-200);
+      background: #fff;
+      color: var(--gray-700);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .log-filter-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+    .log-filter-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #fff;
+    }
+
+    /* Editable CAPA cell */
+    .capa-edit-input {
+      width: 100%;
+      padding: 0.25rem 0.5rem;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      background: transparent;
+      color: var(--gray-800);
+      transition: all 0.2s;
+    }
+    .capa-edit-input:hover {
+      border-color: var(--gray-200);
+      background: #fff;
+    }
+    .capa-edit-input:focus {
+      border-color: var(--blue);
+      background: #fff;
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(0,74,173,0.1);
+    }
+
+  </style>
+</head>
       <body>
         <table class="header-table">
           <tr>
@@ -2197,7 +3287,19 @@
             </td>
           </tr>
         </table>
-      </body>
+      
+<!-- Datalist gợi ý CAPA chuẩn ISO 15189 -->
+<datalist id="capaQuickSuggestions">
+  <option value="Đủ điều kiện trả kết quả xét nghiệm."></option>
+  <option value="Cho phép trả kết quả. Giám sát chặt chẽ lượt chạy tiếp theo."></option>
+  <option value="DỪNG TRẢ KẾT QUẢ: Pha lại ống QC mới từ lọ bảo quản và đo lại."></option>
+  <option value="DỪNG TRẢ KẾT QUẢ: Hiệu chuẩn lại xét nghiệm (Calib lại)."></option>
+  <option value="DỪNG TRẢ KẾT QUẢ: Thay lọ thuốc thử mới và kiểm tra nhiệt độ buồng ủ."></option>
+  <option value="DỪNG TRẢ KẾT QUẢ: Bảo dưỡng kim hút, rửa cuvette và chạy lại QC."></option>
+  <option value="DỪNG TRẢ KẾT QUẢ: Liên hệ kỹ sư hãng kiểm tra hệ thống quang học."></option>
+</datalist>
+
+</body>
       </html>
     `;
 
@@ -2289,5 +3391,17 @@
     recalculate();
   });
 </script>
+
+<!-- Datalist gợi ý CAPA chuẩn ISO 15189 -->
+<datalist id="capaQuickSuggestions">
+  <option value="Đủ điều kiện trả kết quả xét nghiệm."></option>
+  <option value="Cho phép trả kết quả. Giám sát chặt chẽ lượt chạy tiếp theo."></option>
+  <option value="DỪNG TRẢ KẾT QUẢ: Pha lại ống QC mới từ lọ bảo quản và đo lại."></option>
+  <option value="DỪNG TRẢ KẾT QUẢ: Hiệu chuẩn lại xét nghiệm (Calib lại)."></option>
+  <option value="DỪNG TRẢ KẾT QUẢ: Thay lọ thuốc thử mới và kiểm tra nhiệt độ buồng ủ."></option>
+  <option value="DỪNG TRẢ KẾT QUẢ: Bảo dưỡng kim hút, rửa cuvette và chạy lại QC."></option>
+  <option value="DỪNG TRẢ KẾT QUẢ: Liên hệ kỹ sư hãng kiểm tra hệ thống quang học."></option>
+</datalist>
+
 </body>
 </html>
