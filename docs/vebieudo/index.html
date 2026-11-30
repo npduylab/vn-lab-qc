@@ -4,10 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vẽ Biểu Đồ Levey-Jennings & Đánh Giá Westgard Sigma Online | VN-Lab-QC</title>
-  <meta name="description" content="Công cụ trực tuyến vẽ biểu đồ Levey-Jennings nguyên bản theo giá trị nồng độ thực tế, kiểm soát quy tắc Westgard Sigma, kiểm định ngoại lai Grubbs, in ấn báo cáo A4 và xuất file Word chuẩn ISO 15189." />
+  <meta name="description" content="Công cụ trực tuyến vẽ biểu đồ Levey-Jennings nguyên bản theo giá trị nồng độ thực tế, kiểm soát quy tắc Westgard Sigma, bảng ma trận nhập nhanh 31 ngày, sao chép/tải ảnh, in ấn báo cáo A4 và xuất file Word chuẩn ISO 15189." />
   <meta name="author" content="CN. Nguyễn Phúc Duy - NPDuyLab (https://npduylab.com)" />
   <meta property="og:title" content="Vẽ Biểu Đồ Levey-Jennings & Đánh Giá Westgard Sigma Online | VN-Lab-QC" />
-  <meta property="og:description" content="Vẽ biểu đồ Levey-Jennings nguyên bản, kiểm tra quy tắc Westgard cổ điển & đa mức, kiểm định Grubbs, in ấn báo cáo A4 và xuất file Word .docx chuẩn y khoa." />
+  <meta property="og:description" content="Vẽ biểu đồ Levey-Jennings nguyên bản, kiểm tra quy tắc Westgard cổ điển & đa mức, bảng ngang 31 ngày, tải ảnh 2K/copy, in báo cáo A4 và xuất file Word .docx." />
   <meta property="og:url" content="https://npduylab.com/qc/vebieudo/" />
   <meta property="og:type" content="website" />
   <link rel="canonical" href="https://npduylab.com/qc/vebieudo/" />
@@ -120,6 +120,21 @@
     .btn-amber:hover { background: #d97706; }
     .btn-danger { background: var(--red); color: #fff; }
     .btn-danger:hover { background: #dc2626; }
+    .btn-outline-dark {
+      background: #fff;
+      color: var(--navy);
+      border: 1px solid var(--gray-200);
+      padding: 0.4rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-outline-dark:hover {
+      background: var(--gray-100);
+      border-color: #94a3b8;
+    }
 
     main {
       max-width: 1400px;
@@ -178,7 +193,7 @@
       box-shadow: 0 2px 8px rgba(10, 37, 64, 0.15);
     }
 
-    /* Chart Mode Selector */
+    /* Chart Mode Bar */
     .chart-mode-bar {
       display: flex;
       justify-content: space-between;
@@ -272,7 +287,7 @@
       padding: 1.25rem;
       box-shadow: var(--shadow);
       position: relative;
-      margin-bottom: 1rem;
+      margin-bottom: 1.25rem;
     }
     .chart-title-wrap {
       display: flex;
@@ -304,7 +319,7 @@
     svg.lj-svg {
       width: 100%;
       height: auto;
-      max-height: 380px;
+      max-height: 340px;
       display: block;
       user-select: none;
       background: #fff;
@@ -318,6 +333,141 @@
     .qc-pt:hover { r: 6.5; }
     .qc-pt-err { fill: var(--red) !important; stroke: #fff !important; stroke-width: 2 !important; }
     .qc-pt-warn { fill: var(--amber) !important; stroke: #fff !important; stroke-width: 2 !important; }
+
+    /* Action Toolbar below each chart */
+    .chart-actions-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--gray-100);
+    }
+    .style-select-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gray-700);
+    }
+    .style-dropdown {
+      padding: 0.35rem 0.65rem;
+      border: 1px solid var(--gray-200);
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: #fff;
+      cursor: pointer;
+    }
+    .chart-action-buttons {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+
+    /* Horizontal Matrix Table under each chart */
+    .matrix-card {
+      margin-top: 0.85rem;
+      background: #f8fafc;
+      border: 1px solid var(--gray-200);
+      border-radius: 10px;
+      padding: 0.75rem 1rem;
+    }
+    .matrix-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+    .matrix-scroll-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .matrix-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      text-align: center;
+    }
+    .matrix-table th, .matrix-table td {
+      padding: 0.35rem 0.25rem;
+      border-bottom: 1px solid var(--gray-200);
+      border-right: 1px solid var(--gray-200);
+      min-width: 48px;
+    }
+    .matrix-table th {
+      background: #f1f5f9;
+      color: var(--gray-700);
+      font-weight: 700;
+      font-size: 0.75rem;
+    }
+    .matrix-sticky {
+      position: sticky;
+      left: 0;
+      background: #0a2540 !important;
+      color: #fff !important;
+      font-weight: 700;
+      text-align: left;
+      padding-left: 0.75rem !important;
+      min-width: 130px !important;
+      z-index: 3;
+      box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    }
+    .matrix-inp {
+      width: 46px;
+      padding: 0.2rem 0.15rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      text-align: right;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--navy);
+      background: #fff;
+      transition: all 0.15s ease;
+    }
+    .matrix-inp:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 2px rgba(0,74,173,0.15);
+      background: #eff6ff;
+    }
+    .matrix-empty-inp {
+      background: #f8fafc;
+      color: #94a3b8;
+      border-style: dashed;
+    }
+    .matrix-empty-inp:focus {
+      background: #fff;
+      color: var(--navy);
+      border-style: solid;
+    }
+    .matrix-z {
+      display: inline-block;
+      padding: 0.1rem 0.3rem;
+      border-radius: 3px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+    .matrix-tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 800;
+      padding: 0.1rem 0.3rem;
+      border-radius: 3px;
+    }
+    .matrix-pass { background: #d1fae5; color: #065f46; }
+    .matrix-warn { background: #fef3c7; color: #92400e; }
+    .matrix-err { background: #fee2e2; color: #991b1b; }
+    .matrix-empty { color: #cbd5e1; font-size: 0.75rem; }
 
     /* Tooltip */
     #chartTooltip {
@@ -438,7 +588,7 @@
     /* Print Template & Styling */
     @media print {
       body { background: #fff; color: #000; font-size: 11pt; }
-      header, .module-nav, .chart-mode-bar, .control-panel, .adsense-wrapper, .header-actions, .btn, .no-print, footer {
+      header, .module-nav, .chart-mode-bar, .control-panel, .adsense-wrapper, .header-actions, .btn, .no-print, footer, .chart-actions-toolbar, .matrix-card {
         display: none !important;
       }
       main { max-width: 100%; margin: 0; padding: 0; gap: 0.5rem; }
@@ -640,7 +790,7 @@
 
   <!-- CHARTS CONTAINER -->
   <div id="chartsContainer">
-    <!-- PANEL LEVEY-JENNINGS NGUYÊN BẢN (NỒNG ĐỘ THỰC TẾ) -->
+    <!-- PANEL LEVEY-JENNINGS NGUYÊN BẢN (NỒNG ĐỘ THỰC TẾ TỪNG MỨC) -->
     <div id="panelOriginalCharts">
       <!-- Chart Level 1 -->
       <section class="chart-panel" id="secChartL1">
@@ -655,6 +805,38 @@
         </div>
         <div style="overflow-x:auto;">
           <svg id="svgChartL1" class="lj-svg" viewBox="0 0 1000 320"></svg>
+        </div>
+
+        <!-- Action Toolbar below Chart L1 -->
+        <div class="chart-actions-toolbar no-print">
+          <div class="style-select-wrap">
+            <label for="selStyleL1">🎨 Kiểu đường kẻ:</label>
+            <select id="selStyleL1" class="style-dropdown" onchange="changeLineStyle(this.value)">
+              <option value="solid">Nét liền (Solid - Mặc định)</option>
+              <option value="smooth">Đường cong mềm mại (Smooth Spline)</option>
+              <option value="dashed">Nét đứt (Dashed)</option>
+              <option value="step">Đường bậc thang (Stepped Line)</option>
+              <option value="points">Chỉ hiển thị điểm đo (Scatter Only)</option>
+            </select>
+          </div>
+          <div class="chart-action-buttons">
+            <button class="btn btn-outline-dark" onclick="copyChartImage('svgChartL1', 'Mức 1')">📋 Sao chép ảnh</button>
+            <button class="btn btn-primary" onclick="downloadChartImage('svgChartL1', 'Levey-Jennings-Muc1.png')">📥 Tải ảnh PNG (2K)</button>
+            <button class="btn btn-outline" style="color:var(--gray-700); border-color:var(--gray-200);" onclick="downloadSvg('svgChartL1', 'Levey-Jennings-Muc1.svg')">SVG</button>
+          </div>
+        </div>
+
+        <!-- Horizontal Matrix Table below Chart L1 -->
+        <div class="matrix-card no-print">
+          <div class="matrix-header">
+            <div style="font-weight:700; color:var(--navy); font-size:0.86rem;">
+              📝 Bảng Ma Trận Nhập & Chỉnh Sửa Nhanh Theo Ngày (1 - 31) — Mức 1
+            </div>
+            <div style="font-size:0.75rem; color:var(--gray-600);">
+              Nhập trực tiếp giá trị vào ô để biểu đồ tự động cập nhật ngay
+            </div>
+          </div>
+          <div id="matrixContainerL1"></div>
         </div>
       </section>
 
@@ -672,6 +854,38 @@
         <div style="overflow-x:auto;">
           <svg id="svgChartL2" class="lj-svg" viewBox="0 0 1000 320"></svg>
         </div>
+
+        <!-- Action Toolbar below Chart L2 -->
+        <div class="chart-actions-toolbar no-print">
+          <div class="style-select-wrap">
+            <label for="selStyleL2">🎨 Kiểu đường kẻ:</label>
+            <select id="selStyleL2" class="style-dropdown" onchange="changeLineStyle(this.value)">
+              <option value="solid">Nét liền (Solid - Mặc định)</option>
+              <option value="smooth">Đường cong mềm mại (Smooth Spline)</option>
+              <option value="dashed">Nét đứt (Dashed)</option>
+              <option value="step">Đường bậc thang (Stepped Line)</option>
+              <option value="points">Chỉ hiển thị điểm đo (Scatter Only)</option>
+            </select>
+          </div>
+          <div class="chart-action-buttons">
+            <button class="btn btn-outline-dark" onclick="copyChartImage('svgChartL2', 'Mức 2')">📋 Sao chép ảnh</button>
+            <button class="btn btn-primary" onclick="downloadChartImage('svgChartL2', 'Levey-Jennings-Muc2.png')">📥 Tải ảnh PNG (2K)</button>
+            <button class="btn btn-outline" style="color:var(--gray-700); border-color:var(--gray-200);" onclick="downloadSvg('svgChartL2', 'Levey-Jennings-Muc2.svg')">SVG</button>
+          </div>
+        </div>
+
+        <!-- Horizontal Matrix Table below Chart L2 -->
+        <div class="matrix-card no-print">
+          <div class="matrix-header">
+            <div style="font-weight:700; color:var(--navy); font-size:0.86rem;">
+              📝 Bảng Ma Trận Nhập & Chỉnh Sửa Nhanh Theo Ngày (1 - 31) — Mức 2
+            </div>
+            <div style="font-size:0.75rem; color:var(--gray-600);">
+              Nhập trực tiếp giá trị vào ô để biểu đồ tự động cập nhật ngay
+            </div>
+          </div>
+          <div id="matrixContainerL2"></div>
+        </div>
       </section>
 
       <!-- Chart Level 3 (If CBC) -->
@@ -687,6 +901,38 @@
         </div>
         <div style="overflow-x:auto;">
           <svg id="svgChartL3" class="lj-svg" viewBox="0 0 1000 320"></svg>
+        </div>
+
+        <!-- Action Toolbar below Chart L3 -->
+        <div class="chart-actions-toolbar no-print">
+          <div class="style-select-wrap">
+            <label for="selStyleL3">🎨 Kiểu đường kẻ:</label>
+            <select id="selStyleL3" class="style-dropdown" onchange="changeLineStyle(this.value)">
+              <option value="solid">Nét liền (Solid - Mặc định)</option>
+              <option value="smooth">Đường cong mềm mại (Smooth Spline)</option>
+              <option value="dashed">Nét đứt (Dashed)</option>
+              <option value="step">Đường bậc thang (Stepped Line)</option>
+              <option value="points">Chỉ hiển thị điểm đo (Scatter Only)</option>
+            </select>
+          </div>
+          <div class="chart-action-buttons">
+            <button class="btn btn-outline-dark" onclick="copyChartImage('svgChartL3', 'Mức 3')">📋 Sao chép ảnh</button>
+            <button class="btn btn-primary" onclick="downloadChartImage('svgChartL3', 'Levey-Jennings-Muc3.png')">📥 Tải ảnh PNG (2K)</button>
+            <button class="btn btn-outline" style="color:var(--gray-700); border-color:var(--gray-200);" onclick="downloadSvg('svgChartL3', 'Levey-Jennings-Muc3.svg')">SVG</button>
+          </div>
+        </div>
+
+        <!-- Horizontal Matrix Table below Chart L3 -->
+        <div class="matrix-card no-print">
+          <div class="matrix-header">
+            <div style="font-weight:700; color:var(--navy); font-size:0.86rem;">
+              📝 Bảng Ma Trận Nhập & Chỉnh Sửa Nhanh Theo Ngày (1 - 31) — Mức 3
+            </div>
+            <div style="font-size:0.75rem; color:var(--gray-600);">
+              Nhập trực tiếp giá trị vào ô để biểu đồ tự động cập nhật ngay
+            </div>
+          </div>
+          <div id="matrixContainerL3"></div>
         </div>
       </section>
     </div>
@@ -704,6 +950,23 @@
       </div>
       <div style="overflow-x:auto;">
         <svg id="svgChartZScore" class="lj-svg" viewBox="0 0 1000 380"></svg>
+      </div>
+      <!-- Action Toolbar below ZScore Chart -->
+      <div class="chart-actions-toolbar no-print">
+        <div class="style-select-wrap">
+          <label>🎨 Kiểu đường kẻ:</label>
+          <select class="style-dropdown" onchange="changeLineStyle(this.value)">
+            <option value="solid">Nét liền (Solid - Mặc định)</option>
+            <option value="smooth">Đường cong mềm mại (Smooth Spline)</option>
+            <option value="dashed">Nét đứt (Dashed)</option>
+            <option value="step">Đường bậc thang (Stepped Line)</option>
+            <option value="points">Chỉ hiển thị điểm đo (Scatter Only)</option>
+          </select>
+        </div>
+        <div class="chart-action-buttons">
+          <button class="btn btn-outline-dark" onclick="copyChartImage('svgChartZScore', 'ZScore')">📋 Sao chép ảnh</button>
+          <button class="btn btn-primary" onclick="downloadChartImage('svgChartZScore', 'Levey-Jennings-ZScore.png')">📥 Tải ảnh PNG (2K)</button>
+        </div>
       </div>
     </section>
   </div>
@@ -883,6 +1146,7 @@
 
   let currentModule = "chem"; // "chem" or "cbc"
   let chartMode = "original"; // "original", "zscore", "both"
+  let currentLineStyle = "solid"; // "solid", "smooth", "dashed", "step", "points"
   let qcData = JSON.parse(JSON.stringify(CHEM_SAMPLE));
 
   function setChartMode(mode) {
@@ -893,6 +1157,14 @@
 
     document.getElementById("panelOriginalCharts").style.display = (mode === "original" || mode === "both") ? "block" : "none";
     document.getElementById("panelZScoreChart").style.display = (mode === "zscore" || mode === "both") ? "block" : "none";
+  }
+
+  function changeLineStyle(style) {
+    currentLineStyle = style;
+    // Synchronize all dropdowns
+    const dropdowns = document.querySelectorAll(".style-dropdown");
+    dropdowns.forEach(dd => { dd.value = style; });
+    recalculate();
   }
 
   function switchModule(mod) {
@@ -1039,6 +1311,41 @@
   }
 
   // ==========================================
+  // HÀM TẠO PATH SVG CHO CÁC STYLE ĐƯỜNG KẺ
+  // ==========================================
+  function getSmoothSvgPath(pts) {
+    if (!pts || pts.length === 0) return "";
+    if (pts.length === 1) return `M ${pts[0].x} ${pts[0].y}`;
+    if (pts.length === 2) return `M ${pts[0].x} ${pts[0].y} L ${pts[1].x} ${pts[1].y}`;
+
+    let d = `M ${pts[0].x} ${pts[0].y}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = i > 0 ? pts[i - 1] : pts[i];
+      const p1 = pts[i];
+      const p2 = pts[i + 1];
+      const p3 = i < pts.length - 2 ? pts[i + 2] : p2;
+
+      const cp1x = p1.x + (p2.x - p0.x) / 6;
+      const cp1y = p1.y + (p2.y - p0.y) / 6;
+      const cp2x = p2.x - (p3.x - p1.x) / 6;
+      const cp2y = p2.y - (p3.y - p1.y) / 6;
+
+      d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+    }
+    return d;
+  }
+
+  function getSteppedSvgPath(pts) {
+    if (!pts || pts.length === 0) return "";
+    if (pts.length === 1) return `M ${pts[0].x} ${pts[0].y}`;
+    let d = `M ${pts[0].x} ${pts[0].y}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      d += ` H ${pts[i + 1].x} V ${pts[i + 1].y}`;
+    }
+    return d;
+  }
+
+  // ==========================================
   // HÀM VẼ BIỂU ĐỒ LEVEY-JENNINGS NGUYÊN BẢN (NỒNG ĐỘ THỰC TẾ)
   // ==========================================
   function renderOriginalLeveyJenningsSVG(svgId, evaluated, valKey, zKey, meanVal, sdVal, unitStr, strokeColor) {
@@ -1088,7 +1395,6 @@
       const val = meanVal + l.mult * sdVal;
       const y = yForVal(val);
       html += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" class="${l.cls}" />`;
-      // Actual value label + SD tag
       html += `<text x="${padL - 8}" y="${y + 4}" fill="#374151" font-size="11" text-anchor="end" font-weight="600">
         ${val.toFixed(2)} (${l.tag})
       </text>`;
@@ -1103,9 +1409,20 @@
       }
     });
 
-    // Concentration Polyline
-    const points = evaluated.map((r, i) => `${xForIdx(i)},${yForVal(r[valKey])}`).join(" ");
-    html += `<polyline fill="none" stroke="${strokeColor}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="${points}" />`;
+    // Render Data Lines based on selected line style
+    const pts = evaluated.map((r, i) => ({ x: xForIdx(i), y: yForVal(r[valKey]) }));
+    if (currentLineStyle === "solid") {
+      const polyPts = pts.map(p => `${p.x},${p.y}`).join(" ");
+      html += `<polyline fill="none" stroke="${strokeColor}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="${polyPts}" />`;
+    } else if (currentLineStyle === "dashed") {
+      const polyPts = pts.map(p => `${p.x},${p.y}`).join(" ");
+      html += `<polyline fill="none" stroke="${strokeColor}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,4" points="${polyPts}" />`;
+    } else if (currentLineStyle === "smooth") {
+      html += `<path fill="none" stroke="${strokeColor}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="${getSmoothSvgPath(pts)}" />`;
+    } else if (currentLineStyle === "step") {
+      html += `<path fill="none" stroke="${strokeColor}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="${getSteppedSvgPath(pts)}" />`;
+    }
+    // "points" mode renders no line connecting the dots
 
     // Points
     evaluated.forEach((r, i) => {
@@ -1133,6 +1450,118 @@
     });
 
     svg.innerHTML = html;
+  }
+
+  // ==========================================
+  // HÀM RENDER BẢNG MA TRẬN NGANG (NGÀY 1 - 31 | NỒNG ĐỘ | Z-SCORE)
+  // ==========================================
+  function renderMatrixTable(containerId, evaluated, valKey, zKey, meanVal, sdVal, unitStr) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+
+    const dayMap = {};
+    evaluated.forEach(r => {
+      dayMap[r.day] = r;
+    });
+
+    let thDays = "";
+    let tdVals = "";
+    let tdZScores = "";
+    let tdStatus = "";
+
+    for (let d = 1; d <= 31; d++) {
+      const item = dayMap[d];
+      thDays += `<th>${d}</th>`;
+
+      if (item && item[valKey] !== undefined && item[valKey] !== null) {
+        const val = item[valKey];
+        const z = item[zKey];
+        let bgCls = "matrix-pass";
+        if (item.status.includes("VI PHẠM")) bgCls = "matrix-err";
+        else if (item.status.includes("CẢNH BÁO")) bgCls = "matrix-warn";
+
+        tdVals += `
+          <td>
+            <input type="number" step="0.01" class="matrix-inp" value="${val}"
+              onchange="updateMatrixCell(${d}, '${valKey}', this.value)"
+              title="Sửa giá trị Ngày ${d}" />
+          </td>
+        `;
+        tdZScores += `
+          <td>
+            <span class="matrix-z ${bgCls}">${z >= 0 ? '+' : ''}${z.toFixed(2)}</span>
+          </td>
+        `;
+        tdStatus += `
+          <td>
+            <span class="matrix-tag ${bgCls}">${item.rules.length > 0 ? item.rules[0] : 'ĐẠT'}</span>
+          </td>
+        `;
+      } else {
+        // Empty day slot ready for quick entry
+        tdVals += `
+          <td>
+            <input type="number" step="0.01" class="matrix-inp matrix-empty-inp" placeholder="--"
+              onchange="updateMatrixCell(${d}, '${valKey}', this.value)"
+              title="Nhập kết quả Ngày ${d} để vẽ tiếp" />
+          </td>
+        `;
+        tdZScores += `<td><span class="matrix-empty">--</span></td>`;
+        tdStatus += `<td><span class="matrix-empty">--</span></td>`;
+      }
+    }
+
+    container.innerHTML = `
+      <div class="matrix-scroll-wrap">
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th class="matrix-sticky">Ngày</th>
+              ${thDays}
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="matrix-sticky"><strong>Nồng độ (${unitStr})</strong></td>
+              ${tdVals}
+            </tr>
+            <tr>
+              <td class="matrix-sticky"><strong>Z-Score</strong></td>
+              ${tdZScores}
+            </tr>
+            <tr>
+              <td class="matrix-sticky"><strong>Đánh giá</strong></td>
+              ${tdStatus}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function updateMatrixCell(day, key, valStr) {
+    const val = parseFloat(valStr);
+    if (isNaN(val)) return;
+
+    const existing = qcData.find(x => x.day === day);
+    if (existing) {
+      existing[key] = val;
+    } else {
+      // Add new day entry
+      const newEntry = {
+        day: day,
+        date: `2026-11-${day < 10 ? '0' + day : day}`,
+        l1: key === 'l1' ? val : (parseFloat(document.getElementById('cfgMeanL1').value) || 5.50),
+        l2: key === 'l2' ? val : (parseFloat(document.getElementById('cfgMeanL2').value) || 14.20)
+      };
+      if (currentModule === 'cbc') {
+        newEntry.l3 = key === 'l3' ? val : (parseFloat(document.getElementById('cfgMeanL3').value) || 18.00);
+      }
+      qcData.push(newEntry);
+      qcData.sort((a, b) => a.day - b.day);
+    }
+    recalculate();
+    showToast(`✅ Đã cập nhật kết quả Ngày ${day}!`);
   }
 
   // ==========================================
@@ -1186,30 +1615,142 @@
       }
     });
 
-    const makePath = (zKey, strokeColor) => {
-      const pts = evaluated.map((r, i) => `${xForIdx(i)},${yForZ(r[zKey])}`).join(" ");
-      return `<polyline fill="none" stroke="${strokeColor}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${pts}" />`;
+    const drawLine = (zKey, strokeColor) => {
+      const pts = evaluated.map((r, i) => ({ x: xForIdx(i), y: yForZ(r[zKey]) }));
+      if (currentLineStyle === "solid") {
+        return `<polyline fill="none" stroke="${strokeColor}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${pts.map(p=>p.x+','+p.y).join(' ')}" />`;
+      } else if (currentLineStyle === "dashed") {
+        return `<polyline fill="none" stroke="${strokeColor}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,4" points="${pts.map(p=>p.x+','+p.y).join(' ')}" />`;
+      } else if (currentLineStyle === "smooth") {
+        return `<path fill="none" stroke="${strokeColor}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="${getSmoothSvgPath(pts)}" />`;
+      } else if (currentLineStyle === "step") {
+        return `<path fill="none" stroke="${strokeColor}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="${getSteppedSvgPath(pts)}" />`;
+      }
+      return "";
     };
 
-    html += makePath("z1", "#004aad");
-    html += makePath("z2", "#d97706");
+    html += drawLine("z1", "#004aad");
+    html += drawLine("z2", "#d97706");
     if (currentModule === "cbc") {
-      html += makePath("z3", "#0d9488");
+      html += drawLine("z3", "#0d9488");
     }
 
     // Points
-    const drawPts = (zKey, valKey, color) => {
+    const drawPts = (zKey, color) => {
       evaluated.forEach((r, i) => {
         const x = xForIdx(i);
         const y = yForZ(r[zKey]);
         html += `<circle cx="${x}" cy="${y}" r="4" fill="${color}" stroke="#fff" stroke-width="1.5" />`;
       });
     };
-    drawPts("z1", "l1", "#004aad");
-    drawPts("z2", "l2", "#d97706");
-    if (currentModule === "cbc") drawPts("z3", "l3", "#0d9488");
+    drawPts("z1", "#004aad");
+    drawPts("z2", "#d97706");
+    if (currentModule === "cbc") drawPts("z3", "#0d9488");
 
     svg.innerHTML = html;
+  }
+
+  // ==========================================
+  // HÀM SAO CHÉP & TẢI ẢNH BIỂU ĐỒ (COPY & DOWNLOAD)
+  // ==========================================
+  function svgToPngBlob(svgElement) {
+    return new Promise((resolve, reject) => {
+      if (!svgElement) return reject("No SVG element found");
+      const serializer = new XMLSerializer();
+      let source = serializer.serializeToString(svgElement);
+      source = '<?xml version="1.0" standalone="no"?>\r\n' + source;
+      const url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(source);
+
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement("canvas");
+        const scale = 2; // High-resolution 2x for sharp print/presentation
+        const w = (svgElement.viewBox.baseVal.width || 1000);
+        const h = (svgElement.viewBox.baseVal.height || 320);
+        canvas.width = w * scale;
+        canvas.height = h * scale;
+        const ctx = canvas.getContext("2d");
+        ctx.scale(scale, scale);
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        canvas.toBlob((blob) => {
+          if (blob) resolve(blob);
+          else reject("Canvas toBlob failed");
+        }, "image/png");
+      };
+      img.onerror = reject;
+      img.src = url;
+    });
+  }
+
+  function copyChartImage(svgId, label) {
+    const svg = document.getElementById(svgId);
+    if (!svg) return;
+    svgToPngBlob(svg).then(blob => {
+      if (navigator.clipboard && window.ClipboardItem) {
+        navigator.clipboard.write([
+          new ClipboardItem({ 'image/png': blob })
+        ]).then(() => {
+          showToast(`📋 Đã sao chép ảnh biểu đồ ${label} vào Clipboard! Bạn có thể dán (Ctrl+V) vào Word, Zalo, Excel.`);
+        }).catch(err => {
+          console.warn("Clipboard write failed, downloading instead:", err);
+          downloadChartImage(svgId, `Levey-Jennings-${label}.png`);
+        });
+      } else {
+        downloadChartImage(svgId, `Levey-Jennings-${label}.png`);
+      }
+    }).catch(err => {
+      alert("Không thể chuyển đổi ảnh: " + err);
+    });
+  }
+
+  function downloadChartImage(svgId, filename) {
+    const svg = document.getElementById(svgId);
+    if (!svg) return;
+    svgToPngBlob(svg).then(blob => {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename || "levey-jennings-chart.png";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast(`📥 Đã tải xuống ảnh: ${filename}`);
+    });
+  }
+
+  function downloadSvg(svgId, filename) {
+    const svg = document.getElementById(svgId);
+    if (!svg) return;
+    const serializer = new XMLSerializer();
+    let source = serializer.serializeToString(svg);
+    source = '<?xml version="1.0" standalone="no"?>\r\n' + source;
+    const blob = new Blob([source], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename || "levey-jennings.svg";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    showToast(`📥 Đã tải xuống file SVG: ${filename}`);
+  }
+
+  function showToast(msg) {
+    let toast = document.getElementById("qcToast");
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = "qcToast";
+      toast.style.cssText = "position:fixed; bottom:25px; right:25px; background:rgba(10,37,64,0.92); color:#fff; padding:12px 20px; border-radius:10px; font-size:0.9rem; font-weight:600; z-index:9999; box-shadow:0 8px 24px rgba(0,0,0,0.3); transition:opacity 0.3s ease; pointer-events:none;";
+      document.body.appendChild(toast);
+    }
+    toast.innerText = msg;
+    toast.style.opacity = "1";
+    toast.style.display = "block";
+    clearTimeout(toast._timer);
+    toast._timer = setTimeout(() => {
+      toast.style.opacity = "0";
+      setTimeout(() => toast.style.display = "none", 300);
+    }, 3500);
   }
 
   function showTooltip(evt, el) {
@@ -1235,7 +1776,7 @@
   }
 
   // ==========================================
-  // RENDER BẢNG DỮ LIỆU
+  // RENDER BẢNG DỮ LIỆU ĐÁNH GIÁ ISO
   // ==========================================
   function renderTable(evaluated) {
     const isCBC = (currentModule === "cbc");
@@ -1370,8 +1911,10 @@
     }
 
     qcData.push(newObj);
+    qcData.sort((a, b) => a.day - b.day);
     closeAddDayModal();
     recalculate();
+    showToast(`✅ Đã thêm thành công kết quả Ngày ${day}!`);
   }
 
   // ==========================================
@@ -1433,17 +1976,24 @@
     document.getElementById("subSigma").innerText =
       `TEa: ${targets.tea}% | Bias: ${bias1.toFixed(2)}% | ${sigma1 >= 6 ? 'Đẳng cấp Thế giới' : sigma1 >= 4 ? 'Chất lượng Tốt' : 'Cần Cải tiến'}`;
 
-    // Render Original Levey-Jennings charts (with actual concentration units)
+    // 1. Render Original Levey-Jennings charts (actual concentration units)
     renderOriginalLeveyJenningsSVG("svgChartL1", evaluated, "l1", "z1", targets.m1, targets.sd1, unit, "#004aad");
     renderOriginalLeveyJenningsSVG("svgChartL2", evaluated, "l2", "z2", targets.m2, targets.sd2, unit, "#d97706");
     if (currentModule === "cbc") {
       renderOriginalLeveyJenningsSVG("svgChartL3", evaluated, "l3", "z3", targets.m3, targets.sd3, unit, "#0d9488");
     }
 
-    // Render Z-score chart
+    // 2. Render Horizontal Matrix Tables (Ngày 1 - 31 | Nồng độ | Z-Score) under each chart
+    renderMatrixTable("matrixContainerL1", evaluated, "l1", "z1", targets.m1, targets.sd1, unit);
+    renderMatrixTable("matrixContainerL2", evaluated, "l2", "z2", targets.m2, targets.sd2, unit);
+    if (currentModule === "cbc") {
+      renderMatrixTable("matrixContainerL3", evaluated, "l3", "z3", targets.m3, targets.sd3, unit);
+    }
+
+    // 3. Render Z-score chart
     renderZScoreSVG(evaluated);
 
-    // Render Table
+    // 4. Render Table
     renderTable(evaluated);
   }
 
@@ -1468,14 +2018,16 @@
     // Convert SVG to PNG Base64 for embedding into Word
     let imgL1Base64 = "";
     try {
-      imgL1Base64 = await svgToPngBase64(document.getElementById("svgChartL1"));
+      const blob = await svgToPngBlob(document.getElementById("svgChartL1"));
+      imgL1Base64 = await blobToBase64(blob);
     } catch (e) {
       console.warn("Could not convert SVG L1 to Image:", e);
     }
 
     let imgL2Base64 = "";
     try {
-      imgL2Base64 = await svgToPngBase64(document.getElementById("svgChartL2"));
+      const blob = await svgToPngBlob(document.getElementById("svgChartL2"));
+      imgL2Base64 = await blobToBase64(blob);
     } catch (e) {
       console.warn("Could not convert SVG L2 to Image:", e);
     }
@@ -1531,7 +2083,6 @@
         </style>
       </head>
       <body>
-        <!-- Header cơ quan -->
         <table class="header-table">
           <tr>
             <td style="width: 50%; font-weight: bold;">
@@ -1630,7 +2181,6 @@
           </tbody>
         </table>
 
-        <!-- Bảng chữ ký phê duyệt -->
         <table class="sig-table">
           <tr>
             <td style="width:33%;">
@@ -1658,30 +2208,14 @@
     const sanitizedName = testName.toLowerCase().replace(/[^a-z0-9]/g, '-');
     a.download = `Bao-Cao-IQC-Levey-Jennings-${sanitizedName}-Thang-11-2026.doc`;
     a.click();
+    showToast("📄 Đã xuất file báo cáo Word (.doc) thành công!");
   }
 
-  function svgToPngBase64(svgElement) {
+  function blobToBase64(blob) {
     return new Promise((resolve) => {
-      if (!svgElement) { resolve(""); return; }
-      const serializer = new XMLSerializer();
-      let source = serializer.serializeToString(svgElement);
-      // Clean up XML
-      source = '<?xml version="1.0" standalone="no"?>\r\n' + source;
-      const url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(source);
-
-      const img = new Image();
-      img.onload = function() {
-        const canvas = document.createElement("canvas");
-        canvas.width = 1000;
-        canvas.height = 320;
-        const ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#ffffff";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(img, 0, 0);
-        resolve(canvas.toDataURL("image/png"));
-      };
-      img.onerror = function() { resolve(""); };
-      img.src = url;
+      const reader = new FileReader();
+      reader.onloadend = () => resolve(reader.result);
+      reader.readAsDataURL(blob);
     });
   }
 
@@ -1748,6 +2282,7 @@
     a.href = url;
     a.download = `vn-lab-qc-report-${currentModule}.csv`;
     a.click();
+    showToast("📥 Đã xuất file CSV thành công!");
   }
 
   window.addEventListener("DOMContentLoaded", () => {
