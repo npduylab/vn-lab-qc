@@ -543,6 +543,9 @@
       z-index: 1000;
       padding: 1rem;
     }
+    .modal-overlay.active {
+      display: flex !important;
+    }
     .modal-card {
       background: #fff;
       border-radius: 16px;
@@ -1796,11 +1799,19 @@
   // CHỨC NĂNG LÀM SẠCH DỮ LIỆU (CLEAR DATA)
   // ===================================================================
   function openClearDataModal() {
-    document.getElementById("clearDataModal").classList.add("active");
+    const m = document.getElementById("clearDataModal");
+    if (m) {
+      m.style.display = "flex";
+      m.classList.add("active");
+    }
   }
 
   function closeClearDataModal() {
-    document.getElementById("clearDataModal").classList.remove("active");
+    const m = document.getElementById("clearDataModal");
+    if (m) {
+      m.style.display = "none";
+      m.classList.remove("active");
+    }
   }
 
   function executeClearAllData() {
@@ -1809,7 +1820,7 @@
     for (let i = 1; i <= 31; i++) {
       emptyRows.push({
         day: i,
-        date: `2026-12-${String(i).padStart(2, '0')}`,
+        date: `2026-11-${String(i).padStart(2, '0')}`,
         l1: null,
         l2: null,
         l3: isCBC ? null : undefined,
@@ -1819,7 +1830,7 @@
     qcData = emptyRows;
     closeClearDataModal();
     recalculate();
-    showToast("✨ Đã làm sạch toàn bộ dữ liệu 31 ngày! Sẵn sàng nhập mới.");
+    showToast("✨ Đã làm sạch toàn bộ dữ liệu! Các biểu đồ và sổ nhật ký đã sẵn sàng đón nhận dữ liệu mới.");
   }
 
   // ===================================================================
@@ -2096,25 +2107,52 @@
   }
 
   function evaluateWestgard(rows, targets) {
+    const isCBC = (currentModule === "cbc");
     return rows.map((r, i) => {
-      const z1 = (r.l1 - targets.m1) / targets.sd1;
-      const z2 = (r.l2 - targets.m2) / targets.sd2;
-      const z3 = currentModule === "cbc" && r.l3 !== undefined ? (r.l3 - targets.m3) / targets.sd3 : null;
+      const hasL1 = (r.l1 !== null && r.l1 !== undefined && !isNaN(r.l1) && r.l1 !== "");
+      const hasL2 = (r.l2 !== null && r.l2 !== undefined && !isNaN(r.l2) && r.l2 !== "");
+      const hasL3 = isCBC && (r.l3 !== null && r.l3 !== undefined && !isNaN(r.l3) && r.l3 !== "");
 
-      const prev = i > 0 ? rows[i - 1] : null;
-      const pz1 = prev ? (prev.l1 - targets.m1) / targets.sd1 : 0;
-      const pz2 = prev ? (prev.l2 - targets.m2) / targets.sd2 : 0;
-      const pz3 = prev && currentModule === "cbc" && prev.l3 !== undefined ? (prev.l3 - targets.m3) / targets.sd3 : 0;
+      // Nếu ngày đó hoàn toàn chưa có kết quả đo nào
+      if (!hasL1 && !hasL2 && !hasL3) {
+        return {
+          ...r,
+          z1: null,
+          z2: null,
+          z3: null,
+          rules: [],
+          status: "CHƯA ĐO",
+          capa: r.capa || ""
+        };
+      }
+
+      const z1 = hasL1 ? (parseFloat(r.l1) - targets.m1) / (targets.sd1 > 0 ? targets.sd1 : 1) : null;
+      const z2 = hasL2 ? (parseFloat(r.l2) - targets.m2) / (targets.sd2 > 0 ? targets.sd2 : 1) : null;
+      const z3 = hasL3 ? (parseFloat(r.l3) - targets.m3) / (targets.sd3 > 0 ? targets.sd3 : 1) : null;
+
+      // Tìm ngày trước đó có dữ liệu
+      let prev = null;
+      for (let j = i - 1; j >= 0; j--) {
+        const p = rows[j];
+        if ((p.l1 !== null && p.l1 !== undefined && !isNaN(p.l1)) || (p.l2 !== null && p.l2 !== undefined && !isNaN(p.l2))) {
+          prev = p;
+          break;
+        }
+      }
+
+      const pz1 = (prev && prev.l1 !== null && prev.l1 !== undefined && !isNaN(prev.l1)) ? (parseFloat(prev.l1) - targets.m1) / targets.sd1 : null;
+      const pz2 = (prev && prev.l2 !== null && prev.l2 !== undefined && !isNaN(prev.l2)) ? (parseFloat(prev.l2) - targets.m2) / targets.sd2 : null;
+      const pz3 = (prev && isCBC && prev.l3 !== null && prev.l3 !== undefined && !isNaN(prev.l3)) ? (parseFloat(prev.l3) - targets.m3) / targets.sd3 : null;
 
       const rules = [];
-      let capa = "Đủ điều kiện trả kết quả xét nghiệm bệnh nhân.";
+      let capa = r.capa || "Đủ điều kiện trả kết quả xét nghiệm bệnh nhân.";
 
       // 1-3s (Reject)
-      if (Math.abs(z1) > 3 || Math.abs(z2) > 3 || (z3 !== null && Math.abs(z3) > 3)) {
+      if ((z1 !== null && Math.abs(z1) > 3) || (z2 !== null && Math.abs(z2) > 3) || (z3 !== null && Math.abs(z3) > 3)) {
         rules.push("1-3s");
       }
 
-      if (currentModule === "cbc") {
+      if (isCBC) {
         // 2of3-2s (Reject)
         const zArr = [z1, z2, z3].filter(z => z !== null);
         const over2Pos = zArr.filter(z => z > 2).length;
@@ -2123,38 +2161,40 @@
           rules.push("2of3-2s");
         }
         // R-4s Multi-level
-        const maxZ = Math.max(...zArr);
-        const minZ = Math.min(...zArr);
-        if (maxZ - minZ >= 4) {
-          rules.push("R-4s");
+        if (zArr.length >= 2) {
+          const maxZ = Math.max(...zArr);
+          const minZ = Math.min(...zArr);
+          if (maxZ - minZ >= 4) {
+            rules.push("R-4s");
+          }
         }
       } else {
         // 2-2s Classic
-        if ((z1 > 2 && pz1 > 2) || (z1 < -2 && pz1 < -2) ||
-            (z2 > 2 && pz2 > 2) || (z2 < -2 && pz2 < -2) ||
-            (z1 > 2 && z2 > 2) || (z1 < -2 && z2 < -2)) {
+        if ((z1 !== null && pz1 !== null && ((z1 > 2 && pz1 > 2) || (z1 < -2 && pz1 < -2))) ||
+            (z2 !== null && pz2 !== null && ((z2 > 2 && pz2 > 2) || (z2 < -2 && pz2 < -2))) ||
+            (z1 !== null && z2 !== null && ((z1 > 2 && z2 > 2) || (z1 < -2 && z2 < -2)))) {
           rules.push("2-2s");
         }
         // R-4s Classic
-        if ((z1 > 2 && pz1 < -2) || (z1 < -2 && pz1 > 2) ||
-            (z2 > 2 && pz2 < -2) || (z2 < -2 && pz2 > 2) ||
-            (z1 > 2 && z2 < -2) || (z1 < -2 && z2 > 2)) {
+        if ((z1 !== null && pz1 !== null && ((z1 > 2 && pz1 < -2) || (z1 < -2 && pz1 > 2))) ||
+            (z2 !== null && pz2 !== null && ((z2 > 2 && pz2 < -2) || (z2 < -2 && pz2 > 2))) ||
+            (z1 !== null && z2 !== null && ((z1 > 2 && z2 < -2) || (z1 < -2 && z2 > 2)))) {
           rules.push("R-4s");
         }
       }
 
       // 1-2s (Warning)
-      if (rules.length === 0 && (Math.abs(z1) > 2 || Math.abs(z2) > 2 || (z3 !== null && Math.abs(z3) > 2))) {
+      if (rules.length === 0 && ((z1 !== null && Math.abs(z1) > 2) || (z2 !== null && Math.abs(z2) > 2) || (z3 !== null && Math.abs(z3) > 2))) {
         rules.push("1-2s");
       }
 
       let status = "ĐẠT (PASS)";
       if (rules.includes("1-3s") || rules.includes("2-2s") || rules.includes("2of3-2s") || rules.includes("R-4s")) {
         status = "VI PHẠM (REJECT)";
-        capa = "DỪNG TRẢ KẾT QUẢ: Kiểm tra sai số ngẫu nhiên/hệ thống, chạy lại QC hoặc hiệu chuẩn (Calib).";
+        if (!r.capa) capa = "DỪNG TRẢ KẾT QUẢ: Kiểm tra sai số ngẫu nhiên/hệ thống, chạy lại QC hoặc hiệu chuẩn (Calib).";
       } else if (rules.includes("1-2s")) {
         status = "CẢNH BÁO (WARNING)";
-        capa = "Cho phép trả kết quả. Giám sát chặt chẽ lượt chạy tiếp theo.";
+        if (!r.capa) capa = "Cho phép trả kết quả. Giám sát chặt chẽ lượt chạy tiếp theo.";
       }
 
       return { ...r, z1, z2, z3, rules, status, capa };
@@ -2260,29 +2300,38 @@
       }
     });
 
-    // Render Data Lines based on selected line style
-    const pts = evaluated.map((r, i) => ({ x: xForIdx(i), y: yForVal(r[valKey]) }));
-    if (currentLineStyle === "solid") {
-      const polyPts = pts.map(p => `${p.x},${p.y}`).join(" ");
-      html += `<polyline fill="none" stroke="${strokeColor}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="${polyPts}" />`;
-    } else if (currentLineStyle === "dashed") {
-      const polyPts = pts.map(p => `${p.x},${p.y}`).join(" ");
-      html += `<polyline fill="none" stroke="${strokeColor}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6,4" points="${polyPts}" />`;
-    } else if (currentLineStyle === "smooth") {
-      html += `<path fill="none" stroke="${strokeColor}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="${getSmoothSvgPath(pts)}" />`;
-    } else if (currentLineStyle === "step") {
-      html += `<path fill="none" stroke="${strokeColor}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="${getSteppedSvgPath(pts)}" />`;
-    }
-    // "points" mode renders no line connecting the dots
+        // Render Data Lines based on selected line style (chỉ vẽ trên các điểm hợp lệ)
+    const validPts = evaluated
+      .map((r, i) => ({ r, i, val: r[valKey], z: r[zKey] }))
+      .filter(item => item.val !== null && item.val !== undefined && !isNaN(item.val) && item.val !== "" && item.z !== null && !isNaN(item.z))
+      .map(item => ({ x: xForIdx(item.i), y: yForVal(item.val), r: item.r, i: item.i, val: item.val, z: item.z }));
 
-    // Points
-    evaluated.forEach((r, i) => {
-      const x = xForIdx(i);
-      const val = r[valKey];
-      const z = r[zKey];
-      const y = yForVal(val);
-      const isErr = r.status.includes("VI PHẠM");
-      const isWarn = r.status.includes("CẢNH BÁO");
+    if (validPts.length > 0) {
+      if (currentLineStyle === "solid") {
+        const d = validPts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(" ");
+        html += `<path d="${d}" fill="none" stroke="${strokeColor}" stroke-width="2.5" />`;
+      } else if (currentLineStyle === "smooth") {
+        const d = getSmoothSvgPath(validPts);
+        html += `<path d="${d}" fill="none" stroke="${strokeColor}" stroke-width="2.5" />`;
+      } else if (currentLineStyle === "dashed") {
+        const d = validPts.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(" ");
+        html += `<path d="${d}" fill="none" stroke="${strokeColor}" stroke-width="2.5" stroke-dasharray="6,4" />`;
+      } else if (currentLineStyle === "step") {
+        const d = getSteppedSvgPath(validPts);
+        html += `<path d="${d}" fill="none" stroke="${strokeColor}" stroke-width="2.5" />`;
+      }
+    }
+
+    // Render Data Points (Circles with hover tooltips - chỉ vẽ các điểm hợp lệ)
+    validPts.forEach((p) => {
+      const r = p.r;
+      const x = p.x;
+      const y = p.y;
+      const val = p.val;
+      const z = p.z;
+      const zStr = (typeof z === "number" && !isNaN(z)) ? z.toFixed(2) : "--";
+      const isErr = r.status && r.status.includes("VI PHẠM");
+      const isWarn = r.status && r.status.includes("CẢNH BÁO");
 
       let ptCls = "qc-pt";
       let fill = strokeColor;
@@ -2295,8 +2344,8 @@
       }
 
       html += `<circle cx="${x}" cy="${y}" r="4.5" class="${ptCls}" fill="${fill}" stroke="#fff" stroke-width="1.5"
-        data-day="${r.day}" data-date="${r.date}" data-val="${val}" data-z="${z.toFixed(2)}"
-        data-status="${r.status}" data-rules="${r.rules.join(", ") || 'Bình thường'}" data-capa="${r.capa}" data-unit="${unitStr}"
+        data-day="${r.day}" data-date="${r.date}" data-val="${val}" data-z="${zStr}"
+        data-status="${r.status || ''}" data-rules="${(r.rules && r.rules.join(', ')) || 'Bình thường'}" data-capa="${r.capa || ''}" data-unit="${unitStr}"
         onmouseenter="showTooltip(event, this)" onmouseleave="hideTooltip()" />`;
     });
 
@@ -2324,12 +2373,15 @@
       const item = dayMap[d];
       thDays += `<th>${d}</th>`;
 
-      if (item && item[valKey] !== undefined && item[valKey] !== null) {
+      const hasVal = item && item[valKey] !== undefined && item[valKey] !== null && item[valKey] !== "" && !isNaN(item[valKey]);
+      const hasZ = item && item[zKey] !== null && item[zKey] !== undefined && !isNaN(item[zKey]);
+
+      if (hasVal && hasZ) {
         const val = item[valKey];
         const z = item[zKey];
         let bgCls = "matrix-pass";
-        if (item.status.includes("VI PHẠM")) bgCls = "matrix-err";
-        else if (item.status.includes("CẢNH BÁO")) bgCls = "matrix-warn";
+        if (item.status && item.status.includes("VI PHẠM")) bgCls = "matrix-err";
+        else if (item.status && item.status.includes("CẢNH BÁO")) bgCls = "matrix-warn";
 
         tdVals += `
           <td>
@@ -2345,7 +2397,7 @@
         `;
         tdStatus += `
           <td>
-            <span class="matrix-tag ${bgCls}">${item.rules.length > 0 ? item.rules[0] : 'ĐẠT'}</span>
+            <span class="matrix-tag ${bgCls}">${(item.rules && item.rules.length > 0) ? item.rules[0] : 'ĐẠT'}</span>
           </td>
         `;
       } else {
