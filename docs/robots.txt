@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /qc/
+Allow: /qc/vebieudo/
+
+Sitemap: https://npduylab.com/qc/sitemap.xml

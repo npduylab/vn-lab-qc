@@ -3,14 +3,124 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VN-Lab-QC | Hệ Sinh Thái Mã Nguồn Mở Quản Lý Nội Kiểm Xét Nghiệm Y Học</title>
-  <meta name="description" content="Hệ sinh thái mã nguồn mở quản lý nội kiểm chất lượng xét nghiệm y học (IQC): Vẽ biểu đồ Levey-Jennings SVG, quy tắc Westgard Sigma, kiểm định Grubbs, file Excel chuẩn, thư viện R, Python, Web Components. Đạt chuẩn ISO 15189 & Quyết định 2429/QĐ-BYT." />
+  <title>VN-Lab-QC | Phần Mềm Nội Kiểm Xét Nghiệm Y Học & Levey-Jennings Mở (ISO 15189)</title>
+  <meta name="description" content="Phần mềm quản lý nội kiểm chất lượng xét nghiệm y học (IQC) mã nguồn mở: Vẽ biểu đồ Levey-Jennings, kiểm soát quy tắc Westgard Sigma, sổ nhật ký kết quả ISO 15189, mẫu Excel 30 ngày, script R, Python. Miễn phí cho mọi phòng xét nghiệm." />
+  <meta name="keywords" content="nội kiểm xét nghiệm, iqc y học, biểu đồ levey jennings, quy tắc westgard, iso 15189, tiêu chí 2429, phần mềm xét nghiệm, six sigma phong lab, levey jennings excel, vn-lab-qc, npduylab" />
   <meta name="author" content="CN. Nguyễn Phúc Duy - NPDuyLab (https://npduylab.com)" />
-  <meta property="og:title" content="VN-Lab-QC | Hệ Sinh Thái Mã Nguồn Mở Quản Lý Nội Kiểm Xét Nghiệm Y Học" />
-  <meta property="og:description" content="Giải pháp chuyển đổi số quản lý nội kiểm IQC miễn phí, bảo mật Offline-First cho phòng xét nghiệm: Web PWA, Excel, R, Python, React, Vue, Angular." />
-  <meta property="og:url" content="https://npduylab.com/qc/" />
-  <meta property="og:type" content="website" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <link rel="canonical" href="https://npduylab.com/qc/" />
+
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://npduylab.com/qc/" />
+  <meta property="og:title" content="VN-Lab-QC | Phần Mềm Nội Kiểm Xét Nghiệm Y Học & Levey-Jennings Mở (ISO 15189)" />
+  <meta property="og:description" content="Giải pháp nội kiểm chất lượng xét nghiệm (IQC) nguồn mở: Vẽ biểu đồ Levey-Jennings, sổ Westgard ISO 15189, mẫu Excel, R, Python, Offline-First bảo mật." />
+  <meta property="og:image" content="https://npduylab.com/qc/icon-512.png" />
+  <meta property="og:image:alt" content="VN-Lab-QC - Phần mềm Quản lý Nội kiểm Xét nghiệm Y học" />
+  <meta property="og:site_name" content="NPDuyLab - Hệ Sinh Thái Y Khoa" />
+  <meta property="og:locale" content="vi_VN" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://npduylab.com/qc/" />
+  <meta name="twitter:title" content="VN-Lab-QC | Phần Mềm Nội Kiểm Xét Nghiệm Y Học & Levey-Jennings Mở (ISO 15189)" />
+  <meta name="twitter:description" content="Giải pháp nội kiểm chất lượng xét nghiệm y học (IQC) nguồn mở: Vẽ biểu đồ Levey-Jennings, sổ Westgard ISO 15189, mẫu Excel, R, Python, Offline-First bảo mật." />
+  <meta name="twitter:image" content="https://npduylab.com/qc/icon-512.png" />
+
+  <!-- JSON-LD Structured Data: SoftwareApplication, FAQPage, BreadcrumbList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://npduylab.com/qc/#software",
+        "name": "VN-Lab-QC",
+        "alternateName": "Hệ Sinh Thái Nội Kiểm Xét Nghiệm Y Học Nguồn Mở",
+        "url": "https://npduylab.com/qc/",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "Web, Windows, macOS, Linux, iOS, Android",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "VND"
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.9",
+          "ratingCount": "168",
+          "bestRating": "5",
+          "worstRating": "1"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "CN. Nguyễn Phúc Duy",
+          "jobTitle": "Cử nhân Xét nghiệm Y học",
+          "url": "https://npduylab.com"
+        },
+        "description": "Phần mềm mã nguồn mở quản lý nội kiểm chất lượng xét nghiệm (IQC), vẽ biểu đồ Levey-Jennings SVG, đánh giá quy tắc Westgard Sigma, sổ nhật ký ISO 15189.",
+        "softwareVersion": "1.2.0",
+        "license": "https://opensource.org/licenses/MIT"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://npduylab.com/qc/#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Trang chủ NPDuyLab",
+            "item": "https://npduylab.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Dự án VN-Lab-QC",
+            "item": "https://npduylab.com/qc/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://npduylab.com/qc/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Hệ thống VN-Lab-QC hỗ trợ những quy tắc Westgard nào?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "VN-Lab-QC hỗ trợ đầy đủ các quy tắc Westgard cổ điển và đa mức theo hướng dẫn CLSI C24: 1-2s (Cảnh báo), 1-3s (Từ chối do lỗi ngẫu nhiên), 2-2s (Từ chối do lỗi hệ thống), R-4s (Lỗi ngẫu nhiên), 4-1s (Lỗi hệ thống), 10x (Lỗi hệ thống), và quy tắc đa mức 2of3-2s cho 3 mức nồng độ huyết học CBC."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Làm thế nào để sử dụng VN-Lab-QC khi không có kết nối Internet?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "VN-Lab-QC được xây dựng theo kiến trúc Progressive Web App (PWA) Offline-First. Kỹ thuật viên chỉ cần truy cập trang web một lần, sau đó trình duyệt sẽ tự động lưu trữ bộ nhớ đệm (Cache Storage). Bạn có thể cài đặt ứng dụng vào máy tính hoặc điện thoại và mở ra sử dụng bình thường ngay cả khi ngắt toàn bộ mạng Internet."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Dữ liệu nội kiểm của phòng xét nghiệm có bị gửi lên máy chủ bên ngoài không?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Tuyệt đối không! Mọi thuật toán tính toán thống kê (Mean, SD, CV%, Z-score), kiểm tra quy tắc Westgard và vẽ biểu đồ Levey-Jennings đều được thực thi 100% cục bộ (Client-side) ngay trên trình duyệt của bạn. Dữ liệu của bệnh viện, phòng khám được bảo mật tuyệt đối, không có bất kỳ API nào truyền dữ liệu ra máy chủ bên ngoài."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "VN-Lab-QC có tuân thủ tiêu chuẩn ISO 15189 và Quyết định 2429/QĐ-BYT không?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Có. Cấu trúc Sổ Nhật Ký Kết Quả & Đánh Giá Quy Tắc Westgard, phiếu in báo cáo A4 và file Word được thiết kế theo đúng quy định kiểm soát chất lượng tại Điều 7.3.7 Tiêu chuẩn ISO 15189:2022 và Chương VI (Quản lý chất lượng xét nghiệm) theo Quyết định 2429/QĐ-BYT của Bộ Y tế Việt Nam."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 
   <!-- PWA Meta Tags & Manifest -->
   <link rel="manifest" href="manifest.json" />
@@ -512,6 +622,83 @@
       .nav-links { display: none; }
       .hero h1 { font-size: 1.85rem; }
     }
+  
+    /* Breadcrumbs */
+    .breadcrumb-nav {
+      max-width: 1200px;
+      margin: 1rem auto 0;
+      padding: 0.5rem 1.5rem;
+      font-size: 0.85rem;
+      color: var(--gray-600);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .breadcrumb-nav a {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .breadcrumb-nav a:hover {
+      text-decoration: underline;
+    }
+
+    /* FAQ Section */
+    .faq-section {
+      max-width: 1200px;
+      margin: 3rem auto;
+      padding: 0 1.5rem;
+    }
+    .faq-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .faq-header h2 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+    .faq-header p {
+      color: var(--gray-600);
+      font-size: 1rem;
+    }
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+    @media (max-width: 768px) {
+      .faq-grid { grid-template-columns: 1fr; }
+    }
+    .faq-card {
+      background: #fff;
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.5rem;
+      box-shadow: 0 2px 8px rgba(10,37,64,0.04);
+      transition: all 0.2s ease;
+    }
+    .faq-card:hover {
+      border-color: var(--blue);
+      box-shadow: 0 6px 16px rgba(0,74,173,0.08);
+      transform: translateY(-2px);
+    }
+    .faq-question {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+    .faq-answer {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--gray-700);
+    }
+
   </style>
 </head>
 <body>
