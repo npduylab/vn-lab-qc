@@ -1,0 +1,25 @@
+{
+  "name": "VN-Lab-QC | Phần mềm Quản lý Nội kiểm Xét nghiệm",
+  "short_name": "VN-Lab-QC",
+  "description": "Phần mềm mã nguồn mở vẽ biểu đồ Levey-Jennings, kiểm tra quy tắc Westgard Sigma, kiểm định Grubbs và quản lý chất lượng xét nghiệm y học (CLSI C24-Ed4).",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0a2540",
+  "theme_color": "#0a2540",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["medical", "health", "productivity", "utilities"]
+}
