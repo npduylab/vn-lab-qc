@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vẽ Biểu Đồ Levey-Jennings & Westgard Sigma Online | VN-Lab-QC</title>
+  <meta name="description" content="Phần mềm mã nguồn mở quản lý nội kiểm chất lượng xét nghiệm y học (IQC): Vẽ biểu đồ Levey-Jennings SVG, kiểm tra quy tắc Westgard cổ điển & đa mức CLSI C24-Ed4, tính Six Sigma và kiểm định ngoại lai Grubbs." />
+  <meta name="author" content="CN. Nguyễn Phúc Duy - NPDuyLab (https://npduylab.com)" />
+  <meta property="og:title" content="VN-Lab-QC | Phần mềm Nội kiểm Chất lượng Xét nghiệm Mở (Levey-Jennings & Westgard Sigma)" />
+  <meta property="og:description" content="Hệ thống Quản lý Nội kiểm Xét nghiệm (IQC) Đa nền tảng miễn phí 100%: Biểu đồ Levey-Jennings SVG, Westgard Sigma Rules, Kiểm định ngoại lai Grubbs và Sổ CAPA ISO 15189." />
+  <meta property="og:url" content="https://npduylab.github.io/vn-lab-qc/" />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://npduylab.github.io/vn-lab-qc/" />
+
+  <!-- PWA Meta Tags & Manifest -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0a2540" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="VN-Lab-QC" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+  <link rel="icon" type="image/png" sizes="512x512" href="icon-512.png" />
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2572516842767283" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --navy: #0a2540;
+      --blue: #004aad;
+      --blue-light: #eff6ff;
+      --teal: #0d9488;
+      --teal-light: #f0fdfa;
+      --amber: #f59e0b;
+      --amber-bg: #fef3c7;
+      --red: #ef4444;
+      --red-bg: #fee2e2;
+      --green: #10b981;
+      --green-bg: #d1fae5;
+      --gray-50: #f9fafb;
+      --gray-100: #f3f4f6;
+      --gray-200: #e5e7eb;
+      --gray-600: #4b5563;
+      --gray-800: #1f2937;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(10, 37, 64, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--gray-50);
+      color: var(--gray-800);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      color: #fff;
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--shadow);
+    }
+    .header-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .badge-os {
+      background: var(--teal);
+      color: #fff;
+      font-size: 0.72rem;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .brand-sub {
+      font-size: 0.85rem;
+      color: #dbeafe;
+      margin-top: 0.2rem;
+    }
+    .brand-sub a { color: #5eead4; text-decoration: none; font-weight: 600; }
+    .header-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+    .btn-primary { background: var(--teal); color: #fff; }
+    .btn-primary:hover { background: #0f766e; }
+    .btn-outline { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.3); }
+    .btn-outline:hover { background: rgba(255,255,255,0.22); }
+    .btn-amber { background: var(--amber); color: #fff; }
+    .btn-amber:hover { background: #d97706; }
+
+    main {
+      max-width: 1400px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    /* AdSense Banner Slot */
+    .adsense-wrapper {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 0.5rem;
+      text-align: center;
+      border: 1px dashed var(--gray-200);
+      overflow: hidden;
+    }
+    .ad-label {
+      font-size: 0.68rem;
+      color: var(--gray-600);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.25rem;
+    }
+
+    /* Module Switcher Tabs */
+    .module-nav {
+      display: flex;
+      gap: 0.5rem;
+      background: #fff;
+      padding: 0.5rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .tab-btn {
+      flex: 1;
+      padding: 0.65rem 1rem;
+      border: none;
+      background: transparent;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--gray-600);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(10, 37, 64, 0.15);
+    }
+
+    /* Metric Cards */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.85rem;
+    }
+    .metric-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 1rem;
+      box-shadow: var(--shadow);
+      border-left: 4px solid var(--blue);
+    }
+    .metric-card.teal { border-left-color: var(--teal); }
+    .metric-card.amber { border-left-color: var(--amber); }
+    .metric-card.red { border-left-color: var(--red); }
+    .metric-title { font-size: 0.78rem; text-transform: uppercase; color: var(--gray-600); font-weight: 700; }
+    .metric-val { font-size: 1.45rem; font-weight: 800; color: var(--navy); margin-top: 0.2rem; }
+    .metric-sub { font-size: 0.78rem; color: var(--gray-600); margin-top: 0.2rem; }
+
+    /* Control Panel */
+    .control-panel {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+    }
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .panel-title { font-size: 1.05rem; font-weight: 700; color: var(--navy); display: flex; align-items: center; gap: 0.4rem; }
+    .cfg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+    }
+    .cfg-group { display: flex; flex-direction: column; gap: 0.25rem; }
+    .cfg-group label { font-size: 0.78rem; font-weight: 600; color: var(--gray-600); }
+    .cfg-group input, .cfg-group select {
+      padding: 0.45rem 0.65rem;
+      border: 1px solid var(--gray-200);
+      border-radius: 6px;
+      font-size: 0.88rem;
+    }
+
+    /* Chart Container */
+    .chart-container {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--gray-600);
+      align-items: center;
+      justify-content: center;
+    }
+    .legend-item { display: flex; align-items: center; gap: 0.35rem; }
+    .legend-color { width: 14px; height: 14px; border-radius: 3px; display: inline-block; }
+
+    /* SVG Chart */
+    svg.lj-svg {
+      width: 100%;
+      height: auto;
+      max-height: 480px;
+      display: block;
+      user-select: none;
+    }
+    .grid-line { stroke: #e5e7eb; stroke-width: 1; }
+    .mean-line { stroke: #10b981; stroke-width: 2; stroke-dasharray: 4,4; }
+    .sd1-line { stroke: #fbbf24; stroke-width: 1; stroke-dasharray: 2,2; }
+    .sd2-line { stroke: #f97316; stroke-width: 1.5; stroke-dasharray: 4,4; }
+    .sd3-line { stroke: #ef4444; stroke-width: 2; }
+    .qc-line-1 { fill: none; stroke: var(--blue); stroke-width: 2.2; }
+    .qc-line-2 { fill: none; stroke: #d97706; stroke-width: 2.2; }
+    .qc-line-3 { fill: none; stroke: var(--teal); stroke-width: 2.2; }
+    .qc-pt { cursor: pointer; transition: r 0.15s ease; }
+    .qc-pt:hover { r: 6.5; }
+    .qc-pt-err { fill: var(--red) !important; stroke: #fff !important; stroke-width: 2 !important; }
+    .qc-pt-warn { fill: var(--amber) !important; stroke: #fff !important; stroke-width: 2 !important; }
+
+    /* Tooltip */
+    #chartTooltip {
+      position: absolute;
+      display: none;
+      background: rgba(10, 37, 64, 0.95);
+      color: #fff;
+      padding: 0.6rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      pointer-events: none;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      line-height: 1.4;
+      max-width: 260px;
+    }
+
+    /* Table Container */
+    .table-container {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      overflow-x: auto;
+    }
+    table.qc-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      min-width: 800px;
+    }
+    table.qc-table th {
+      background: var(--navy);
+      color: #fff;
+      padding: 0.65rem 0.6rem;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.78rem;
+    }
+    table.qc-table td {
+      padding: 0.5rem 0.6rem;
+      border-bottom: 1px solid var(--gray-200);
+      text-align: center;
+    }
+    table.qc-table tr:hover { background: var(--gray-50); }
+    .badge-rule {
+      display: inline-block;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      font-weight: 700;
+      font-size: 0.72rem;
+    }
+    .badge-ok { background: var(--green-bg); color: #065f46; }
+    .badge-warn { background: var(--amber-bg); color: #92400e; }
+    .badge-err { background: var(--red-bg); color: #991b1b; }
+
+    footer {
+      background: #fff;
+      border-top: 1px solid var(--gray-200);
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+      color: var(--gray-600);
+      font-size: 0.85rem;
+      margin-top: 1.5rem;
+    }
+    footer a { color: var(--blue); text-decoration: none; font-weight: 600; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 768px) {
+      .header-inner { flex-direction: column; align-items: flex-start; }
+      .header-actions { width: 100%; justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div>
+      <div class="brand-title">
+        <span>📊 VN-Lab-QC</span>
+        <span class="badge-os">Open Source v1.1</span>
+      </div>
+      <div class="brand-sub">
+        Phần mềm Nội kiểm Chất lượng Xét nghiệm Y học (Levey-Jennings & Westgard Sigma) • Khởi xướng bởi <a href="https://npduylab.com" target="_blank" rel="noopener">CN. Nguyễn Phúc Duy</a>
+      </div>
+    </div>
+    <div class="header-actions">
+      <a class="btn btn-outline" href="../" title="Về trang chủ giới thiệu dự án">🏠 Trang chủ Dự án (Hub)</a>
+      <a class="btn btn-primary" href="VN-Lab-QC-Chemistry-v1.xlsx" download="VN-Lab-QC-Chemistry-v1.xlsx">📗 Excel Sinh hóa (2 Mức)</a>
+      <a class="btn btn-amber" href="VN-Lab-QC-CBC-Hematology-v1.xlsx" download="VN-Lab-QC-CBC-Hematology-v1.xlsx">📕 Excel CBC (3 Mức)</a>
+      <a class="btn btn-outline" href="https://docs.google.com/spreadsheets/d/1l5yIodIbkxLnQLoQojIO_qTm94NiVthLUpsi5d9PmvE/edit?usp=sharing" target="_blank" rel="noopener">📋 Góp ý & Ticket Roadmap</a>
+      <a class="btn btn-outline" href="https://github.com/npduylab/vn-lab-qc/blob/main/CONTRIBUTORS.md" target="_blank" rel="noopener">👥 Đội ngũ phát triển</a>
+      <button class="btn btn-outline" onclick="loadSampleData()">🔄 Nạp mẫu 30 ngày</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- AdSense Responsive Unit Header -->
+  <div class="adsense-wrapper">
+    <div class="ad-label">Quảng cáo tài trợ phát triển dự án nguồn mở</div>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-2572516842767283"
+         data-ad-slot="9608752843"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>
+      (adsbygoogle = window.adsbygoogle || []).push({});
+    </script>
+  </div>
+
+  <!-- Module Switcher Tabs -->
+  <div class="module-nav">
+    <button class="tab-btn active" id="tabChem" onclick="switchModule('chem')">
+      🧪 Sinh hóa & Miễn dịch (2 Mức QC - Normal / Pathological)
+    </button>
+    <button class="tab-btn" id="tabCBC" onclick="switchModule('cbc')">
+      🩸 Huyết học CBC (3 Mức QC - Low / Normal / High)
+    </button>
+  </div>
+
+  <!-- Metric Summary Cards -->
+  <div class="metrics-grid">
+    <div class="metric-card" id="cardL1">
+      <div class="metric-title" id="titleL1">Mức 1 (Bình thường)</div>
+      <div class="metric-val" id="valL1Mean">--</div>
+      <div class="metric-sub" id="subL1">SD: -- | CV%: --</div>
+    </div>
+    <div class="metric-card amber" id="cardL2">
+      <div class="metric-title" id="titleL2">Mức 2 (Bệnh lý)</div>
+      <div class="metric-val" id="valL2Mean">--</div>
+      <div class="metric-sub" id="subL2">SD: -- | CV%: --</div>
+    </div>
+    <div class="metric-card teal" id="cardL3" style="display:none;">
+      <div class="metric-title" id="titleL3">Mức 3 (Cao)</div>
+      <div class="metric-val" id="valL3Mean">--</div>
+      <div class="metric-sub" id="subL3">SD: -- | CV%: --</div>
+    </div>
+    <div class="metric-card red" id="cardSigma">
+      <div class="metric-title">Chỉ số Hiệu năng Six Sigma</div>
+      <div class="metric-val" id="valSigma">--</div>
+      <div class="metric-sub" id="subSigma">TEa: 10.0% | Bias: 1.2%</div>
+    </div>
+  </div>
+
+  <!-- Control & Target Configuration -->
+  <section class="control-panel">
+    <div class="panel-header">
+      <div class="panel-title">
+        ⚙️ Thiết lập Thông số & Giá trị Đích Nội kiểm (Target Mean / SD / TEa)
+      </div>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="runGrubbsCheck()">🔍 Kiểm định Ngoại lai Grubbs (20 ngày đầu)</button>
+        <button class="btn btn-outline" style="color:var(--navy); border-color:var(--gray-200);" onclick="exportCSV()">📥 Xuất Báo cáo CSV</button>
+      </div>
+    </div>
+    <div class="cfg-grid" id="cfgGrid">
+      <div class="cfg-group">
+        <label>Xét nghiệm & Thiết bị</label>
+        <input type="text" id="cfgTestName" value="Glucose Sinh hóa (mmol/L)" />
+      </div>
+      <div class="cfg-group">
+        <label id="lblMeanL1">Target Mean Mức 1</label>
+        <input type="number" step="0.01" id="cfgMeanL1" value="5.50" onchange="recalculate()" />
+      </div>
+      <div class="cfg-group">
+        <label id="lblSdL1">Target SD Mức 1</label>
+        <input type="number" step="0.001" id="cfgSdL1" value="0.12" onchange="recalculate()" />
+      </div>
+      <div class="cfg-group">
+        <label id="lblMeanL2">Target Mean Mức 2</label>
+        <input type="number" step="0.01" id="cfgMeanL2" value="14.20" onchange="recalculate()" />
+      </div>
+      <div class="cfg-group">
+        <label id="lblSdL2">Target SD Mức 2</label>
+        <input type="number" step="0.001" id="cfgSdL2" value="0.30" onchange="recalculate()" />
+      </div>
+      <div class="cfg-group" id="grpL3Mean" style="display:none;">
+        <label>Target Mean Mức 3</label>
+        <input type="number" step="0.01" id="cfgMeanL3" value="18.00" onchange="recalculate()" />
+      </div>
+      <div class="cfg-group" id="grpL3Sd" style="display:none;">
+        <label>Target SD Mức 3</label>
+        <input type="number" step="0.001" id="cfgMeanL3Sd" value="0.35" onchange="recalculate()" />
+      </div>
+      <div class="cfg-group">
+        <label>TEa Cho phép (%)</label>
+        <input type="number" step="0.1" id="cfgTEa" value="10.0" onchange="recalculate()" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Levey-Jennings Chart -->
+  <section class="chart-container">
+    <div class="panel-header">
+      <div class="panel-title" id="chartHeading">
+        📈 Biểu đồ Levey-Jennings 30 Ngày (Trục Z-Score Chuẩn Hóa ±4SD)
+      </div>
+      <div style="font-size:0.8rem; color:var(--gray-600);">
+        Di chuột vào điểm để xem kết quả, Z-score và hành động CAPA
+      </div>
+    </div>
+    <div style="overflow-x:auto;">
+      <svg id="ljChart" class="lj-svg" viewBox="0 0 1000 400"></svg>
+    </div>
+    <div class="chart-legend" id="chartLegend">
+      <!-- Injected by JS -->
+    </div>
+    <div id="chartTooltip"></div>
+  </section>
+
+  <!-- Data Table & Westgard Rule Evaluation -->
+  <section class="table-container">
+    <div class="panel-header">
+      <div class="panel-title">
+        📋 Nhật ký Dữ liệu & Sổ Đánh giá Quy tắc Westgard (ISO 15189 / 2429)
+      </div>
+      <button class="btn btn-primary" onclick="addNewRow()">➕ Thêm ngày mới</button>
+    </div>
+    <table class="qc-table" id="qcTable">
+      <thead>
+        <tr id="tableHeaderRow">
+          <!-- Injected by JS -->
+        </tr>
+      </thead>
+      <tbody id="qcTableBody">
+        <!-- Injected by JS -->
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<footer>
+  <p>
+    Dự án Nguồn mở <strong>VN-Lab-QC v1.1</strong> (MIT License) • Khởi xướng bởi <strong>CN. Nguyễn Phúc Duy</strong> (<a href="https://npduylab.com" target="_blank" rel="noopener">NPDuyLab</a>) &amp; <a href="https://github.com/npduylab/vn-lab-qc/blob/main/CONTRIBUTORS.md" target="_blank" rel="noopener"><strong>Đội ngũ phát triển (Contributors)</strong></a>.
+  </p>
+  <p style="margin-top:0.35rem; font-size: 0.82rem; color: var(--gray-600);">
+    Mọi dữ liệu nội kiểm được lưu trữ an toàn trên thiết bị của bạn (Offline-First / PWA). Chào đón mọi đóng góp từ cộng đồng Xét nghiệm Y học Việt Nam.
+  </p>
+</footer>
+
+<script>
+  // Service Worker Registration for PWA Offline-First
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').then((reg) => {
+        console.log('[VN-Lab-QC] Service Worker registered successfully with scope:', reg.scope);
+      }).catch((err) => {
+        console.warn('[VN-Lab-QC] Service Worker registration failed:', err);
+      });
+    });
+  }
+
+  // Sample Data Sets (30 Days)
+  const CHEM_SAMPLE = [
+    { day: 1, date: "2026-11-01", l1: 5.54, l2: 14.15 },
+    { day: 2, date: "2026-11-02", l1: 5.46, l2: 14.32 },
+    { day: 3, date: "2026-11-03", l1: 5.58, l2: 14.05 },
+    { day: 4, date: "2026-11-04", l1: 5.42, l2: 14.28 },
+    { day: 5, date: "2026-11-05", l1: 5.51, l2: 14.18 },
+    { day: 6, date: "2026-11-06", l1: 5.78, l2: 14.42 }, // 1-2s warning
+    { day: 7, date: "2026-11-07", l1: 5.53, l2: 14.12 },
+    { day: 8, date: "2026-11-08", l1: 5.49, l2: 14.25 },
+    { day: 9, date: "2026-11-09", l1: 5.45, l2: 14.10 },
+    { day: 10, date: "2026-11-10", l1: 5.92, l2: 14.35 }, // 1-3s reject
+    { day: 11, date: "2026-11-11", l1: 5.52, l2: 14.22 },
+    { day: 12, date: "2026-11-12", l1: 5.48, l2: 14.19 },
+    { day: 13, date: "2026-11-13", l1: 5.56, l2: 14.27 },
+    { day: 14, date: "2026-11-14", l1: 5.50, l2: 14.16 },
+    { day: 15, date: "2026-11-15", l1: 5.75, l2: 14.82 }, // 2-2s violation
+    { day: 16, date: "2026-11-16", l1: 5.49, l2: 14.21 },
+    { day: 17, date: "2026-11-17", l1: 5.53, l2: 14.15 },
+    { day: 18, date: "2026-11-18", l1: 5.47, l2: 14.30 },
+    { day: 19, date: "2026-11-19", l1: 5.55, l2: 14.18 },
+    { day: 20, date: "2026-11-20", l1: 5.51, l2: 14.24 },
+    { day: 21, date: "2026-11-21", l1: 5.76, l2: 13.58 }, // R-4s violation
+    { day: 22, date: "2026-11-22", l1: 5.52, l2: 14.19 },
+    { day: 23, date: "2026-11-23", l1: 5.48, l2: 14.22 },
+    { day: 24, date: "2026-11-24", l1: 5.54, l2: 14.17 },
+    { day: 25, date: "2026-11-25", l1: 5.50, l2: 14.25 },
+    { day: 26, date: "2026-11-26", l1: 5.53, l2: 14.20 },
+    { day: 27, date: "2026-11-27", l1: 5.49, l2: 14.18 },
+    { day: 28, date: "2026-11-28", l1: 5.52, l2: 14.23 },
+    { day: 29, date: "2026-11-29", l1: 5.56, l2: 14.26 },
+    { day: 30, date: "2026-11-30", l1: 5.51, l2: 14.21 }
+  ];
+
+  const CBC_SAMPLE = [
+    { day: 1, date: "2026-11-01", l1: 8.22, l2: 13.48, l3: 17.95 },
+    { day: 2, date: "2026-11-02", l1: 8.18, l2: 13.55, l3: 18.05 },
+    { day: 3, date: "2026-11-03", l1: 8.25, l2: 13.42, l3: 17.92 },
+    { day: 4, date: "2026-11-04", l1: 8.15, l2: 13.52, l3: 18.12 },
+    { day: 5, date: "2026-11-05", l1: 8.20, l2: 13.50, l3: 18.00 },
+    { day: 6, date: "2026-11-06", l1: 8.42, l2: 13.62, l3: 18.10 }, // 1-2s warning
+    { day: 7, date: "2026-11-07", l1: 8.21, l2: 13.49, l3: 17.98 },
+    { day: 8, date: "2026-11-08", l1: 8.19, l2: 13.51, l3: 18.02 },
+    { day: 9, date: "2026-11-09", l1: 8.16, l2: 13.46, l3: 17.94 },
+    { day: 10, date: "2026-11-10", l1: 8.82, l2: 13.58, l3: 18.15 }, // 1-3s reject
+    { day: 11, date: "2026-11-11", l1: 8.23, l2: 13.50, l3: 18.00 },
+    { day: 12, date: "2026-11-12", l1: 8.17, l2: 13.48, l3: 17.97 },
+    { day: 13, date: "2026-11-13", l1: 8.24, l2: 13.54, l3: 18.06 },
+    { day: 14, date: "2026-11-14", l1: 8.19, l2: 13.47, l3: 17.95 },
+    { day: 15, date: "2026-11-15", l1: 8.58, l2: 14.05, l3: 18.12 }, // 2of3-2s
+    { day: 16, date: "2026-11-16", l1: 8.20, l2: 13.52, l3: 18.02 },
+    { day: 17, date: "2026-11-17", l1: 8.22, l2: 13.49, l3: 17.96 },
+    { day: 18, date: "2026-11-18", l1: 8.18, l2: 13.53, l3: 18.08 },
+    { day: 19, date: "2026-11-19", l1: 8.25, l2: 13.48, l3: 17.99 },
+    { day: 20, date: "2026-11-20", l1: 8.21, l2: 13.50, l3: 18.01 },
+    { day: 21, date: "2026-11-21", l1: 8.62, l2: 12.95, l3: 18.00 }, // R-4s multi-level
+    { day: 22, date: "2026-11-22", l1: 8.20, l2: 13.51, l3: 17.98 },
+    { day: 23, date: "2026-11-23", l1: 8.17, l2: 13.47, l3: 18.03 },
+    { day: 24, date: "2026-11-24", l1: 8.23, l2: 13.52, l3: 18.05 },
+    { day: 25, date: "2026-11-25", l1: 8.19, l2: 13.49, l3: 17.96 },
+    { day: 26, date: "2026-11-26", l1: 8.22, l2: 13.50, l3: 18.02 },
+    { day: 27, date: "2026-11-27", l1: 8.18, l2: 13.48, l3: 17.99 },
+    { day: 28, date: "2026-11-28", l1: 8.24, l2: 13.53, l3: 18.07 },
+    { day: 29, date: "2026-11-29", l1: 8.20, l2: 13.51, l3: 18.01 },
+    { day: 30, date: "2026-11-30", l1: 8.21, l2: 13.49, l3: 18.00 }
+  ];
+
+  let currentModule = "chem"; // "chem" or "cbc"
+  let qcData = JSON.parse(JSON.stringify(CHEM_SAMPLE));
+
+  function switchModule(mod) {
+    currentModule = mod;
+    document.getElementById("tabChem").classList.toggle("active", mod === "chem");
+    document.getElementById("tabCBC").classList.toggle("active", mod === "cbc");
+
+    const isCBC = (mod === "cbc");
+    document.getElementById("cardL3").style.display = isCBC ? "block" : "none";
+    document.getElementById("grpL3Mean").style.display = isCBC ? "flex" : "none";
+    document.getElementById("grpL3Sd").style.display = isCBC ? "flex" : "none";
+
+    if (isCBC) {
+      document.getElementById("cfgTestName").value = "Hemoglobin (HGB) - Huyết học CBC (g/dL)";
+      document.getElementById("titleL1").innerText = "Mức 1 (Low)";
+      document.getElementById("titleL2").innerText = "Mức 2 (Normal)";
+      document.getElementById("titleL3").innerText = "Mức 3 (High)";
+      document.getElementById("lblMeanL1").innerText = "Target Mean Mức 1 (Low)";
+      document.getElementById("lblSdL1").innerText = "Target SD Mức 1 (Low)";
+      document.getElementById("lblMeanL2").innerText = "Target Mean Mức 2 (Normal)";
+      document.getElementById("lblSdL2").innerText = "Target SD Mức 2 (Normal)";
+      document.getElementById("cfgMeanL1").value = 8.20;
+      document.getElementById("cfgSdL1").value = 0.18;
+      document.getElementById("cfgMeanL2").value = 13.50;
+      document.getElementById("cfgSdL2").value = 0.25;
+      document.getElementById("cfgMeanL3").value = 18.00;
+      document.getElementById("cfgMeanL3Sd").value = 0.35;
+      document.getElementById("cfgTEa").value = 7.0;
+      qcData = JSON.parse(JSON.stringify(CBC_SAMPLE));
+    } else {
+      document.getElementById("cfgTestName").value = "Glucose Sinh hóa (mmol/L)";
+      document.getElementById("titleL1").innerText = "Mức 1 (Bình thường)";
+      document.getElementById("titleL2").innerText = "Mức 2 (Bệnh lý)";
+      document.getElementById("lblMeanL1").innerText = "Target Mean Mức 1";
+      document.getElementById("lblSdL1").innerText = "Target SD Mức 1";
+      document.getElementById("lblMeanL2").innerText = "Target Mean Mức 2";
+      document.getElementById("lblSdL2").innerText = "Target SD Mức 2";
+      document.getElementById("cfgMeanL1").value = 5.50;
+      document.getElementById("cfgSdL1").value = 0.12;
+      document.getElementById("cfgMeanL2").value = 14.20;
+      document.getElementById("cfgSdL2").value = 0.30;
+      document.getElementById("cfgTEa").value = 10.0;
+      qcData = JSON.parse(JSON.stringify(CHEM_SAMPLE));
+    }
+    recalculate();
+  }
+
+  function loadSampleData() {
+    if (currentModule === "cbc") {
+      qcData = JSON.parse(JSON.stringify(CBC_SAMPLE));
+    } else {
+      qcData = JSON.parse(JSON.stringify(CHEM_SAMPLE));
+    }
+    recalculate();
+  }
+
+  function calcStats(arr) {
+    const valid = arr.filter(x => typeof x === "number" && !isNaN(x));
+    if (valid.length === 0) return { mean: 0, sd: 0, cv: 0, n: 0 };
+    const mean = valid.reduce((a, b) => a + b, 0) / valid.length;
+    const variance = valid.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / (valid.length > 1 ? valid.length - 1 : 1);
+    const sd = Math.sqrt(variance);
+    const cv = mean !== 0 ? (sd / mean) * 100 : 0;
+    return { mean, sd, cv, n: valid.length };
+  }
+
+  function evaluateWestgard(rows, targets) {
+    return rows.map((r, i) => {
+      const z1 = (r.l1 - targets.m1) / targets.sd1;
+      const z2 = (r.l2 - targets.m2) / targets.sd2;
+      const z3 = currentModule === "cbc" && r.l3 !== undefined ? (r.l3 - targets.m3) / targets.sd3 : null;
+
+      const prev = i > 0 ? rows[i - 1] : null;
+      const pz1 = prev ? (prev.l1 - targets.m1) / targets.sd1 : 0;
+      const pz2 = prev ? (prev.l2 - targets.m2) / targets.sd2 : 0;
+      const pz3 = prev && currentModule === "cbc" && prev.l3 !== undefined ? (prev.l3 - targets.m3) / targets.sd3 : 0;
+
+      const rules = [];
+      let capa = "Đủ điều kiện trả kết quả xét nghiệm bệnh nhân.";
+
+      // 1-3s (Reject)
+      if (Math.abs(z1) > 3 || Math.abs(z2) > 3 || (z3 !== null && Math.abs(z3) > 3)) {
+        rules.push("1-3s");
+      }
+
+      if (currentModule === "cbc") {
+        // 2of3-2s (Reject)
+        const zArr = [z1, z2, z3].filter(z => z !== null);
+        const over2Pos = zArr.filter(z => z > 2).length;
+        const over2Neg = zArr.filter(z => z < -2).length;
+        if (over2Pos >= 2 || over2Neg >= 2) {
+          rules.push("2of3-2s");
+        }
+        // R-4s Multi-level
+        const maxZ = Math.max(...zArr);
+        const minZ = Math.min(...zArr);
+        if (maxZ - minZ >= 4) {
+          rules.push("R-4s");
+        }
+      } else {
+        // 2-2s Classic
+        if ((z1 > 2 && pz1 > 2) || (z1 < -2 && pz1 < -2) ||
+            (z2 > 2 && pz2 > 2) || (z2 < -2 && pz2 < -2) ||
+            (z1 > 2 && z2 > 2) || (z1 < -2 && z2 < -2)) {
+          rules.push("2-2s");
+        }
+        // R-4s Classic
+        if ((z1 > 2 && pz1 < -2) || (z1 < -2 && pz1 > 2) ||
+            (z2 > 2 && pz2 < -2) || (z2 < -2 && pz2 > 2) ||
+            (z1 > 2 && z2 < -2) || (z1 < -2 && z2 > 2)) {
+          rules.push("R-4s");
+        }
+      }
+
+      // 1-2s (Warning)
+      if (rules.length === 0 && (Math.abs(z1) > 2 || Math.abs(z2) > 2 || (z3 !== null && Math.abs(z3) > 2))) {
+        rules.push("1-2s");
+      }
+
+      let status = "ĐẠT (PASS)";
+      if (rules.includes("1-3s") || rules.includes("2-2s") || rules.includes("2of3-2s") || rules.includes("R-4s")) {
+        status = "VI PHẠM (REJECT)";
+        capa = "DỪNG TRẢ KẾT QUẢ: Kiểm tra sai số ngẫu nhiên/hệ thống, chạy lại QC hoặc hiệu chuẩn (Calib).";
+      } else if (rules.includes("1-2s")) {
+        status = "CẢNH BÁO (WARNING)";
+        capa = "Cho phép trả kết quả. Giám sát chặt chẽ lượt chạy tiếp theo.";
+      }
+
+      return { ...r, z1, z2, z3, rules, status, capa };
+    });
+  }
+
+  function renderChart(evaluated, targets) {
+    const svg = document.getElementById("ljChart");
+    const W = 1000, H = 380;
+    const padL = 60, padR = 30, padT = 30, padB = 40;
+    const plotW = W - padL - padR;
+    const plotH = H - padT - padB;
+
+    const yForZ = (z) => {
+      const clamped = Math.max(-4, Math.min(4, z));
+      return padT + ((4 - clamped) / 8) * plotH;
+    };
+    const n = Math.max(1, evaluated.length);
+    const xForIdx = (i) => padL + (n === 1 ? plotW / 2 : (i / (n - 1)) * plotW);
+
+    let html = "";
+    // Background bands (±2SD Greenish/Safe, ±3SD Amber, Outside Red)
+    html += `<rect x="${padL}" y="${yForZ(2)}" width="${plotW}" height="${yForZ(-2) - yForZ(2)}" fill="#ecfdf5" />`;
+    html += `<rect x="${padL}" y="${yForZ(3)}" width="${plotW}" height="${yForZ(2) - yForZ(3)}" fill="#fffbeb" />`;
+    html += `<rect x="${padL}" y="${yForZ(-2)}" width="${plotW}" height="${yForZ(-3) - yForZ(-2)}" fill="#fffbeb" />`;
+    html += `<rect x="${padL}" y="${yForZ(4)}" width="${plotW}" height="${yForZ(3) - yForZ(4)}" fill="#fef2f2" />`;
+    html += `<rect x="${padL}" y="${yForZ(-3)}" width="${plotW}" height="${yForZ(-4) - yForZ(-3)}" fill="#fef2f2" />`;
+
+    // Horizontal Lines for Z = -3 to +3
+    const sdLines = [
+      { z: 3, cls: "sd3-line", label: "+3SD" },
+      { z: 2, cls: "sd2-line", label: "+2SD" },
+      { z: 1, cls: "sd1-line", label: "+1SD" },
+      { z: 0, cls: "mean-line", label: "Mean (0)" },
+      { z: -1, cls: "sd1-line", label: "-1SD" },
+      { z: -2, cls: "sd2-line", label: "-2SD" },
+      { z: -3, cls: "sd3-line", label: "-3SD" }
+    ];
+    sdLines.forEach(l => {
+      const y = yForZ(l.z);
+      html += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" class="${l.cls}" />`;
+      html += `<text x="${padL - 8}" y="${y + 4}" fill="#6b7280" font-size="11" text-anchor="end" font-weight="600">${l.label}</text>`;
+    });
+
+    // Vertical day grid lines
+    evaluated.forEach((r, i) => {
+      const x = xForIdx(i);
+      html += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}" stroke="#f3f4f6" stroke-width="1" />`;
+      if (i % (n > 20 ? 2 : 1) === 0 || i === n - 1) {
+        html += `<text x="${x}" y="${H - padB + 16}" fill="#6b7280" font-size="10" text-anchor="middle">N${r.day}</text>`;
+      }
+    });
+
+    // Function to build Polyline
+    const makePath = (zKey, strokeColor) => {
+      const points = evaluated.map((r, i) => `${xForIdx(i)},${yForZ(r[zKey])}`).join(" ");
+      return `<polyline fill="none" stroke="${strokeColor}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" points="${points}" />`;
+    };
+
+    html += makePath("z1", "#004aad");
+    html += makePath("z2", "#d97706");
+    if (currentModule === "cbc") {
+      html += makePath("z3", "#0d9488");
+    }
+
+    // Draw Points
+    const drawPoints = (zKey, valKey, levelName, baseColor) => {
+      evaluated.forEach((r, i) => {
+        const x = xForIdx(i);
+        const y = yForZ(r[zKey]);
+        const isErr = r.status.includes("VI PHẠM");
+        const isWarn = r.status.includes("CẢNH BÁO");
+        let ptCls = "qc-pt";
+        let fill = baseColor;
+        if (isErr && (Math.abs(r[zKey]) > 2 || r.rules.includes("2-2s") || r.rules.includes("2of3-2s") || r.rules.includes("R-4s"))) {
+          ptCls += " qc-pt-err";
+          fill = "#ef4444";
+        } else if (isWarn && Math.abs(r[zKey]) > 2) {
+          ptCls += " qc-pt-warn";
+          fill = "#f59e0b";
+        }
+
+        html += `<circle cx="${x}" cy="${y}" r="4" class="${ptCls}" fill="${fill}" stroke="#fff" stroke-width="1.5"
+          data-day="${r.day}" data-date="${r.date}" data-level="${levelName}" data-val="${r[valKey]}" data-z="${r[zKey].toFixed(2)}"
+          data-status="${r.status}" data-rules="${r.rules.join(", ") || 'Bình thường'}" data-capa="${r.capa}"
+          onmouseenter="showTooltip(evt, this)" onmouseleave="hideTooltip()" />`;
+      });
+    };
+
+    drawPoints("z1", "l1", currentModule === "cbc" ? "Mức 1 (Low)" : "Mức 1", "#004aad");
+    drawPoints("z2", "l2", currentModule === "cbc" ? "Mức 2 (Normal)" : "Mức 2", "#d97706");
+    if (currentModule === "cbc") {
+      drawPoints("z3", "l3", "Mức 3 (High)", "#0d9488");
+    }
+
+    svg.innerHTML = html;
+
+    // Update Chart Legend
+    let legHtml = `
+      <div class="legend-item"><span class="legend-color" style="background:#004aad;"></span> ${currentModule === "cbc" ? "Mức 1 (Low)" : "Mức 1 (Normal)"}</div>
+      <div class="legend-item"><span class="legend-color" style="background:#d97706;"></span> ${currentModule === "cbc" ? "Mức 2 (Normal)" : "Mức 2 (Pathological)"}</div>
+    `;
+    if (currentModule === "cbc") {
+      legHtml += `<div class="legend-item"><span class="legend-color" style="background:#0d9488;"></span> Mức 3 (High)</div>`;
+    }
+    legHtml += `
+      <div class="legend-item"><span class="legend-color" style="background:#10b981;"></span> Vùng An toàn (±2SD)</div>
+      <div class="legend-item"><span class="legend-color" style="background:#f59e0b;"></span> Cảnh báo (1-2s)</div>
+      <div class="legend-item"><span class="legend-color" style="background:#ef4444;"></span> Vi phạm Từ chối (1-3s, 2-2s, R-4s)</div>
+    `;
+    document.getElementById("chartLegend").innerHTML = legHtml;
+  }
+
+  function showTooltip(evt, el) {
+    const tt = document.getElementById("chartTooltip");
+    const d = el.dataset;
+    tt.innerHTML = `
+      <strong>Ngày ${d.day} (${d.date})</strong><br>
+      • ${d.level}: <strong>${d.val}</strong> (Z = ${d.z})<br>
+      • Đánh giá: <strong>${d.status}</strong><br>
+      • Quy tắc: ${d.rules}<br>
+      • CAPA: <em>${d.capa}</em>
+    `;
+    const rect = el.ownerSVGElement.getBoundingClientRect();
+    const cx = parseFloat(el.getAttribute("cx"));
+    const cy = parseFloat(el.getAttribute("cy"));
+    tt.style.left = `${cx + 20}px`;
+    tt.style.top = `${cy + 10}px`;
+    tt.style.display = "block";
+  }
+
+  function hideTooltip() {
+    document.getElementById("chartTooltip").style.display = "none";
+  }
+
+  function renderTable(evaluated) {
+    const isCBC = (currentModule === "cbc");
+    const thead = document.getElementById("tableHeaderRow");
+    if (isCBC) {
+      thead.innerHTML = `
+        <th>Ngày</th>
+        <th>Ngày QC</th>
+        <th>Mức 1 (Low)</th>
+        <th>Z-score L1</th>
+        <th>Mức 2 (Norm)</th>
+        <th>Z-score L2</th>
+        <th>Mức 3 (High)</th>
+        <th>Z-score L3</th>
+        <th>Trạng thái</th>
+        <th>Quy tắc Westgard</th>
+        <th>Hành động CAPA</th>
+      `;
+    } else {
+      thead.innerHTML = `
+        <th>Ngày</th>
+        <th>Ngày QC</th>
+        <th>Mức 1 (Normal)</th>
+        <th>Z-score L1</th>
+        <th>Mức 2 (Pathol)</th>
+        <th>Z-score L2</th>
+        <th>Trạng thái</th>
+        <th>Quy tắc Westgard</th>
+        <th>Hành động CAPA</th>
+      `;
+    }
+
+    const tbody = document.getElementById("qcTableBody");
+    tbody.innerHTML = evaluated.map(r => {
+      let badgeCls = "badge-ok";
+      if (r.status.includes("VI PHẠM")) badgeCls = "badge-err";
+      else if (r.status.includes("CẢNH BÁO")) badgeCls = "badge-warn";
+
+      if (isCBC) {
+        return `
+          <tr>
+            <td><strong>${r.day}</strong></td>
+            <td>${r.date}</td>
+            <td>${r.l1}</td>
+            <td>${r.z1.toFixed(2)}</td>
+            <td>${r.l2}</td>
+            <td>${r.z2.toFixed(2)}</td>
+            <td>${r.l3 !== undefined ? r.l3 : '--'}</td>
+            <td>${r.z3 !== null ? r.z3.toFixed(2) : '--'}</td>
+            <td><span class="badge-rule ${badgeCls}">${r.status}</span></td>
+            <td><strong>${r.rules.join(", ") || "PASS"}</strong></td>
+            <td style="text-align:left; font-size:0.75rem;">${r.capa}</td>
+          </tr>
+        `;
+      } else {
+        return `
+          <tr>
+            <td><strong>${r.day}</strong></td>
+            <td>${r.date}</td>
+            <td>${r.l1}</td>
+            <td>${r.z1.toFixed(2)}</td>
+            <td>${r.l2}</td>
+            <td>${r.z2.toFixed(2)}</td>
+            <td><span class="badge-rule ${badgeCls}">${r.status}</span></td>
+            <td><strong>${r.rules.join(", ") || "PASS"}</strong></td>
+            <td style="text-align:left; font-size:0.75rem;">${r.capa}</td>
+          </tr>
+        `;
+      }
+    }).join("");
+  }
+
+  function recalculate() {
+    const targets = {
+      m1: parseFloat(document.getElementById("cfgMeanL1").value) || 5.50,
+      sd1: parseFloat(document.getElementById("cfgSdL1").value) || 0.12,
+      m2: parseFloat(document.getElementById("cfgMeanL2").value) || 14.20,
+      sd2: parseFloat(document.getElementById("cfgSdL2").value) || 0.30,
+      m3: parseFloat(document.getElementById("cfgMeanL3").value) || 18.00,
+      sd3: parseFloat(document.getElementById("cfgMeanL3Sd").value) || 0.35,
+      tea: parseFloat(document.getElementById("cfgTEa").value) || 10.0
+    };
+
+    const evaluated = evaluateWestgard(qcData, targets);
+
+    // Update Summary Metrics
+    const s1 = calcStats(qcData.map(x => x.l1));
+    const s2 = calcStats(qcData.map(x => x.l2));
+    document.getElementById("valL1Mean").innerText = s1.mean.toFixed(2);
+    document.getElementById("subL1").innerText = `SD: ${s1.sd.toFixed(3)} | CV: ${s1.cv.toFixed(2)}%`;
+
+    document.getElementById("valL2Mean").innerText = s2.mean.toFixed(2);
+    document.getElementById("subL2").innerText = `SD: ${s2.sd.toFixed(3)} | CV: ${s2.cv.toFixed(2)}%`;
+
+    if (currentModule === "cbc") {
+      const s3 = calcStats(qcData.map(x => x.l3));
+      document.getElementById("valL3Mean").innerText = s3.mean.toFixed(2);
+      document.getElementById("subL3").innerText = `SD: ${s3.sd.toFixed(3)} | CV: ${s3.cv.toFixed(2)}%`;
+    }
+
+    // Six Sigma Metric = (TEa - |Bias%|) / CV%
+    const bias1 = targets.m1 !== 0 ? Math.abs((s1.mean - targets.m1) / targets.m1) * 100 : 0;
+    const sigma1 = s1.cv > 0 ? (targets.tea - bias1) / s1.cv : 0;
+    document.getElementById("valSigma").innerText = `${sigma1.toFixed(2)} σ`;
+    document.getElementById("subSigma").innerText = `TEa: ${targets.tea}% | Bias: ${bias1.toFixed(2)}% | ${sigma1 >= 6 ? 'Đẳng cấp Thế giới' : sigma1 >= 4 ? 'Chất lượng Tốt' : 'Cần Cải tiến'}`;
+
+    renderChart(evaluated, targets);
+    renderTable(evaluated);
+  }
+
+  function addNewRow() {
+    const nextDay = qcData.length + 1;
+    const last = qcData[qcData.length - 1];
+    const newRow = {
+      day: nextDay,
+      date: `2026-12-${nextDay < 10 ? '0' + nextDay : nextDay}`,
+      l1: last ? last.l1 : 5.50,
+      l2: last ? last.l2 : 14.20
+    };
+    if (currentModule === "cbc") {
+      newRow.l3 = last && last.l3 !== undefined ? last.l3 : 18.00;
+    }
+    qcData.push(newRow);
+    recalculate();
+  }
+
+  function runGrubbsCheck() {
+    const first20 = qcData.slice(0, 20).map(x => x.l1);
+    const { mean, sd } = calcStats(first20);
+    const gCrit = 2.709; // N=20, alpha=0.05
+    let maxG = 0, outlierIdx = -1, outlierVal = 0;
+    first20.forEach((v, i) => {
+      const g = sd > 0 ? Math.abs(v - mean) / sd : 0;
+      if (g > maxG) {
+        maxG = g;
+        outlierIdx = i + 1;
+        outlierVal = v;
+      }
+    });
+    if (maxG > gCrit) {
+      const filtered = first20.filter((_, i) => i + 1 !== outlierIdx);
+      const cleanStats = calcStats(filtered);
+      alert(
+        `[KIỂM ĐỊNH NGOẠI LAI GRUBBS - 20 NGÀY ĐẦU (L1)]\n` +
+        `• Mean thô: ${mean.toFixed(3)} | SD thô: ${sd.toFixed(3)}\n` +
+        `• Phát hiện điểm ngoại lai tại Ngày ${outlierIdx} (Giá trị = ${outlierVal}, G_max = ${maxG.toFixed(3)} > G_crit = 2.709).\n` +
+        `• Target Mean khuyến nghị sau loại trừ: ${cleanStats.mean.toFixed(3)}\n` +
+        `• Target SD khuyến nghị sau loại trừ: ${cleanStats.sd.toFixed(3)}`
+      );
+    } else {
+      alert(
+        `[KIỂM ĐỊNH NGOẠI LAI GRUBBS - 20 NGÀY ĐẦU (L1)]\n` +
+        `• Không phát hiện điểm ngoại lai (G_max = ${maxG.toFixed(3)} <= G_crit = 2.709).\n` +
+        `• Dữ liệu ổn định. Mean thiết lập: ${mean.toFixed(3)} | SD thiết lập: ${sd.toFixed(3)}`
+      );
+    }
+  }
+
+  function exportCSV() {
+    const targets = {
+      m1: parseFloat(document.getElementById("cfgMeanL1").value) || 5.50,
+      sd1: parseFloat(document.getElementById("cfgSdL1").value) || 0.12,
+      m2: parseFloat(document.getElementById("cfgMeanL2").value) || 14.20,
+      sd2: parseFloat(document.getElementById("cfgSdL2").value) || 0.30,
+      m3: parseFloat(document.getElementById("cfgMeanL3").value) || 18.00,
+      sd3: parseFloat(document.getElementById("cfgMeanL3Sd").value) || 0.35,
+      tea: parseFloat(document.getElementById("cfgTEa").value) || 10.0
+    };
+    const evaluated = evaluateWestgard(qcData, targets);
+    const isCBC = (currentModule === "cbc");
+
+    let csv = isCBC ?
+      "day,date,result_l1,z_l1,result_l2,z_l2,result_l3,z_l3,status,westgard_rules,capa\n" :
+      "day,date,result_l1,z_l1,result_l2,z_l2,status,westgard_rules,capa\n";
+
+    evaluated.forEach(r => {
+      if (isCBC) {
+        csv += `${r.day},${r.date},${r.l1},${r.z1.toFixed(2)},${r.l2},${r.z2.toFixed(2)},${r.l3},${r.z3.toFixed(2)},${r.status},"${r.rules.join(" ")}","${r.capa}"\n`;
+      } else {
+        csv += `${r.day},${r.date},${r.l1},${r.z1.toFixed(2)},${r.l2},${r.z2.toFixed(2)},${r.status},"${r.rules.join(" ")}","${r.capa}"\n`;
+      }
+    });
+
+    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `vn-lab-qc-report-${currentModule}.csv`;
+    a.click();
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    recalculate();
+  });
+</script>
+</body>
+</html>
