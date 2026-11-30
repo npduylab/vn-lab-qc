@@ -98,9 +98,10 @@ Mọi đồng nghiệp có thể gửi góp ý qua:
 
 ---
 
-## 👨‍🔬 Tác Giả & Liên Hệ Chuyên Môn
+## 👨‍🔬 Tác Giả & Đội Ngũ Phát Triển (Contributors)
 
-- **Tác giả:** **CN. Nguyễn Phúc Duy** (Cử nhân Xét nghiệm Y học – Trường Đại học Y Dược Cần Thơ)
+- **Khởi xướng & Duy trì:** **CN. Nguyễn Phúc Duy** ([NPDuyLab](https://npduylab.com))
+- **Đội ngũ phát triển & Đóng góp cộng đồng:** Xem danh sách chi tiết và hướng dẫn tham gia tại **[CONTRIBUTORS.md](CONTRIBUTORS.md)**.
 - **Website & Hệ thống 13+ Công cụ Tính Xét nghiệm Y học:** [https://npduylab.com](https://npduylab.com)
 - **Kênh YouTube Học thuật:** [CN. Nguyễn Phúc Duy | NPDuyLab Xét Nghiệm (`@npduylab`)](https://www.youtube.com/@npduylab)
 - **Giấy phép:** Phát hành miễn phí dưới giấy phép mở [MIT License](LICENSE).
