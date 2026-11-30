@@ -1,0 +1,83 @@
+# 🔬 VN-Lab-QC — Hệ Sinh Thái Nguồn Mở Quản Lý Nội Kiểm Chất Lượng Xét Nghiệm Đa Nền Tảng
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-teal.svg)](LICENSE)
+[![Platform](https://img.shields.io/badge/Platforms-Excel%20%7C%20Web%20%7C%20Python%20%7C%20R%20%7C%20AI%20Agent-004aad.svg)](https://github.com/npduylab/vn-lab-qc)
+[![Author](https://img.shields.io/badge/Author-CN.%20Nguy%E1%BB%85n%20Ph%C3%BAc%20Duy%20(NPDuyLab)-0a2540.svg)](https://npduylab.com)
+
+**VN-Lab-QC** là dự án mã nguồn mở 100% miễn phí dành cho cộng đồng **Xét nghiệm Y học Việt Nam**, hỗ trợ các phòng xét nghiệm tự động hóa quản lý **Nội kiểm chất lượng xét nghiệm (Internal Quality Control - IQC)** theo tiêu chuẩn **ISO 15189:2022**, **CLSI C24-Ed4** và **Quyết định 2429/QĐ-BYT**.
+
+Dự án cung cấp bộ công cụ xuyên suốt từ cơ bản đến nâng cao trên **5 nền tảng**: **Excel thuần công thức (`.xlsx`)**, **Web App (HTML5/JS Offline-first PWA)**, **Python**, **R**, và **AI Agent (Troubleshooting & CAPA)**.
+
+---
+
+## 🌟 Tính Năng Cốt Lõi
+
+1. **Biểu đồ Nội kiểm Levey-Jennings Đa mức (Normalized Z-score / SDI):**
+   - Trực quan hóa đồng thời Mức 1 (Level 1 - Normal) và Mức 2 (Level 2 - Pathological) trên cùng hệ trục độ lệch chuẩn `±1SD`, `±2SD`, `±3SD`.
+   - Tô màu cảnh báo trực tiếp tại các điểm vi phạm quy tắc Westgard.
+2. **Bộ Quy tắc Westgard Cổ điển & Đa mức:**
+   - Phát hiện tự động các quy tắc đơn mức và đa mức: **`1-2s`** (Cảnh báo), **`1-3s`**, **`2-2s`** (cùng mức & qua 2 mức), **`R-4s`** (cùng mức & qua 2 mức), **`3-1s`**, **`4-1s`**, **`6x`**, **`9x`**, **`10x`**, **`12x`**, **`2of3-2s`**.
+3. **Ứng dụng Westgard Sigma Rules (Quản lý theo Six Sigma):**
+   - Tự động tính `CV%`, `Bias%` và chỉ số **Six Sigma**:
+     $$\text{Sigma }(\sigma) = \frac{\text{TEa}\% - |\text{Bias}\%|}{\text{CV}\%}$$
+   - Tự động khuyến nghị quy tắc Westgard phù hợp với mức Sigma (`≥ 6σ`, `5–6σ`, `4–5σ`, `< 4σ`) giúp giảm thiểu báo động giả ($P_{fr}$).
+4. **Thiết lập Giá trị Đích (Target Mean / SD) & Loại trừ Ngoại lai Grubbs' Test:**
+   - Hỗ trợ thiết lập Mean/SD ban đầu từ 20 ngày chạy độc lập kèm kiểm định thống kê **Grubbs' Test** ($\alpha = 0.05$, $G_{\text{crit}} = 2.709$ với $N = 20$) để loại bỏ điểm ngoại lai trước khi chốt giới hạn kiểm soát.
+5. **Trợ lý Phân tích Nguyên nhân Gốc rễ & Hành động Khắc phục (CAPA):**
+   - Phân biệt rõ **Sai số Ngẫu nhiên (Random Error)** và **Sai số Hệ thống (Systematic Error)**, gợi ý ngay nguyên nhân kỹ thuật (bọt khí kim hút, lệch chuẩn, thuốc thử bay hơi...) và mẫu sổ theo dõi CAPA chuẩn ISO 15189.
+
+---
+
+## 🗂️ Cấu Trúc Đa Nền Tảng Của Dự Án
+
+```text
+vn-lab-qc/
+├── excel/                      # [Ưu tiên 1] Bộ công cụ Excel thuần công thức (.xlsx - Không VBA/Macro)
+│   ├── VN-Lab-QC-Standard-v1.xlsx
+│   └── generate_iqc_excel.py   # Script Python sinh tự động file Excel kèm biểu đồ Levey-Jennings
+├── web/                        # [Ưu tiên 1] Ứng dụng Web Single-Page PWA chạy trực tiếp trên trình duyệt
+│   └── index.html              # Giao diện Dashboard Levey-Jennings SVG, Six Sigma, Grubbs & In báo cáo
+├── python/                     # Động cơ phân tích Westgard, Six Sigma & Grubbs bằng Python
+│   └── westgard_engine.py
+├── r/                          # Bộ hàm thống kê R cho phân tích IQC & nghiên cứu khoa học
+│   └── westgard_iqc.R
+├── agent/                      # AI Agent Skill chẩn đoán sự cố nội kiểm & viết biên bản CAPA
+│   └── SKILL.md
+├── spec/                       # Đặc tả chuẩn hóa thuật toán Westgard & Ma trận Sigma (JSON)
+│   └── westgard-rules-spec.json
+└── data/                       # Bộ dữ liệu nội kiểm mẫu 30 ngày (Glucose - 2 Levels)
+    └── sample_iqc_30days.csv
+```
+
+---
+
+## 🚀 Hướng Dẫn Sử Dụng Nhanh
+
+### 1. Sử dụng Bản Excel Chuẩn Công thức (`.xlsx`)
+- Tải trực tiếp file [`excel/VN-Lab-QC-Standard-v1.xlsx`](excel/VN-Lab-QC-Standard-v1.xlsx) và mở trên Microsoft Excel, LibreOffice hoặc tải lên Google Sheets.
+- File gồm 3 Sheet chuyên biệt:
+  1. `1_Nhat_Ky_IQC_Westgard`: Nhập kết quả hằng ngày, tự động tính Z-score, Six Sigma, phát hiện lỗi `1-3s`, `2-2s`, `R-4s`, `4-1s`, `10x` và vẽ biểu đồ Levey-Jennings.
+  2. `2_Thiet_Lap_Mean_SD_Grubbs`: Tính Mean/SD ban đầu từ 20 ngày và tự động lọc điểm ngoại lai bằng kiểm định Grubbs.
+  3. `3_Nhat_Ky_CAPA_ISO15189`: Biểu mẫu ghi chép hành động khắc phục và phòng ngừa sự cố nội kiểm.
+
+### 2. Sử dụng Bản Web App (Offline-First HTML5/JS)
+- Mở trực tiếp file [`web/index.html`](web/index.html) trên bất kỳ trình duyệt nào (hoặc truy cập qua GitHub Pages / công cụ trực tuyến tại [https://npduylab.com](https://npduylab.com)).
+- Mọi dữ liệu nội kiểm của phòng xét nghiệm được lưu cục bộ trên trình duyệt (`localStorage`), đảm bảo bảo mật tuyệt đối dữ liệu y tế, hỗ trợ xuất CSV và in báo cáo A4.
+
+### 3. Chạy Động cơ Phân tích bằng Python
+```bash
+# Chạy kiểm thử phân tích Westgard & Six Sigma trên bộ dữ liệu mẫu 30 ngày
+python python/westgard_engine.py
+
+# Tái tạo hoặc tùy biến file Excel mẫu
+python excel/generate_iqc_excel.py
+```
+
+---
+
+## 👨‍🔬 Tác Giả & Liên Hệ Chuyên Môn
+
+- **Tác giả:** **CN. Nguyễn Phúc Duy** (Cử nhân Xét nghiệm Y học – Trường Đại học Y Dược Cần Thơ)
+- **Website & Hệ thống 13+ Công cụ Tính Xét nghiệm Y học:** [https://npduylab.com](https://npduylab.com)
+- **Kênh YouTube Học thuật:** [CN. Nguyễn Phúc Duy | NPDuyLab Xét Nghiệm (`@npduylab`)](https://www.youtube.com/@npduylab)
+- **Giấy phép:** Phát hành miễn phí dưới giấy phép mở [MIT License](LICENSE).

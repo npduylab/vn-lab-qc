@@ -1,0 +1,227 @@
+{
+  "project": "vn-lab-qc",
+  "version": "1.0.0",
+  "author": "CN. Nguyễn Phúc Duy (https://npduylab.com)",
+  "description": "Chuẩn hóa thuật toán Quy tắc Westgard Cổ điển, Đa mức & Westgard Sigma Rules theo CLSI C24-Ed4 và ISO 15189:2022",
+  "single_level_rules": [
+    {
+      "id": "1_3s",
+      "code": "1-3s",
+      "name": "Quy tắc 1-3s (Bác bỏ - Sai số ngẫu nhiên hoặc hệ thống lớn)",
+      "status": "REJECT",
+      "error_type": "RANDOM",
+      "description": "1 điểm nội kiểm vượt quá giới hạn ±3SD (|Z| > 3.0).",
+      "formula_logic": "ABS(Z_i) > 3.0",
+      "root_causes": [
+        "Bọt khí hoặc cục máu đông nhỏ trong kim hút mẫu/thuốc thử",
+        "Sai sót định lượng pipet hoặc đặt nhầm mức QC (Level 1 / Level 2)",
+        "Sự cố nguồn điện, bóng đèn quang kế hoặc nhiễu điện từ đột ngột",
+        "Hóa chất hoặc mẫu QC bị nhiễm bẩn"
+      ]
+    },
+    {
+      "id": "1_2s",
+      "code": "1-2s",
+      "name": "Quy tắc 1-2s (Cảnh báo - Kích hoạt kiểm tra các quy tắc khác)",
+      "status": "WARNING",
+      "error_type": "WARNING",
+      "description": "1 điểm nội kiểm nằm trong khoảng 2SD đến 3SD (2.0 < |Z| <= 3.0).",
+      "formula_logic": "AND(ABS(Z_i) > 2.0, ABS(Z_i) <= 3.0)",
+      "root_causes": [
+        "Biến thiên thống kê bình thường (5% xác suất dương tính giả trên phân phối chuẩn)",
+        "Dấu hiệu sớm của trôi đường chuẩn hoặc suy giảm chất lượng thuốc thử (cần kiểm tra 2-2s, R-4s, 4-1s, 10x)"
+      ]
+    },
+    {
+      "id": "2_2s",
+      "code": "2-2s",
+      "name": "Quy tắc 2-2s (Bác bỏ - Sai số hệ thống)",
+      "status": "REJECT",
+      "error_type": "SYSTEMATIC",
+      "description": "2 điểm liên tiếp trên cùng 1 mức (hoặc 2 mức cùng lần chạy) cùng vượt quá +2SD hoặc cùng thấp hơn -2SD.",
+      "formula_logic": "OR(AND(Z_i > 2.0, Z_{i-1} > 2.0), AND(Z_i < -2.0, Z_{i-1} < -2.0))",
+      "root_causes": [
+        "Đường chuẩn (Calibration) bị lệch hoặc hết hạn",
+        "Thuốc thử bị biến chất do bảo quản sai nhiệt độ hoặc để mở nắp lâu",
+        "Mẫu QC hoàn nguyên sai thể tích hoặc bảo quản quá hạn ổn định",
+        "Thay đổi lô hóa chất mới chưa hiệu chuẩn lại"
+      ]
+    },
+    {
+      "id": "R_4s",
+      "code": "R-4s",
+      "name": "Quy tắc R-4s (Bác bỏ - Sai số ngẫu nhiên lớn)",
+      "status": "REJECT",
+      "error_type": "RANDOM",
+      "description": "Hiệu số Z-score giữa 2 điểm liên tiếp (hoặc giữa 2 mức QC trong cùng 1 lần chạy) vượt quá 4SD (một điểm > +2SD và một điểm < -2SD, hoặc |Z_i - Z_{i-1}| >= 4.0).",
+      "formula_logic": "ABS(Z_i - Z_{i-1}) >= 4.0",
+      "root_causes": [
+        "Kim hút mẫu/hóa chất bị nghẹt một phần hoặc có bọt khí",
+        "Nhiệt độ buồng ủ phản ứng không ổn định",
+        "Cuvet phản ứng bị bẩn hoặc xước",
+        "Trộn mẫu QC không đều trước khi chạy"
+      ]
+    },
+    {
+      "id": "3_1s",
+      "code": "3-1s",
+      "name": "Quy tắc 3-1s (Bác bỏ - Sai số hệ thống cho Sigma 4-5)",
+      "status": "REJECT",
+      "error_type": "SYSTEMATIC",
+      "description": "3 điểm liên tiếp cùng vượt quá +1SD hoặc cùng thấp hơn -1SD.",
+      "formula_logic": "OR(AND(Z_i > 1.0, Z_{i-1} > 1.0, Z_{i-2} > 1.0), AND(Z_i < -1.0, Z_{i-1} < -1.0, Z_{i-2} < -1.0))",
+      "root_causes": [
+        "Xu hướng lệch hệ thống sớm (Drift/Shift) của thuốc thử hoặc chất chuẩn",
+        "Nhiệt độ ủ hoặc bước sóng quang học bắt đầu trôi"
+      ]
+    },
+    {
+      "id": "4_1s",
+      "code": "4-1s",
+      "name": "Quy tắc 4-1s (Bác bỏ - Sai số hệ thống)",
+      "status": "REJECT",
+      "error_type": "SYSTEMATIC",
+      "description": "4 điểm liên tiếp cùng vượt quá +1SD hoặc cùng thấp hơn -1SD.",
+      "formula_logic": "OR(AND(Z_i > 1.0, Z_{i-1} > 1.0, Z_{i-2} > 1.0, Z_{i-3} > 1.0), AND(Z_i < -1.0, Z_{i-1} < -1.0, Z_{i-2} < -1.0, Z_{i-3} < -1.0))",
+      "root_causes": [
+        "Đường chuẩn bị trôi dần theo thời gian",
+        "Hóa chất trên máy (On-board stability) bắt đầu bay hơi hoặc giảm hoạt tính",
+        "Mẫu QC bị cô đặc do bay hơi khi chia aliquot không kín"
+      ]
+    },
+    {
+      "id": "6_x",
+      "code": "6x",
+      "name": "Quy tắc 6x (Bác bỏ - Sai số hệ thống cho Sigma < 4)",
+      "status": "REJECT",
+      "error_type": "SYSTEMATIC",
+      "description": "6 điểm liên tiếp cùng nằm về một phía của đường Mean (cùng > 0 hoặc cùng < 0).",
+      "formula_logic": "OR(COUNT(Z_{i-5..i} > 0) == 6, COUNT(Z_{i-5..i} < 0) == 6)",
+      "root_causes": [
+        "Lệch hệ thống nhẹ nhưng kéo dài do thay đổi điều kiện môi trường hoặc lô thuốc thử"
+      ]
+    },
+    {
+      "id": "9_x",
+      "code": "9x",
+      "name": "Quy tắc 9x (Bác bỏ - Sai số hệ thống cho chế độ 3 mức QC)",
+      "status": "REJECT",
+      "error_type": "SYSTEMATIC",
+      "description": "9 điểm liên tiếp cùng nằm về một phía của đường Mean.",
+      "formula_logic": "OR(COUNT(Z_{i-8..i} > 0) == 9, COUNT(Z_{i-8..i} < 0) == 9)",
+      "root_causes": [
+        "Đường chuẩn hoặc giá trị Mean đích thiết lập chưa sát với thực tế vận hành"
+      ]
+    },
+    {
+      "id": "10_x",
+      "code": "10x",
+      "name": "Quy tắc 10x (Bác bỏ - Sai số hệ thống)",
+      "status": "REJECT",
+      "error_type": "SYSTEMATIC",
+      "description": "10 điểm liên tiếp cùng nằm về một phía của đường Mean (cùng > Mean hoặc cùng < Mean).",
+      "formula_logic": "OR(COUNT(Z_{i-9..i} > 0) == 10, COUNT(Z_{i-9..i} < 0) == 10)",
+      "root_causes": [
+        "Giá trị Mean đích ban đầu chưa cập nhật theo Mean cộng dồn của phòng xét nghiệm",
+        "Sự trôi chậm của bóng đèn quang kế hoặc hệ thống nhiệt độ",
+        "Hiệu chuẩn lại với lô chất chuẩn mới có độ chệch nhẹ"
+      ]
+    },
+    {
+      "id": "12_x",
+      "code": "12x",
+      "name": "Quy tắc 12x (Bác bỏ - Sai số hệ thống)",
+      "status": "REJECT",
+      "error_type": "SYSTEMATIC",
+      "description": "12 điểm liên tiếp cùng nằm về một phía của đường Mean.",
+      "formula_logic": "OR(COUNT(Z_{i-11..i} > 0) == 12, COUNT(Z_{i-11..i} < 0) == 12)",
+      "root_causes": [
+        "Lệch hệ thống kéo dài cần rà soát lại Mean đích hoặc hiệu chuẩn lại"
+      ]
+    }
+  ],
+  "multi_level_rules": [
+    {
+      "id": "2of3_2s",
+      "code": "2of3-2s",
+      "name": "Quy tắc 2of3-2s (Bác bỏ đa mức 3 Levels)",
+      "status": "REJECT",
+      "error_type": "SYSTEMATIC",
+      "description": "2 trong 3 mức QC trong cùng một lần chạy (hoặc 2 trong 3 lần chạy liên tiếp) vượt quá +2SD hoặc thấp hơn -2SD cùng chiều."
+    },
+    {
+      "id": "R_4s_across",
+      "code": "R-4s (Đa mức)",
+      "name": "Quy tắc R-4s giữa 2 mức QC cùng lần chạy",
+      "status": "REJECT",
+      "error_type": "RANDOM",
+      "description": "Trong cùng 1 ngày/lần chạy, Mức 1 và Mức 2 lệch nhau >= 4SD (ví dụ Mức 1 > +2SD và Mức 2 < -2SD)."
+    }
+  ],
+  "sigma_rules_matrix": [
+    {
+      "min_sigma": 6.0,
+      "max_sigma": 99.0,
+      "rating": "Đẳng cấp Thế giới (World Class - ≥ 6 Sigma)",
+      "active_rules": ["1-3s"],
+      "n_levels": 2,
+      "run_frequency": "1 lần/ngày (N=2, R=1)",
+      "recommendation": "Chỉ cần áp dụng duy nhất quy tắc 1-3s (giới hạn ±3SD). Tắt các quy tắc 2-2s, 4-1s, 10x để giảm thiểu tỷ lệ báo động giả (P_fr < 1%)."
+    },
+    {
+      "min_sigma": 5.0,
+      "max_sigma": 5.99,
+      "rating": "Xuất sắc (Excellent - 5 đến < 6 Sigma)",
+      "active_rules": ["1-3s", "2-2s", "R-4s"],
+      "n_levels": 2,
+      "run_frequency": "1 lần/ngày (N=2, R=1)",
+      "recommendation": "Áp dụng bộ 3 quy tắc đa quy tắc rút gọn: 1-3s / 2-2s / R-4s."
+    },
+    {
+      "min_sigma": 4.0,
+      "max_sigma": 4.99,
+      "rating": "Tốt (Good - 4 đến < 5 Sigma)",
+      "active_rules": ["1-3s", "2-2s", "R-4s", "4-1s"],
+      "n_levels": 2,
+      "run_frequency": "1-2 lần/ngày (N=2, R=1 hoặc N=4, R=1)",
+      "recommendation": "Áp dụng bộ 4 quy tắc: 1-3s / 2-2s / R-4s / 4-1s (hoặc 3-1s nếu chạy 3 mức)."
+    },
+    {
+      "min_sigma": 3.0,
+      "max_sigma": 3.99,
+      "rating": "Chấp nhận tối thiểu (Marginal - 3 đến < 4 Sigma)",
+      "active_rules": ["1-3s", "2-2s", "R-4s", "4-1s", "10x"],
+      "n_levels": 2,
+      "run_frequency": "2 lần/ngày (N=4, R=1 hoặc N=2, R=2)",
+      "recommendation": "Bắt buộc áp dụng toàn bộ bộ quy tắc Westgard chuẩn (1-3s / 2-2s / R-4s / 4-1s / 10x hoặc 6x/9x) và tăng tần suất chạy QC."
+    },
+    {
+      "min_sigma": 0.0,
+      "max_sigma": 2.99,
+      "rating": "Kém - Cần cải tiến phương pháp (Unacceptable - < 3 Sigma)",
+      "active_rules": ["1-3s", "2-2s", "R-4s", "4-1s", "10x"],
+      "n_levels": 3,
+      "run_frequency": "Tối đa (N=4-6) + Kiểm tra quy trình phân tích",
+      "recommendation": "Áp dụng toàn bộ quy tắc Westgard + bắt buộc cải tiến độ chụm (CV%) hoặc hiệu chuẩn giảm Bias trước khi trả kết quả bệnh nhân."
+    }
+  ],
+  "grubbs_critical_values_alpha_005": {
+    "15": 2.549,
+    "16": 2.585,
+    "17": 2.620,
+    "18": 2.651,
+    "19": 2.681,
+    "20": 2.709,
+    "21": 2.733,
+    "22": 2.758,
+    "23": 2.781,
+    "24": 2.802,
+    "25": 2.822,
+    "26": 2.841,
+    "27": 2.859,
+    "28": 2.876,
+    "29": 2.893,
+    "30": 2.908,
+    "31": 2.924
+  }
+}
