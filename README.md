@@ -80,6 +80,24 @@ python excel/generate_iqc_excel.py
 
 ---
 
+## 📋 Hệ Thống Tiếp Nhận Góp Ý & Quản Lý Ticket Tính Năng Phát Triển Hằng Ngày
+
+Để dự án luôn bám sát nhu cầu thực tế của các phòng xét nghiệm tại Việt Nam và được nâng cấp liên tục mỗi ngày, toàn bộ yêu cầu tính năng, báo lỗi và ý kiến đóng góp được quản lý minh bạch trên **Google Sheets**:
+
+- 📊 **Mở Bảng Ticket & Roadmap trực tiếp:** **[VN-Lab-QC Ticket Management System (Google Sheets)](https://docs.google.com/spreadsheets/d/1l5yIodIbkxLnQLoQojIO_qTm94NiVthLUpsi5d9PmvE/edit?usp=sharing)**
+- **Cấu trúc 4 Phân hệ quản lý:**
+  1. `1_Dashboard_Tong_Quan`: Thống kê tổng số ticket, tỷ lệ hoàn thành (%), phân bổ theo phân hệ (Excel, Web, Python, R, Agent) và mức độ ưu tiên (P1, P2, P3).
+  2. `2_Ticket_Gop_Y_Yeu_Cau`: Danh sách chi tiết từng ticket (Nguồn, người góp ý, mô tả yêu cầu, trạng thái xử lý, phiên bản phát hành).
+  3. `3_Nhat_Ky_Dev_Hang_Ngay`: Nhật ký sprint commit code, kiểm thử và release notes theo từng ngày.
+  4. `4_Roadmap_Tinh_Nang_Moi`: Kế hoạch phát triển các tính năng lớn tiếp theo (3-Levels QC, Youden Plot, CUSUM, Ngoại kiểm EQA/PT).
+
+Mọi đồng nghiệp có thể gửi góp ý qua:
+- Tạo **[GitHub Issue mới](https://github.com/npduylab/vn-lab-qc/issues)** trên kho lưu trữ.
+- Bình luận trực tiếp tại bài viết: **[https://npduylab.com/phan-mem-noi-kiem-xet-nghiem-levey-jennings-westgard.html](https://npduylab.com/phan-mem-noi-kiem-xet-nghiem-levey-jennings-westgard.html)**.
+- Nhắn tin qua Zalo / Facebook của **CN. Nguyễn Phúc Duy**.
+
+---
+
 ## 👨‍🔬 Tác Giả & Liên Hệ Chuyên Môn
 
 - **Tác giả:** **CN. Nguyễn Phúc Duy** (Cử nhân Xét nghiệm Y học – Trường Đại học Y Dược Cần Thơ)

@@ -1,0 +1,14 @@
+{
+  "spreadsheet_id": "1l5yIodIbkxLnQLoQojIO_qTm94NiVthLUpsi5d9PmvE",
+  "spreadsheet_url": "https://docs.google.com/spreadsheets/d/1l5yIodIbkxLnQLoQojIO_qTm94NiVthLUpsi5d9PmvE/edit?ouid=117400697703679440003",
+  "share_link": "https://docs.google.com/spreadsheets/d/1l5yIodIbkxLnQLoQojIO_qTm94NiVthLUpsi5d9PmvE/edit?usp=sharing",
+  "title": "VN-Lab-QC | Hệ Thống Tiếp Nhận Góp Ý & Quản Lý Tính Năng Phát Triển Hằng Ngày",
+  "created_at": "2026-11-30",
+  "author": "CN. Nguyễn Phúc Duy (https://npduylab.com)",
+  "sheets": [
+    "1_Dashboard_Tong_Quan",
+    "2_Ticket_Gop_Y_Yeu_Cau",
+    "3_Nhat_Ky_Dev_Hang_Ngay",
+    "4_Roadmap_Tinh_Nang_Moi"
+  ]
+}
