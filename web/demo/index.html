@@ -1,0 +1,2357 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Demo Biểu Đồ Levey-Jennings Tương Tác & Code Snippets Đa Ngôn Ngữ | VN-Lab-QC</title>
+  <meta name="description" content="Trải nghiệm Demo tương tác 1 biểu đồ Levey-Jennings: kéo thả chỉnh sửa từng điểm trực tiếp, tùy biến toàn bộ bảng màu, tên bảng biểu và tự động sinh code snippets bằng HTML/JS, React, Vue 3, Angular, Python (Matplotlib), R (ggplot2) và JSON." />
+  <meta name="keywords" content="demo levey jennings, levey jennings playground, code levey jennings python, code levey jennings r, react levey jennings component, vue levey jennings, angular levey jennings, svg levey jennings, vn-lab-qc, npduylab" />
+  <meta name="author" content="CN. Nguyễn Phúc Duy - NPDuyLab (https://npduylab.com)" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://npduylab.com/qc/demo/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://npduylab.com/qc/demo/" />
+  <meta property="og:title" content="Live Demo Biểu Đồ Levey-Jennings Tương Tác & Code Snippets Đa Ngôn Ngữ | VN-Lab-QC" />
+  <meta property="og:description" content="Kéo thả chỉnh sửa từng điểm QC, tùy chỉnh toàn bộ màu sắc, tên biểu đồ và lấy ngay code HTML/JS, React, Vue, Angular, Python, R đồng bộ theo thời gian thực." />
+  <meta property="og:image" content="https://npduylab.com/qc/icon-512.png" />
+  <meta property="og:locale" content="vi_VN" />
+
+  <link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png" />
+
+  <!-- JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "VN-Lab-QC Interactive Levey-Jennings Playground",
+        "url": "https://npduylab.com/qc/demo/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "VND" },
+        "author": {
+          "@type": "Person",
+          "name": "CN. Nguyễn Phúc Duy",
+          "url": "https://npduylab.com"
+        },
+        "description": "Demo tương tác 1 biểu đồ Levey-Jennings cho phép kéo thả chỉnh điểm, đổi toàn bộ màu sắc, tiêu đề và xuất code snippets đa ngôn ngữ (JS, React, Vue, Angular, Python, R)."
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Trang chủ NPDuyLab", "item": "https://npduylab.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Dự án VN-Lab-QC", "item": "https://npduylab.com/qc/" },
+          { "@type": "ListItem", "position": 3, "name": "Interactive Demo & Code Snippets", "item": "https://npduylab.com/qc/demo/" }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2572516842767283" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --navy: #0a2540;
+      --blue: #004aad;
+      --blue-light: #eff6ff;
+      --teal: #0d9488;
+      --teal-light: #f0fdfa;
+      --amber: #f59e0b;
+      --red: #ef4444;
+      --green: #10b981;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-300: #cbd5e1;
+      --slate-600: #475569;
+      --slate-700: #334155;
+      --slate-800: #1e293b;
+      --slate-900: #0f172a;
+      --radius: 12px;
+      --shadow: 0 4px 20px rgba(10, 37, 64, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--slate-50);
+      color: var(--slate-800);
+      line-height: 1.5;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      color: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: var(--shadow);
+    }
+    .header-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .brand-link {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+    .brand-link img {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #fff;
+      padding: 3px;
+    }
+    .badge-pill {
+      background: var(--teal);
+      color: #fff;
+      font-size: 0.68rem;
+      padding: 0.18rem 0.55rem;
+      border-radius: 999px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .header-nav a {
+      color: #dbeafe;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.4rem 0.75rem;
+      border-radius: 8px;
+      transition: all 0.15s;
+    }
+    .header-nav a:hover {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+    .header-nav a.cta-app {
+      background: var(--green);
+      color: #fff;
+    }
+    .header-nav a.cta-app:hover {
+      background: #059669;
+    }
+
+    /* Breadcrumb & Intro */
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 1.25rem 1.5rem 2.5rem;
+    }
+    .breadcrumb {
+      font-size: 0.82rem;
+      color: var(--slate-600);
+      margin-bottom: 0.65rem;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+    .breadcrumb a {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .page-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+    }
+    .page-head h1 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.25;
+      margin-bottom: 0.25rem;
+    }
+    .page-head p {
+      font-size: 0.9rem;
+      color: var(--slate-600);
+    }
+
+    /* Main Workspace Grid */
+    .playground-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+      margin-bottom: 1.5rem;
+    }
+    @media (max-width: 1080px) {
+      .playground-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Card */
+    .card {
+      background: #fff;
+      border: 1px solid var(--slate-200);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .card-header {
+      padding: 0.9rem 1.25rem;
+      border-bottom: 1px solid var(--slate-200);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      background: #fff;
+    }
+    .card-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .card-body {
+      padding: 1.15rem 1.25rem;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s;
+      user-select: none;
+    }
+    .btn-primary { background: var(--blue); color: #fff; }
+    .btn-primary:hover { background: #003a8c; }
+    .btn-teal { background: var(--teal); color: #fff; }
+    .btn-teal:hover { background: #0f766e; }
+    .btn-outline { background: #fff; color: var(--slate-700); border-color: var(--slate-300); }
+    .btn-outline:hover { background: var(--slate-100); border-color: var(--blue); color: var(--blue); }
+    .btn-danger-soft { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+    .btn-danger-soft:hover { background: #fee2e2; }
+    .btn-sm { padding: 0.32rem 0.65rem; font-size: 0.78rem; }
+
+    /* Live Chart Stage */
+    .chart-stage-wrap {
+      border-radius: 10px;
+      border: 1px solid var(--slate-200);
+      overflow-x: auto;
+      padding: 0.5rem;
+      transition: background-color 0.2s;
+    }
+    .lj-svg {
+      width: 100%;
+      min-width: 680px;
+      height: auto;
+      display: block;
+      user-select: none;
+      touch-action: none;
+    }
+    .drag-hint {
+      font-size: 0.78rem;
+      color: var(--slate-600);
+      background: var(--blue-light);
+      border: 1px solid #bfdbfe;
+      color: var(--navy);
+      padding: 0.45rem 0.8rem;
+      border-radius: 8px;
+      margin-bottom: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .qc-dot {
+      cursor: ns-resize;
+      transition: r 0.12s ease;
+    }
+    .qc-dot:hover, .qc-dot.dragging {
+      r: 8;
+      filter: drop-shadow(0 0 6px rgba(0, 74, 173, 0.45));
+    }
+
+    /* Stats Strip */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+      gap: 0.6rem;
+      margin-top: 0.9rem;
+    }
+    .stat-pill {
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 0.5rem 0.65rem;
+      text-align: center;
+    }
+    .stat-pill .lbl {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--slate-600);
+    }
+    .stat-pill .val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    /* Points Quick Editor Matrix */
+    .points-editor-wrap {
+      margin-top: 1rem;
+      border-top: 1px solid var(--slate-200);
+      padding-top: 0.9rem;
+    }
+    .points-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.65rem;
+    }
+    .points-scroll {
+      overflow-x: auto;
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+    }
+    .pts-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+      text-align: center;
+    }
+    .pts-table th, .pts-table td {
+      border: 1px solid var(--slate-200);
+      padding: 0.3rem 0.25rem;
+      min-width: 62px;
+    }
+    .pts-table th.sticky-col, .pts-table td.sticky-col {
+      position: sticky;
+      left: 0;
+      background: var(--slate-100);
+      font-weight: 700;
+      color: var(--navy);
+      min-width: 86px;
+      z-index: 2;
+      text-align: left;
+      padding-left: 0.55rem;
+    }
+    .pts-table thead th {
+      background: var(--navy);
+      color: #fff;
+      font-weight: 700;
+    }
+    .pts-table thead th.sticky-col {
+      background: var(--navy);
+      color: #fff;
+    }
+    .pt-input {
+      width: 58px;
+      padding: 0.22rem 0.2rem;
+      border: 1px solid var(--slate-300);
+      border-radius: 5px;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--navy);
+      background: #fff;
+    }
+    .pt-input:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 2px rgba(0, 74, 173, 0.16);
+    }
+    .pt-tag {
+      display: inline-block;
+      padding: 0.12rem 0.35rem;
+      border-radius: 4px;
+      font-size: 0.68rem;
+      font-weight: 800;
+    }
+    .pt-tag.ok { background: #d1fae5; color: #065f46; }
+    .pt-tag.warn { background: #fef3c7; color: #92400e; }
+    .pt-tag.err { background: #fee2e2; color: #991b1b; }
+    .btn-del-pt {
+      background: transparent;
+      border: none;
+      color: #94a3b8;
+      cursor: pointer;
+      font-size: 0.72rem;
+      padding: 0 2px;
+    }
+    .btn-del-pt:hover { color: var(--red); }
+
+    /* Right Control Panel */
+    .control-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--slate-200);
+      background: var(--slate-50);
+    }
+    .ctrl-tab {
+      flex: 1;
+      padding: 0.7rem 0.5rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: none;
+      background: transparent;
+      color: var(--slate-600);
+      cursor: pointer;
+      border-bottom: 2.5px solid transparent;
+      transition: all 0.15s;
+    }
+    .ctrl-tab.active {
+      color: var(--blue);
+      background: #fff;
+      border-bottom-color: var(--blue);
+    }
+    .ctrl-pane {
+      display: none;
+      padding: 1rem 1.15rem;
+      max-height: 700px;
+      overflow-y: auto;
+    }
+    .ctrl-pane.active { display: block; }
+
+    .form-group {
+      margin-bottom: 0.8rem;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--slate-700);
+      margin-bottom: 0.25rem;
+    }
+    .form-control {
+      width: 100%;
+      padding: 0.45rem 0.65rem;
+      border: 1px solid var(--slate-300);
+      border-radius: 7px;
+      font-size: 0.84rem;
+      color: var(--slate-900);
+      background: #fff;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(0, 74, 173, 0.12);
+    }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+    .form-row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0.55rem;
+    }
+
+    /* Color Pickers Grid */
+    .preset-strip {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.9rem;
+    }
+    .preset-btn {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.3rem 0.6rem;
+      border-radius: 999px;
+      border: 1px solid var(--slate-300);
+      background: #fff;
+      color: var(--slate-700);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .preset-btn:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: var(--blue-light);
+    }
+    .color-section-title {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--slate-600);
+      margin: 0.85rem 0 0.45rem;
+      padding-bottom: 0.25rem;
+      border-bottom: 1px dashed var(--slate-200);
+    }
+    .color-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+    .color-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      padding: 0.35rem 0.5rem;
+    }
+    .color-item-meta {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .color-item-name {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--slate-800);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .color-item-hex {
+      font-family: Consolas, monospace;
+      font-size: 0.68rem;
+      color: var(--slate-600);
+      text-transform: uppercase;
+    }
+    .color-picker-input {
+      width: 30px;
+      height: 26px;
+      border: 1px solid var(--slate-300);
+      border-radius: 6px;
+      padding: 1px;
+      cursor: pointer;
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.45rem 0.65rem;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--slate-800);
+      margin-bottom: 0.65rem;
+    }
+    .toggle-row input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+
+    /* Code Snippets Section */
+    .snippets-card {
+      background: #0f172a;
+      color: #e2e8f0;
+      border-radius: var(--radius);
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.18);
+      overflow: hidden;
+      border: 1px solid #1e293b;
+    }
+    .snippets-top {
+      background: #1e293b;
+      padding: 0.9rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      border-bottom: 1px solid #334155;
+    }
+    .snippets-heading {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .live-sync-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(16, 185, 129, 0.18);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      display: inline-block;
+    }
+    .lang-tabs {
+      display: flex;
+      gap: 0.35rem;
+      padding: 0.65rem 1.25rem;
+      background: #0b1120;
+      border-bottom: 1px solid #1e293b;
+      overflow-x: auto;
+    }
+    .lang-tab {
+      background: transparent;
+      color: #94a3b8;
+      border: 1px solid transparent;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .lang-tab:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .lang-tab.active {
+      background: var(--blue);
+      color: #fff;
+      border-color: #3b82f6;
+      box-shadow: 0 2px 10px rgba(0, 74, 173, 0.4);
+    }
+    .code-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.55rem 1.25rem;
+      background: #111827;
+      border-bottom: 1px solid #1f2937;
+      font-size: 0.78rem;
+      color: #94a3b8;
+    }
+    .code-viewer {
+      margin: 0;
+      padding: 1.15rem 1.35rem;
+      overflow: auto;
+      max-height: 520px;
+      font-family: "JetBrains Mono", "Fira Code", Consolas, Monaco, monospace;
+      font-size: 0.82rem;
+      line-height: 1.6;
+      color: #e2e8f0;
+      tab-size: 2;
+      white-space: pre;
+    }
+
+    /* Tooltip & Toast */
+    #demoTooltip {
+      position: fixed;
+      pointer-events: none;
+      background: rgba(15, 23, 42, 0.95);
+      color: #fff;
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      z-index: 9999;
+      display: none;
+      line-height: 1.45;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    #toastBox {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--navy);
+      color: #fff;
+      padding: 0.75rem 1.15rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: 0 8px 25px rgba(10, 37, 64, 0.35);
+      z-index: 10000;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: all 0.25s ease;
+      pointer-events: none;
+    }
+    #toastBox.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.75rem 1.5rem;
+      color: var(--slate-600);
+      font-size: 0.84rem;
+      border-top: 1px solid var(--slate-200);
+      background: #fff;
+      margin-top: 2rem;
+    }
+    footer a {
+      color: var(--blue);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="../" class="brand-link">
+      <img src="../icon-192.png" alt="VN-Lab-QC Logo" />
+      <span>VN-Lab-QC</span>
+      <span class="badge-pill">Live Playground</span>
+    </a>
+    <nav class="header-nav">
+      <a href="../">🏠 Hub Dự Án (/qc/)</a>
+      <a href="../vebieudo/" class="cta-app">📈 Ứng Dụng Vẽ Đầy Đủ (/vebieudo/)</a>
+      <a href="https://github.com/npduylab/vn-lab-qc" target="_blank" rel="noopener">⭐ GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="breadcrumb">
+    <a href="https://npduylab.com/">NPDuyLab</a>
+    <span>&rsaquo;</span>
+    <a href="../">VN-Lab-QC</a>
+    <span>&rsaquo;</span>
+    <span><strong>Live Demo &amp; Code Snippets</strong></span>
+  </div>
+
+  <div class="page-head">
+    <div>
+      <h1>🎨 Interactive Demo: Biểu Đồ Levey-Jennings &amp; Code Snippets Đa Ngôn Ngữ</h1>
+      <p>Kéo thả trực tiếp từng điểm dữ liệu trên biểu đồ, tùy chỉnh toàn bộ màu sắc &amp; tên bảng biểu — mã nguồn phía dưới tự động đồng bộ tức thì.</p>
+    </div>
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <button class="btn btn-outline" onclick="randomizeData()">🎲 Tạo Dữ Liệu Ngẫu Nhiên</button>
+      <button class="btn btn-outline" onclick="resetAllDefaults()">🔄 Khôi Phục Mặc Định</button>
+    </div>
+  </div>
+
+  <!-- WORKSPACE: LEFT = SINGLE INTERACTIVE CHART + POINTS, RIGHT = CONFIG & COLORS -->
+  <div class="playground-grid">
+    <!-- Left Column: Live Chart & Data Points -->
+    <section class="card">
+      <div class="card-header">
+        <div class="card-title">📈 Biểu Đồ Levey-Jennings Trực Quan (1 Mức QC)</div>
+        <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+          <button class="btn btn-outline btn-sm" onclick="copyChartPng()">📋 Copy Ảnh</button>
+          <button class="btn btn-primary btn-sm" onclick="downloadChartPng()">📥 Tải PNG 2K</button>
+          <button class="btn btn-outline btn-sm" onclick="downloadChartSvg()">SVG</button>
+        </div>
+      </div>
+
+      <div class="card-body">
+        <div class="drag-hint">
+          <span>💡 <strong>Mẹo tương tác:</strong> Giữ chuột (hoặc chạm tay) vào bất kỳ <strong>điểm tròn</strong> nào trên biểu đồ rồi <strong>kéo lên / xuống</strong> để sửa giá trị trực tiếp!</span>
+          <span id="dragStatusText" style="font-weight:700; color:var(--blue);">Sẵn sàng</span>
+        </div>
+
+        <div class="chart-stage-wrap" id="chartStageWrap">
+          <svg id="demoChartSvg" class="lj-svg" viewBox="0 0 920 410" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+
+        <!-- Mini Stats -->
+        <div class="stats-strip">
+          <div class="stat-pill">
+            <div class="lbl">Số Điểm (n)</div>
+            <div class="val" id="statN">15</div>
+          </div>
+          <div class="stat-pill">
+            <div class="lbl">Mean Thực Tế</div>
+            <div class="val" id="statMean">--</div>
+          </div>
+          <div class="stat-pill">
+            <div class="lbl">SD Thực Tế</div>
+            <div class="val" id="statSd">--</div>
+          </div>
+          <div class="stat-pill">
+            <div class="lbl">CV%</div>
+            <div class="val" id="statCv">--</div>
+          </div>
+          <div class="stat-pill">
+            <div class="lbl">Cảnh Báo (1-2s)</div>
+            <div class="val" id="statWarn" style="color:var(--amber);">0</div>
+          </div>
+          <div class="stat-pill">
+            <div class="lbl">Vi Phạm (Reject)</div>
+            <div class="val" id="statReject" style="color:var(--red);">0</div>
+          </div>
+        </div>
+
+        <!-- Horizontal Points Editor -->
+        <div class="points-editor-wrap">
+          <div class="points-toolbar">
+            <div style="font-size:0.86rem; font-weight:800; color:var(--navy);">
+              ✏️ Chỉnh Sửa Nhanh Từng Điểm Dữ Liệu
+            </div>
+            <div style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+              <button class="btn btn-teal btn-sm" onclick="addPoint()">➕ Thêm Điểm Mới</button>
+              <button class="btn btn-danger-soft btn-sm" onclick="removeLastPoint()">➖ Bớt Điểm Cuối</button>
+            </div>
+          </div>
+          <div class="points-scroll" id="pointsTableContainer"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Labels, Stats & Full Color Customizer -->
+    <aside class="card">
+      <div class="control-tabs">
+        <button class="ctrl-tab active" id="tabBtnInfo" onclick="switchCtrlTab('info')">📝 Tên Biểu Đồ &amp; Trục</button>
+        <button class="ctrl-tab" id="tabBtnColors" onclick="switchCtrlTab('colors')">🎨 Tất Cả Màu Sắc (14)</button>
+      </div>
+
+      <!-- Tab 1: Chart Titles, Axes, Target Mean/SD & Style -->
+      <div class="ctrl-pane active" id="paneInfo">
+        <div class="form-group">
+          <label for="inpTitle">Tên Bảng Biểu (Chart Title)</label>
+          <input type="text" id="inpTitle" class="form-control" oninput="onConfigChange()" />
+        </div>
+        <div class="form-group">
+          <label for="inpSubtitle">Phụ Đề / Thiết Bị / Số Lô QC (Subtitle)</label>
+          <input type="text" id="inpSubtitle" class="form-control" oninput="onConfigChange()" />
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="inpXLabel">Nhãn Trục Hoành (X-Axis)</label>
+            <input type="text" id="inpXLabel" class="form-control" oninput="onConfigChange()" />
+          </div>
+          <div class="form-group">
+            <label for="inpYLabel">Nhãn Trục Tung (Y-Axis)</label>
+            <input type="text" id="inpYLabel" class="form-control" oninput="onConfigChange()" />
+          </div>
+        </div>
+        <div class="form-row-3">
+          <div class="form-group">
+            <label for="inpMean">Target Mean</label>
+            <input type="number" step="0.01" id="inpMean" class="form-control" oninput="onConfigChange()" />
+          </div>
+          <div class="form-group">
+            <label for="inpSd">Target SD</label>
+            <input type="number" step="0.001" min="0.001" id="inpSd" class="form-control" oninput="onConfigChange()" />
+          </div>
+          <div class="form-group">
+            <label for="inpUnit">Đơn Vị (Unit)</label>
+            <input type="text" id="inpUnit" class="form-control" oninput="onConfigChange()" />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="selLineStyle">Kiểu Đường Kẻ</label>
+            <select id="selLineStyle" class="form-control" onchange="onConfigChange()">
+              <option value="solid">Nét liền (Solid)</option>
+              <option value="smooth">Đường cong (Smooth)</option>
+              <option value="dashed">Nét đứt (Dashed)</option>
+              <option value="step">Bậc thang (Step)</option>
+              <option value="points">Chỉ điểm đo (Scatter)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="inpPointRadius">Cỡ Điểm Đo (Radius: <span id="lblRadius">5.5</span>px)</label>
+            <input type="range" id="inpPointRadius" min="3" max="9" step="0.5" value="5.5" style="width:100%; margin-top:0.55rem;" oninput="onConfigChange()" />
+          </div>
+        </div>
+
+        <div class="toggle-row">
+          <span>Hiển thị dải màu vùng ±2SD / ±3SD</span>
+          <input type="checkbox" id="chkShowZones" checked onchange="onConfigChange()" />
+        </div>
+        <div class="toggle-row">
+          <span>Hiển thị nhãn giá trị trên từng điểm</span>
+          <input type="checkbox" id="chkShowValues" onchange="onConfigChange()" />
+        </div>
+        <div class="toggle-row">
+          <span>Tô màu điểm theo cảnh báo Westgard (1-2s, 1-3s, 2-2s)</span>
+          <input type="checkbox" id="chkWestgardHighlight" checked onchange="onConfigChange()" />
+        </div>
+      </div>
+
+      <!-- Tab 2: All 14 Colors Customizer -->
+      <div class="ctrl-pane" id="paneColors">
+        <div style="font-size:0.75rem; font-weight:700; color:var(--slate-600); margin-bottom:0.4rem;">⚡ Bộ Bảng Màu Nhanh (Theme Presets):</div>
+        <div class="preset-strip">
+          <button class="preset-btn" onclick="applyThemePreset('medical')">🏥 Y Khoa Chuẩn</button>
+          <button class="preset-btn" onclick="applyThemePreset('dark')">🌙 Dark Lab</button>
+          <button class="preset-btn" onclick="applyThemePreset('print')">🖨️ Đen Trắng ISO</button>
+          <button class="preset-btn" onclick="applyThemePreset('teal')">🌊 Ocean Teal</button>
+          <button class="preset-btn" onclick="applyThemePreset('contrast')">⚡ High Contrast</button>
+        </div>
+
+        <div class="color-section-title">1. Nền, Lưới &amp; Văn Bản</div>
+        <div class="color-grid">
+          <label class="color-item">
+            <div class="color-item-meta"><span class="color-item-name">Nền biểu đồ</span><span class="color-item-hex" id="hex_bg"></span></div>
+            <input type="color" class="color-picker-input" id="col_bg" oninput="onColorChange('bg', this.value)" />
+          </label>
+          <label class="color-item">
+            <div class="color-item-meta"><span class="color-item-name">Chữ &amp; Tiêu đề</span><span class="color-item-hex" id="hex_text"></span></div>
+            <input type="color" class="color-picker-input" id="col_text" oninput="onColorChange('text', this.value)" />
+          </label>
+          <label class="color-item">
+            <div class="color-item-meta"><span class="color-item-name">Lưới dọc (Grid)</span><span class="color-item-hex" id="hex_grid"></span></div>
+            <input type="color" class="color-picker-input" id="col_grid" oninput="onColorChange('grid', this.value)" />
+          </label>
+          <label class="color-item">
+            <div class="color-item-meta"><span class="color-item-name">Viền khung trục</span><span class="color-item-hex" id="hex_axis"></span></div>
+            <input type="color" class="color-picker-input" id="col_axis" oninput="onColorChange('axis', this.value)" />
+          </label>
+        </div>
+
+        <div class="color-section-title">2. Vùng Kiểm Soát &amp; Đường SD</div>
+        <div class="color-grid">
+          <label class="color-item">
+            <div class="color-item-meta"><span class="color-item-name">Vùng an toàn ±2SD</span><span class="color-item-hex" id="hex_zoneSafe"></span></div>
+            <input type="color" class="color-picker-input" id="col_zoneSafe" oninput="onColorChange('zoneSafe', this.value)" />
+          </label>
+          <label class="color-item">
+            <div class="color-item-meta"><span class="color-item-name">Vùng cảnh báo 2–3SD</span><span class="color-item-hex" id="hex_zoneWarn"></span></div>
+            <input type="color" class="color-picker-input" id="col_zoneWarn" oninput="onColorChange('zoneWarn', this.value)" />
+          </label>
+          <label class="color-item">
+            <div class="color-item-meta"><span class="color-item-name">Vùng vi phạm &gt;3SD</span><span class="color-item-hex" id="hex_zoneReject"></span></div>
+            <input type="color" class="color-picker-input" id="col_zoneReject" oninput="onColorChange('zoneReject', this.value)" />
+          </label>
+          <label class="color-item">
+            <div class="color-item-meta"><span class="color-item-name">Đường Mean (0SD)</span><span class="color-item-hex" id="hex_meanLine"></span></div>
+            <input type="color" class="color-picker-input" id="col_meanLine" oninput="onColorChange('meanLine', this.value)" />
+          </label>
+          <label class="color-item">
+            <div class="color-item-meta"><span class="color-item-name">Đường ±1SD</span><span class="color-item-hex" id="hex_sd1Line"></span></div>
+            <input type="color" class="color-picker-input" id="col_sd1Line" oninput="onColorChange('sd1Line', this.value)" />
+          </label>
+          <label class="color-item">
+            <div class="color-item-meta"><span class="color-item-name">Đường ±2SD</span><span class="color-item-hex" id="hex_sd2Line"></span></div>
+            <input type="color" class="color-picker-input" id="col_sd2Line" oninput="onColorChange('sd2Line', this.value)" />
+          </label>
+          <label class="color-item">
+            <div class="color-item-meta"><span class="color-item-name">Đường ±3SD</span><span class="color-item-hex" id="hex_sd3Line"></span></div>
+            <input type="color" class="color-picker-input" id="col_sd3Line" oninput="onColorChange('sd3Line', this.value)" />
+          </label>
+        </div>
+
+        <div class="color-section-title">3. Đường Nối &amp; Điểm Dữ Liệu</div>
+        <div class="color-grid">
+          <label class="color-item">
+            <div class="color-item-meta"><span class="color-item-name">Đường nối dữ liệu</span><span class="color-item-hex" id="hex_seriesLine"></span></div>
+            <input type="color" class="color-picker-input" id="col_seriesLine" oninput="onColorChange('seriesLine', this.value)" />
+          </label>
+          <label class="color-item">
+            <div class="color-item-meta"><span class="color-item-name">Điểm Đạt (Pass)</span><span class="color-item-hex" id="hex_pointOk"></span></div>
+            <input type="color" class="color-picker-input" id="col_pointOk" oninput="onColorChange('pointOk', this.value)" />
+          </label>
+          <label class="color-item">
+            <div class="color-item-meta"><span class="color-item-name">Điểm Cảnh báo (1-2s)</span><span class="color-item-hex" id="hex_pointWarn"></span></div>
+            <input type="color" class="color-picker-input" id="col_pointWarn" oninput="onColorChange('pointWarn', this.value)" />
+          </label>
+          <label class="color-item">
+            <div class="color-item-meta"><span class="color-item-name">Điểm Vi phạm (Reject)</span><span class="color-item-hex" id="hex_pointReject"></span></div>
+            <input type="color" class="color-picker-input" id="col_pointReject" oninput="onColorChange('pointReject', this.value)" />
+          </label>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- LIVE CODE SNIPPETS SECTION -->
+  <section class="snippets-card" id="code-snippets">
+    <div class="snippets-top">
+      <div class="snippets-heading">
+        <span>💻 Mã Nguồn Tích Hợp Đa Ngôn Ngữ (Live Code Snippets)</span>
+        <span class="live-sync-badge"><span class="live-dot"></span> Tự động cập nhật theo cấu hình trên</span>
+      </div>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" onclick="copyCurrentSnippet()">📋 Copy Code</button>
+        <button class="btn btn-teal btn-sm" onclick="downloadCurrentSnippet()">⬇️ Tải File Code</button>
+      </div>
+    </div>
+
+    <div class="lang-tabs" role="tablist">
+      <button class="lang-tab active" id="lang_html" onclick="selectLang('html')">🌐 HTML / JS (Pure SVG)</button>
+      <button class="lang-tab" id="lang_react" onclick="selectLang('react')">⚛️ React (TSX)</button>
+      <button class="lang-tab" id="lang_vue" onclick="selectLang('vue')">💚 Vue 3 (SFC)</button>
+      <button class="lang-tab" id="lang_angular" onclick="selectLang('angular')">🅰️ Angular (TS)</button>
+      <button class="lang-tab" id="lang_python" onclick="selectLang('python')">🐍 Python (Matplotlib)</button>
+      <button class="lang-tab" id="lang_r" onclick="selectLang('r')">📊 R (ggplot2)</button>
+      <button class="lang-tab" id="lang_json" onclick="selectLang('json')">🧩 JSON Config</button>
+    </div>
+
+    <div class="code-meta-bar">
+      <span id="snippetFileInfo">📄 File: <strong>levey-jennings-demo.html</strong> — Chạy trực tiếp trên mọi trình duyệt, không cần thư viện ngoài.</span>
+      <span id="snippetLinesInfo">-- dòng</span>
+    </div>
+
+    <pre class="code-viewer"><code id="codeOutput"></code></pre>
+  </section>
+</main>
+
+<div id="demoTooltip"></div>
+<div id="toastBox"></div>
+
+<footer>
+  <p>
+    <strong>VN-Lab-QC Interactive Playground</strong> • Phát hành theo giấy phép mã nguồn mở <strong>MIT License</strong>.
+  </p>
+  <p style="margin-top:0.35rem;">
+    Khởi xướng bởi <strong>CN. Nguyễn Phúc Duy</strong> (<a href="https://npduylab.com">NPDuyLab</a>) •
+    <a href="../">Trang Chủ Dự Án</a> •
+    <a href="../vebieudo/">Ứng Dụng Vẽ Đầy Đủ (ISO 15189)</a> •
+    <a href="https://github.com/npduylab/vn-lab-qc" target="_blank" rel="noopener">GitHub Repository</a>
+  </p>
+</footer>
+
+<script>
+  // =========================================================================
+  // 1. STATE & THEME PRESETS
+  // =========================================================================
+  const THEME_PRESETS = {
+    medical: {
+      bg: "#ffffff",
+      text: "#0f172a",
+      grid: "#e2e8f0",
+      axis: "#64748b",
+      zoneSafe: "#ecfdf5",
+      zoneWarn: "#fffbeb",
+      zoneReject: "#fef2f2",
+      meanLine: "#0f172a",
+      sd1Line: "#94a3b8",
+      sd2Line: "#f59e0b",
+      sd3Line: "#ef4444",
+      seriesLine: "#004aad",
+      pointOk: "#004aad",
+      pointWarn: "#f59e0b",
+      pointReject: "#ef4444"
+    },
+    dark: {
+      bg: "#0f172a",
+      text: "#f1f5f9",
+      grid: "#1e293b",
+      axis: "#94a3b8",
+      zoneSafe: "#064e3b",
+      zoneWarn: "#451a03",
+      zoneReject: "#450a0a",
+      meanLine: "#f8fafc",
+      sd1Line: "#475569",
+      sd2Line: "#fbbf24",
+      sd3Line: "#f87171",
+      seriesLine: "#38bdf8",
+      pointOk: "#38bdf8",
+      pointWarn: "#fbbf24",
+      pointReject: "#fb7185"
+    },
+    print: {
+      bg: "#ffffff",
+      text: "#000000",
+      grid: "#e5e7eb",
+      axis: "#000000",
+      zoneSafe: "#ffffff",
+      zoneWarn: "#f3f4f6",
+      zoneReject: "#e5e7eb",
+      meanLine: "#000000",
+      sd1Line: "#9ca3af",
+      sd2Line: "#4b5563",
+      sd3Line: "#000000",
+      seriesLine: "#111827",
+      pointOk: "#111827",
+      pointWarn: "#6b7280",
+      pointReject: "#000000"
+    },
+    teal: {
+      bg: "#ffffff",
+      text: "#134e4a",
+      grid: "#ccfbf1",
+      axis: "#0f766e",
+      zoneSafe: "#f0fdfa",
+      zoneWarn: "#fefce8",
+      zoneReject: "#fff1f2",
+      meanLine: "#115e59",
+      sd1Line: "#5eead4",
+      sd2Line: "#eab308",
+      sd3Line: "#e11d48",
+      seriesLine: "#0d9488",
+      pointOk: "#0d9488",
+      pointWarn: "#d97706",
+      pointReject: "#e11d48"
+    },
+    contrast: {
+      bg: "#ffffff",
+      text: "#111827",
+      grid: "#d1d5db",
+      axis: "#111827",
+      zoneSafe: "#dbeafe",
+      zoneWarn: "#fde68a",
+      zoneReject: "#fecaca",
+      meanLine: "#1d4ed8",
+      sd1Line: "#6b7280",
+      sd2Line: "#d97706",
+      sd3Line: "#dc2626",
+      seriesLine: "#1e3a8a",
+      pointOk: "#1d4ed8",
+      pointWarn: "#b45309",
+      pointReject: "#b91c1c"
+    }
+  };
+
+  const DEFAULT_DATA = [
+    5.52, 5.47, 5.56, 5.44, 5.51,
+    5.77, 5.53, 5.48, 5.46, 5.91,
+    5.52, 5.49, 5.76, 5.78, 5.51
+  ];
+
+  const state = {
+    title: "Biểu Đồ Levey-Jennings — Glucose Sinh Hóa (Mức 1)",
+    subtitle: "Hệ thống VN-Lab-QC • Lô QC: Normal L1 • Đơn vị: mmol/L",
+    xLabel: "Ngày đo nội kiểm (Day)",
+    yLabel: "Nồng độ (mmol/L)",
+    mean: 5.50,
+    sd: 0.12,
+    unit: "mmol/L",
+    lineStyle: "solid",
+    pointRadius: 5.5,
+    showZones: true,
+    showValues: false,
+    westgardHighlight: true,
+    colors: { ...THEME_PRESETS.medical },
+    values: [...DEFAULT_DATA],
+    activeLang: "html"
+  };
+
+  // Chart SVG Layout Constants
+  const SVG_W = 920;
+  const SVG_H = 410;
+  const PAD_L = 115;
+  const PAD_R = 40;
+  const PAD_T = 76;
+  const PAD_B = 58;
+  const PLOT_W = SVG_W - PAD_L - PAD_R;
+  const PLOT_H = SVG_H - PAD_T - PAD_B;
+
+  let draggingIdx = -1;
+  let snippetTimer = null;
+
+  // =========================================================================
+  // 2. STATISTICAL & WESTGARD SINGLE-LEVEL EVALUATION
+  // =========================================================================
+  function evaluatePoints(values, mean, sd) {
+    const safeSd = sd > 0 ? sd : 1;
+    const zArr = values.map(v => (v - mean) / safeSd);
+
+    return values.map((val, i) => {
+      const z = zArr[i];
+      const rules = [];
+
+      // 1-3s (Reject)
+      if (Math.abs(z) > 3) rules.push("1-3s");
+
+      // 2-2s (Reject: 2 consecutive points > +2SD or < -2SD)
+      if (i > 0) {
+        const pz = zArr[i - 1];
+        if ((z > 2 && pz > 2) || (z < -2 && pz < -2)) rules.push("2-2s");
+      }
+
+      // 4-1s (Reject: 4 consecutive points > +1SD or < -1SD)
+      if (i >= 3) {
+        const slice4 = zArr.slice(i - 3, i + 1);
+        if (slice4.every(x => x > 1) || slice4.every(x => x < -1)) rules.push("4-1s");
+      }
+
+      // 10x (Reject: 10 consecutive points same side of mean)
+      if (i >= 9) {
+        const slice10 = zArr.slice(i - 9, i + 1);
+        if (slice10.every(x => x > 0) || slice10.every(x => x < 0)) rules.push("10x");
+      }
+
+      // 1-2s (Warning)
+      if (rules.length === 0 && Math.abs(z) > 2) rules.push("1-2s");
+
+      let status = "ok";
+      if (rules.some(r => r === "1-3s" || r === "2-2s" || r === "4-1s" || r === "10x")) {
+        status = "reject";
+      } else if (rules.includes("1-2s")) {
+        status = "warn";
+      }
+
+      return { day: i + 1, val, z, rules, status };
+    });
+  }
+
+  function calcActualStats(values) {
+    const n = values.length;
+    if (n === 0) return { mean: 0, sd: 0, cv: 0 };
+    const mean = values.reduce((a, b) => a + b, 0) / n;
+    const variance = n > 1 ? values.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / (n - 1) : 0;
+    const sd = Math.sqrt(variance);
+    const cv = mean !== 0 ? (sd / mean) * 100 : 0;
+    return { mean, sd, cv };
+  }
+
+  // =========================================================================
+  // 3. SVG PATH HELPERS & LIVE CHART RENDERING
+  // =========================================================================
+  function xForIndex(i, count) {
+    if (count <= 1) return PAD_L + PLOT_W / 2;
+    return PAD_L + (i / (count - 1)) * PLOT_W;
+  }
+
+  function yForValue(v) {
+    const safeSd = state.sd > 0 ? state.sd : 1;
+    const z = (v - state.mean) / safeSd;
+    const clampedZ = Math.max(-3.5, Math.min(3.5, z));
+    return PAD_T + ((3.5 - clampedZ) / 7) * PLOT_H;
+  }
+
+  function valueForY(svgY) {
+    const clampedY = Math.max(PAD_T, Math.min(PAD_T + PLOT_H, svgY));
+    const z = 3.5 - ((clampedY - PAD_T) / PLOT_H) * 7;
+    return +(state.mean + z * (state.sd > 0 ? state.sd : 1)).toFixed(2);
+  }
+
+  function buildSmoothPath(pts) {
+    if (pts.length === 0) return "";
+    if (pts.length === 1) return `M ${pts[0].x} ${pts[0].y}`;
+    let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[Math.max(0, i - 1)];
+      const p1 = pts[i];
+      const p2 = pts[i + 1];
+      const p3 = pts[Math.min(pts.length - 1, i + 2)];
+      const cp1x = p1.x + (p2.x - p0.x) / 6;
+      const cp1y = p1.y + (p2.y - p0.y) / 6;
+      const cp2x = p2.x - (p3.x - p1.x) / 6;
+      const cp2y = p2.y - (p3.y - p1.y) / 6;
+      d += ` C ${cp1x.toFixed(1)} ${cp1y.toFixed(1)}, ${cp2x.toFixed(1)} ${cp2y.toFixed(1)}, ${p2.x.toFixed(1)} ${p2.y.toFixed(1)}`;
+    }
+    return d;
+  }
+
+  function buildStepPath(pts) {
+    if (pts.length === 0) return "";
+    let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+    for (let i = 1; i < pts.length; i++) {
+      d += ` H ${pts[i].x.toFixed(1)} V ${pts[i].y.toFixed(1)}`;
+    }
+    return d;
+  }
+
+  function escapeXml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function renderChart() {
+    const svg = document.getElementById("demoChartSvg");
+    const stageWrap = document.getElementById("chartStageWrap");
+    const c = state.colors;
+    const evaluated = evaluatePoints(state.values, state.mean, state.sd);
+    const n = evaluated.length;
+
+    if (stageWrap) stageWrap.style.backgroundColor = c.bg;
+
+    let out = "";
+    // Chart Background
+    out += `<rect x="0" y="0" width="${SVG_W}" height="${SVG_H}" rx="8" fill="${c.bg}" />`;
+
+    // Title & Subtitle
+    out += `<text x="${SVG_W / 2}" y="28" text-anchor="middle" fill="${c.text}" font-size="17" font-weight="800" font-family="system-ui, -apple-system, sans-serif">${escapeXml(state.title)}</text>`;
+    out += `<text x="${SVG_W / 2}" y="49" text-anchor="middle" fill="${c.axis}" font-size="12" font-weight="600" font-family="system-ui, -apple-system, sans-serif">${escapeXml(state.subtitle)}</text>`;
+
+    // Zone fills
+    const yP35 = yForValue(state.mean + 3.5 * state.sd);
+    const yP3 = yForValue(state.mean + 3 * state.sd);
+    const yP2 = yForValue(state.mean + 2 * state.sd);
+    const yM2 = yForValue(state.mean - 2 * state.sd);
+    const yM3 = yForValue(state.mean - 3 * state.sd);
+    const yM35 = yForValue(state.mean - 3.5 * state.sd);
+
+    if (state.showZones) {
+      out += `<rect x="${PAD_L}" y="${yP35}" width="${PLOT_W}" height="${yP3 - yP35}" fill="${c.zoneReject}" />`;
+      out += `<rect x="${PAD_L}" y="${yP3}" width="${PLOT_W}" height="${yP2 - yP3}" fill="${c.zoneWarn}" />`;
+      out += `<rect x="${PAD_L}" y="${yP2}" width="${PLOT_W}" height="${yM2 - yP2}" fill="${c.zoneSafe}" />`;
+      out += `<rect x="${PAD_L}" y="${yM2}" width="${PLOT_W}" height="${yM3 - yM2}" fill="${c.zoneWarn}" />`;
+      out += `<rect x="${PAD_L}" y="${yM3}" width="${PLOT_W}" height="${yM35 - yM3}" fill="${c.zoneReject}" />`;
+    }
+
+    // Plot Border
+    out += `<rect x="${PAD_L}" y="${PAD_T}" width="${PLOT_W}" height="${PLOT_H}" fill="none" stroke="${c.axis}" stroke-width="1.2" opacity="0.6" />`;
+
+    // Vertical Grid & X labels
+    const labelStep = n > 24 ? 2 : 1;
+    evaluated.forEach((item, i) => {
+      const x = xForIndex(i, n);
+      out += `<line x1="${x.toFixed(1)}" y1="${PAD_T}" x2="${x.toFixed(1)}" y2="${PAD_T + PLOT_H}" stroke="${c.grid}" stroke-width="1" />`;
+      if (i % labelStep === 0 || i === n - 1) {
+        out += `<text x="${x.toFixed(1)}" y="${PAD_T + PLOT_H + 18}" text-anchor="middle" fill="${c.text}" font-size="11" font-weight="600" font-family="system-ui, sans-serif">N${item.day}</text>`;
+      }
+    });
+
+    // Horizontal Control Lines (±3SD, ±2SD, ±1SD, Mean)
+    const sdDefs = [
+      { mult: 3, tag: "+3SD", color: c.sd3Line, width: 1.8, dash: "5,4" },
+      { mult: 2, tag: "+2SD", color: c.sd2Line, width: 1.6, dash: "6,4" },
+      { mult: 1, tag: "+1SD", color: c.sd1Line, width: 1.1, dash: "3,4" },
+      { mult: 0, tag: "Mean", color: c.meanLine, width: 2.2, dash: "" },
+      { mult: -1, tag: "-1SD", color: c.sd1Line, width: 1.1, dash: "3,4" },
+      { mult: -2, tag: "-2SD", color: c.sd2Line, width: 1.6, dash: "6,4" },
+      { mult: -3, tag: "-3SD", color: c.sd3Line, width: 1.8, dash: "5,4" }
+    ];
+
+    sdDefs.forEach(line => {
+      const val = state.mean + line.mult * state.sd;
+      const y = yForValue(val);
+      const dashAttr = line.dash ? ` stroke-dasharray="${line.dash}"` : "";
+      out += `<line x1="${PAD_L}" y1="${y.toFixed(1)}" x2="${PAD_L + PLOT_W}" y2="${y.toFixed(1)}" stroke="${line.color}" stroke-width="${line.width}"${dashAttr} />`;
+      out += `<text x="${PAD_L - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="${c.text}" font-size="11" font-weight="${line.mult === 0 ? '800' : '600'}" font-family="system-ui, sans-serif">${val.toFixed(2)} (${line.tag})</text>`;
+    });
+
+    // Axis Titles
+    out += `<text x="${PAD_L + PLOT_W / 2}" y="${SVG_H - 12}" text-anchor="middle" fill="${c.text}" font-size="12" font-weight="700" font-family="system-ui, sans-serif">${escapeXml(state.xLabel)}</text>`;
+    out += `<text x="18" y="${PAD_T + PLOT_H / 2}" text-anchor="middle" transform="rotate(-90, 18, ${PAD_T + PLOT_H / 2})" fill="${c.text}" font-size="12" font-weight="700" font-family="system-ui, sans-serif">${escapeXml(state.yLabel)}</text>`;
+
+    // Data Series Path
+    const pts = evaluated.map((item, i) => ({
+      x: xForIndex(i, n),
+      y: yForValue(item.val),
+      item,
+      idx: i
+    }));
+
+    if (pts.length > 1 && state.lineStyle !== "points") {
+      let pathD = "";
+      let dashAttr = "";
+      if (state.lineStyle === "solid") {
+        pathD = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
+      } else if (state.lineStyle === "dashed") {
+        pathD = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(" ");
+        dashAttr = ` stroke-dasharray="7,5"`;
+      } else if (state.lineStyle === "smooth") {
+        pathD = buildSmoothPath(pts);
+      } else if (state.lineStyle === "step") {
+        pathD = buildStepPath(pts);
+      }
+      out += `<path d="${pathD}" fill="none" stroke="${c.seriesLine}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"${dashAttr} />`;
+    }
+
+    // Data Points (Draggable)
+    pts.forEach(p => {
+      let fill = c.pointOk;
+      if (state.westgardHighlight) {
+        if (p.item.status === "reject") fill = c.pointReject;
+        else if (p.item.status === "warn") fill = c.pointWarn;
+      }
+      const isDragging = draggingIdx === p.idx;
+      const r = isDragging ? Math.max(state.pointRadius + 2, 7.5) : state.pointRadius;
+
+      if (state.showValues) {
+        out += `<text x="${p.x.toFixed(1)}" y="${(p.y - r - 6).toFixed(1)}" text-anchor="middle" fill="${c.text}" font-size="10" font-weight="700" font-family="system-ui, sans-serif">${p.item.val.toFixed(2)}</text>`;
+      }
+
+      out += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${r}" fill="${fill}" stroke="${c.bg}" stroke-width="2"
+        class="qc-dot${isDragging ? " dragging" : ""}"
+        data-idx="${p.idx}"
+        onpointerdown="startDragPoint(event, ${p.idx})"
+        onmouseenter="showPointTooltip(event, ${p.idx})"
+        onmouseleave="hidePointTooltip()" />`;
+    });
+
+    // Compact Legend (Top Right inside plot margin)
+    const legendY = 66;
+    out += `<g font-family="system-ui, sans-serif" font-size="10.5" font-weight="700">
+      <circle cx="${SVG_W - 250}" cy="${legendY}" r="4.5" fill="${c.pointOk}" />
+      <text x="${SVG_W - 241}" y="${legendY + 3.5}" fill="${c.text}">Đạt</text>
+      <circle cx="${SVG_W - 200}" cy="${legendY}" r="4.5" fill="${c.pointWarn}" />
+      <text x="${SVG_W - 191}" y="${legendY + 3.5}" fill="${c.text}">Cảnh báo (1-2s)</text>
+      <circle cx="${SVG_W - 95}" cy="${legendY}" r="4.5" fill="${c.pointReject}" />
+      <text x="${SVG_W - 86}" y="${legendY + 3.5}" fill="${c.text}">Vi phạm</text>
+    </g>`;
+
+    svg.innerHTML = out;
+
+    // Update Summary Stats
+    const st = calcActualStats(state.values);
+    const warnCnt = evaluated.filter(e => e.status === "warn").length;
+    const rejCnt = evaluated.filter(e => e.status === "reject").length;
+
+    document.getElementById("statN").innerText = n;
+    document.getElementById("statMean").innerText = `${st.mean.toFixed(2)}`;
+    document.getElementById("statSd").innerText = `${st.sd.toFixed(3)}`;
+    document.getElementById("statCv").innerText = `${st.cv.toFixed(2)}%`;
+    document.getElementById("statWarn").innerText = warnCnt;
+    document.getElementById("statReject").innerText = rejCnt;
+  }
+
+  // =========================================================================
+  // 4. DRAG & DROP POINTS DIRECTLY ON SVG
+  // =========================================================================
+  function startDragPoint(e, idx) {
+    e.preventDefault();
+    draggingIdx = idx;
+    document.getElementById("dragStatusText").innerText = `Đang kéo Ngày ${idx + 1}...`;
+    window.addEventListener("pointermove", handleDragMove);
+    window.addEventListener("pointerup", endDragPoint);
+    window.addEventListener("pointercancel", endDragPoint);
+  }
+
+  function handleDragMove(e) {
+    if (draggingIdx < 0) return;
+    const svg = document.getElementById("demoChartSvg");
+    const rect = svg.getBoundingClientRect();
+    const scaleY = SVG_H / rect.height;
+    const svgY = (e.clientY - rect.top) * scaleY;
+    const newVal = valueForY(svgY);
+
+    state.values[draggingIdx] = newVal;
+    const z = (newVal - state.mean) / (state.sd > 0 ? state.sd : 1);
+    document.getElementById("dragStatusText").innerText = `Ngày ${draggingIdx + 1}: ${newVal.toFixed(2)} ${state.unit} (Z = ${z >= 0 ? "+" : ""}${z.toFixed(2)})`;
+
+    renderChart();
+    showPointTooltip(e, draggingIdx);
+
+    // Sync input value in table without full rebuild during drag
+    const inp = document.getElementById(`ptInp_${draggingIdx}`);
+    if (inp) inp.value = newVal;
+
+    clearTimeout(snippetTimer);
+    snippetTimer = setTimeout(() => {
+      renderPointsTable();
+      renderCodeSnippet();
+    }, 90);
+  }
+
+  function endDragPoint() {
+    if (draggingIdx < 0) return;
+    const finishedDay = draggingIdx + 1;
+    draggingIdx = -1;
+    window.removeEventListener("pointermove", handleDragMove);
+    window.removeEventListener("pointerup", endDragPoint);
+    window.removeEventListener("pointercancel", endDragPoint);
+    document.getElementById("dragStatusText").innerText = `Đã cập nhật Ngày ${finishedDay}`;
+    hidePointTooltip();
+    renderChart();
+    renderPointsTable();
+    renderCodeSnippet();
+  }
+
+  function showPointTooltip(e, idx) {
+    const evaluated = evaluatePoints(state.values, state.mean, state.sd);
+    const p = evaluated[idx];
+    if (!p) return;
+    const tip = document.getElementById("demoTooltip");
+    const statusLabel = p.status === "reject" ? "🔴 VI PHẠM" : (p.status === "warn" ? "🟡 CẢNH BÁO" : "🟢 ĐẠT");
+    tip.innerHTML = `
+      <div><strong>Ngày ${p.day}</strong> — ${statusLabel}</div>
+      <div>Giá trị: <strong>${p.val.toFixed(2)} ${escapeXml(state.unit)}</strong></div>
+      <div>Z-Score: <strong>${p.z >= 0 ? "+" : ""}${p.z.toFixed(2)} SD</strong></div>
+      <div>Quy tắc: <strong>${p.rules.length ? p.rules.join(", ") : "PASS"}</strong></div>
+    `;
+    tip.style.display = "block";
+    tip.style.left = Math.min(window.innerWidth - 220, e.clientX + 14) + "px";
+    tip.style.top = Math.max(10, e.clientY - 78) + "px";
+  }
+
+  function hidePointTooltip() {
+    if (draggingIdx >= 0) return;
+    document.getElementById("demoTooltip").style.display = "none";
+  }
+
+  // =========================================================================
+  // 5. HORIZONTAL POINTS EDITOR
+  // =========================================================================
+  function renderPointsTable() {
+    const evaluated = evaluatePoints(state.values, state.mean, state.sd);
+    const container = document.getElementById("pointsTableContainer");
+
+    let headCells = `<th class="sticky-col">Ngày</th>`;
+    let valCells = `<td class="sticky-col">Nồng độ</td>`;
+    let zCells = `<td class="sticky-col">Z-Score</td>`;
+    let ruleCells = `<td class="sticky-col">Westgard</td>`;
+
+    evaluated.forEach((p, i) => {
+      const cls = p.status === "reject" ? "err" : (p.status === "warn" ? "warn" : "ok");
+      headCells += `<th>N${p.day} ${evaluated.length > 2 ? `<button class="btn-del-pt" title="Xóa điểm N${p.day}" onclick="deletePoint(${i})">×</button>` : ""}</th>`;
+      valCells += `<td><input id="ptInp_${i}" type="number" step="0.01" class="pt-input" value="${p.val}" onchange="updatePointValue(${i}, this.value)" /></td>`;
+      zCells += `<td style="font-weight:700; color:${p.status === 'reject' ? '#dc2626' : (p.status === 'warn' ? '#d97706' : '#0f766e')};">${p.z >= 0 ? "+" : ""}${p.z.toFixed(2)}</td>`;
+      ruleCells += `<td><span class="pt-tag ${cls}">${p.rules.length ? p.rules[0] : "PASS"}</span></td>`;
+    });
+
+    container.innerHTML = `
+      <table class="pts-table">
+        <thead><tr>${headCells}</tr></thead>
+        <tbody>
+          <tr>${valCells}</tr>
+          <tr>${zCells}</tr>
+          <tr>${ruleCells}</tr>
+        </tbody>
+      </table>
+    `;
+  }
+
+  function updatePointValue(idx, valStr) {
+    const num = parseFloat(valStr);
+    if (isNaN(num)) return;
+    state.values[idx] = +num.toFixed(2);
+    updateAll();
+  }
+
+  function addPoint() {
+    if (state.values.length >= 31) {
+      showToast("⚠️ Tối đa 31 điểm trong bản demo.");
+      return;
+    }
+    const randomZ = (Math.random() - 0.5) * 2.4;
+    const val = +(state.mean + randomZ * state.sd).toFixed(2);
+    state.values.push(val);
+    updateAll();
+    showToast(`➕ Đã thêm Ngày ${state.values.length} (${val} ${state.unit})`);
+  }
+
+  function removeLastPoint() {
+    if (state.values.length <= 2) {
+      showToast("⚠️ Cần giữ ít nhất 2 điểm dữ liệu.");
+      return;
+    }
+    state.values.pop();
+    updateAll();
+  }
+
+  function deletePoint(idx) {
+    if (state.values.length <= 2) return;
+    state.values.splice(idx, 1);
+    updateAll();
+  }
+
+  function randomizeData() {
+    const count = state.values.length || 15;
+    const arr = [];
+    for (let i = 0; i < count; i++) {
+      // Box-Muller normal distribution + occasional outlier
+      const u1 = Math.random() || 0.001;
+      const u2 = Math.random();
+      let z = Math.sqrt(-2.0 * Math.log(u1)) * Math.cos(2.0 * Math.PI * u2);
+      if (i === Math.floor(count * 0.65)) z = 3.25; // inject 1-3s
+      arr.push(+(state.mean + z * state.sd).toFixed(2));
+    }
+    state.values = arr;
+    updateAll();
+    showToast("🎲 Đã tạo bộ dữ liệu mô phỏng mới!");
+  }
+
+  function resetAllDefaults() {
+    state.title = "Biểu Đồ Levey-Jennings — Glucose Sinh Hóa (Mức 1)";
+    state.subtitle = "Hệ thống VN-Lab-QC • Lô QC: Normal L1 • Đơn vị: mmol/L";
+    state.xLabel = "Ngày đo nội kiểm (Day)";
+    state.yLabel = "Nồng độ (mmol/L)";
+    state.mean = 5.50;
+    state.sd = 0.12;
+    state.unit = "mmol/L";
+    state.lineStyle = "solid";
+    state.pointRadius = 5.5;
+    state.showZones = true;
+    state.showValues = false;
+    state.westgardHighlight = true;
+    state.colors = { ...THEME_PRESETS.medical };
+    state.values = [...DEFAULT_DATA];
+    syncInputsFromState();
+    updateAll();
+    showToast("🔄 Đã khôi phục toàn bộ cài đặt mặc định!");
+  }
+
+  // =========================================================================
+  // 6. CONTROLS & COLOR SYNC
+  // =========================================================================
+  function switchCtrlTab(tab) {
+    document.getElementById("tabBtnInfo").classList.toggle("active", tab === "info");
+    document.getElementById("tabBtnColors").classList.toggle("active", tab === "colors");
+    document.getElementById("paneInfo").classList.toggle("active", tab === "info");
+    document.getElementById("paneColors").classList.toggle("active", tab === "colors");
+  }
+
+  function syncInputsFromState() {
+    document.getElementById("inpTitle").value = state.title;
+    document.getElementById("inpSubtitle").value = state.subtitle;
+    document.getElementById("inpXLabel").value = state.xLabel;
+    document.getElementById("inpYLabel").value = state.yLabel;
+    document.getElementById("inpMean").value = state.mean;
+    document.getElementById("inpSd").value = state.sd;
+    document.getElementById("inpUnit").value = state.unit;
+    document.getElementById("selLineStyle").value = state.lineStyle;
+    document.getElementById("inpPointRadius").value = state.pointRadius;
+    document.getElementById("lblRadius").innerText = state.pointRadius;
+    document.getElementById("chkShowZones").checked = state.showZones;
+    document.getElementById("chkShowValues").checked = state.showValues;
+    document.getElementById("chkWestgardHighlight").checked = state.westgardHighlight;
+
+    Object.keys(state.colors).forEach(k => {
+      const inp = document.getElementById(`col_${k}`);
+      const hex = document.getElementById(`hex_${k}`);
+      if (inp) inp.value = state.colors[k];
+      if (hex) hex.innerText = state.colors[k];
+    });
+  }
+
+  function onConfigChange() {
+    state.title = document.getElementById("inpTitle").value;
+    state.subtitle = document.getElementById("inpSubtitle").value;
+    state.xLabel = document.getElementById("inpXLabel").value;
+    state.yLabel = document.getElementById("inpYLabel").value;
+    const m = parseFloat(document.getElementById("inpMean").value);
+    const s = parseFloat(document.getElementById("inpSd").value);
+    if (!isNaN(m)) state.mean = m;
+    if (!isNaN(s) && s > 0) state.sd = s;
+    state.unit = document.getElementById("inpUnit").value;
+    state.lineStyle = document.getElementById("selLineStyle").value;
+    state.pointRadius = parseFloat(document.getElementById("inpPointRadius").value) || 5.5;
+    document.getElementById("lblRadius").innerText = state.pointRadius;
+    state.showZones = document.getElementById("chkShowZones").checked;
+    state.showValues = document.getElementById("chkShowValues").checked;
+    state.westgardHighlight = document.getElementById("chkWestgardHighlight").checked;
+    updateAll();
+  }
+
+  function onColorChange(key, val) {
+    state.colors[key] = val;
+    const hexEl = document.getElementById(`hex_${key}`);
+    if (hexEl) hexEl.innerText = val;
+    renderChart();
+    clearTimeout(snippetTimer);
+    snippetTimer = setTimeout(renderCodeSnippet, 60);
+  }
+
+  function applyThemePreset(name) {
+    if (!THEME_PRESETS[name]) return;
+    state.colors = { ...THEME_PRESETS[name] };
+    syncInputsFromState();
+    updateAll();
+    showToast(`🎨 Đã áp dụng bộ màu: ${name.toUpperCase()}`);
+  }
+
+  // =========================================================================
+  // 7. EXPORT IMAGE (COPY / DOWNLOAD PNG / DOWNLOAD SVG)
+  // =========================================================================
+  function svgToPngBlob(svgEl) {
+    return new Promise((resolve, reject) => {
+      const serializer = new XMLSerializer();
+      let source = serializer.serializeToString(svgEl);
+      if (!source.includes('xmlns="http://www.w3.org/2000/svg"')) {
+        source = source.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"');
+      }
+      const img = new Image();
+      const svgBlob = new Blob([source], { type: "image/svg+xml;charset=utf-8" });
+      const url = URL.createObjectURL(svgBlob);
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        const scale = 2.5;
+        canvas.width = SVG_W * scale;
+        canvas.height = SVG_H * scale;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = state.colors.bg;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+        canvas.toBlob(blob => resolve(blob), "image/png");
+      };
+      img.onerror = err => {
+        URL.revokeObjectURL(url);
+        reject(err);
+      };
+      img.src = url;
+    });
+  }
+
+  async function copyChartPng() {
+    try {
+      const blob = await svgToPngBlob(document.getElementById("demoChartSvg"));
+      await navigator.clipboard.write([new ClipboardItem({ "image/png": blob })]);
+      showToast("📋 Đã sao chép ảnh biểu đồ vào Clipboard!");
+    } catch (e) {
+      showToast("⚠️ Trình duyệt chặn Clipboard — vui lòng dùng nút Tải PNG 2K.");
+    }
+  }
+
+  async function downloadChartPng() {
+    const blob = await svgToPngBlob(document.getElementById("demoChartSvg"));
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "levey-jennings-demo-2k.png";
+    a.click();
+    showToast("📥 Đã tải ảnh PNG 2K!");
+  }
+
+  function downloadChartSvg() {
+    const svgEl = document.getElementById("demoChartSvg");
+    const source = new XMLSerializer().serializeToString(svgEl);
+    const blob = new Blob([source], { type: "image/svg+xml;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "levey-jennings-demo.svg";
+    a.click();
+    showToast("📥 Đã tải vector SVG!");
+  }
+
+  // =========================================================================
+  // 8. LIVE CODE SNIPPET GENERATORS (7 LANGUAGES)
+  // =========================================================================
+  const LANG_META = {
+    html: { file: "levey-jennings-demo.html", desc: "Chạy trực tiếp trên mọi trình duyệt (Pure HTML + SVG + JS, Zero Dependency)." },
+    react: { file: "LeveyJenningsChart.tsx", desc: "React 18+ & TypeScript Component — nhúng trực tiếp vào ứng dụng React / Next.js." },
+    vue: { file: "LeveyJenningsChart.vue", desc: "Vue 3 Single File Component (<script setup lang=\"ts\">) — tương thích Nuxt / Vite." },
+    angular: { file: "levey-jennings.component.ts", desc: "Angular 16+ Standalone Component — tích hợp nhanh vào phần mềm LIS bệnh viện." },
+    python: { file: "levey_jennings.py", desc: "Python 3 + Matplotlib (pip install matplotlib numpy) — xuất ảnh 300 DPI in báo cáo khoa học." },
+    r: { file: "levey_jennings.R", desc: "Ngôn ngữ R + ggplot2 (install.packages('ggplot2')) — chuẩn học thuật y sinh." },
+    json: { file: "levey-jennings-config.json", desc: "Cấu hình JSON đầy đủ dữ liệu, màu sắc & thông số để lưu trữ hoặc truyền API." }
+  };
+
+  function selectLang(lang) {
+    state.activeLang = lang;
+    Object.keys(LANG_META).forEach(k => {
+      const btn = document.getElementById(`lang_${k}`);
+      if (btn) btn.classList.toggle("active", k === lang);
+    });
+    renderCodeSnippet();
+  }
+
+  function getConfigJsonObject() {
+    return {
+      title: state.title,
+      subtitle: state.subtitle,
+      xLabel: state.xLabel,
+      yLabel: state.yLabel,
+      mean: state.mean,
+      sd: state.sd,
+      unit: state.unit,
+      lineStyle: state.lineStyle,
+      pointRadius: state.pointRadius,
+      showZones: state.showZones,
+      showValues: state.showValues,
+      westgardHighlight: state.westgardHighlight,
+      colors: { ...state.colors },
+      values: [...state.values]
+    };
+  }
+
+  function genHtmlSnippet() {
+    const cfg = JSON.stringify(getConfigJsonObject(), null, 2);
+    return `<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>${state.title}</title>
+</head>
+<body style="font-family: system-ui, sans-serif; background: #f8fafc; padding: 24px;">
+  <div style="max-width: 960px; margin: 0 auto; background: ${state.colors.bg}; border-radius: 12px; padding: 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.08);">
+    <svg id="ljChart" viewBox="0 0 920 410" style="width:100%; height:auto; display:block;"></svg>
+  </div>
+
+  <script>
+    const config = ${cfg};
+
+    function renderLeveyJennings(svgId, cfg) {
+      const svg = document.getElementById(svgId);
+      const W = 920, H = 410, padL = 115, padR = 40, padT = 76, padB = 58;
+      const plotW = W - padL - padR, plotH = H - padT - padB;
+      const c = cfg.colors;
+      const n = cfg.values.length;
+
+      const xFor = i => padL + (n <= 1 ? plotW / 2 : (i / (n - 1)) * plotW);
+      const yFor = v => {
+        const z = Math.max(-3.5, Math.min(3.5, (v - cfg.mean) / cfg.sd));
+        return padT + ((3.5 - z) / 7) * plotH;
+      };
+
+      let html = \`<rect width="\${W}" height="\${H}" rx="8" fill="\${c.bg}"/>\`;
+      html += \`<text x="\${W/2}" y="28" text-anchor="middle" fill="\${c.text}" font-size="17" font-weight="800">\${cfg.title}</text>\`;
+      html += \`<text x="\${W/2}" y="49" text-anchor="middle" fill="\${c.axis}" font-size="12">\${cfg.subtitle}</text>\`;
+
+      if (cfg.showZones) {
+        const yP35 = yFor(cfg.mean + 3.5*cfg.sd), yP3 = yFor(cfg.mean + 3*cfg.sd), yP2 = yFor(cfg.mean + 2*cfg.sd);
+        const yM2 = yFor(cfg.mean - 2*cfg.sd), yM3 = yFor(cfg.mean - 3*cfg.sd), yM35 = yFor(cfg.mean - 3.5*cfg.sd);
+        html += \`<rect x="\${padL}" y="\${yP35}" width="\${plotW}" height="\${yP3-yP35}" fill="\${c.zoneReject}"/>\`;
+        html += \`<rect x="\${padL}" y="\${yP3}" width="\${plotW}" height="\${yP2-yP3}" fill="\${c.zoneWarn}"/>\`;
+        html += \`<rect x="\${padL}" y="\${yP2}" width="\${plotW}" height="\${yM2-yP2}" fill="\${c.zoneSafe}"/>\`;
+        html += \`<rect x="\${padL}" y="\${yM2}" width="\${plotW}" height="\${yM3-yM2}" fill="\${c.zoneWarn}"/>\`;
+        html += \`<rect x="\${padL}" y="\${yM3}" width="\${plotW}" height="\${yM35-yM3}" fill="\${c.zoneReject}"/>\`;
+      }
+
+      [3, 2, 1, 0, -1, -2, -3].forEach(m => {
+        const val = cfg.mean + m * cfg.sd, y = yFor(val);
+        const stroke = m === 0 ? c.meanLine : (Math.abs(m) === 3 ? c.sd3Line : (Math.abs(m) === 2 ? c.sd2Line : c.sd1Line));
+        const dash = m === 0 ? "" : 'stroke-dasharray="5,4"';
+        html += \`<line x1="\${padL}" y1="\${y}" x2="\${padL+plotW}" y2="\${y}" stroke="\${stroke}" stroke-width="\${m===0?2.2:1.5}" \${dash}/>\`;
+        html += \`<text x="\${padL-8}" y="\${y+4}" text-anchor="end" fill="\${c.text}" font-size="11">\${val.toFixed(2)} (\${m===0?'Mean':(m>0?'+'+m:m)+'SD'})</text>\`;
+      });
+
+      const pts = cfg.values.map((v, i) => ({ x: xFor(i), y: yFor(v), v, z: (v - cfg.mean) / cfg.sd }));
+      if (cfg.lineStyle !== "points") {
+        const d = pts.map((p, i) => \`\${i===0?'M':'L'} \${p.x.toFixed(1)} \${p.y.toFixed(1)}\`).join(" ");
+        const dash = cfg.lineStyle === "dashed" ? 'stroke-dasharray="7,5"' : "";
+        html += \`<path d="\${d}" fill="none" stroke="\${c.seriesLine}" stroke-width="2.5" \${dash}/>\`;
+      }
+
+      pts.forEach((p, i) => {
+        let fill = c.pointOk;
+        if (cfg.westgardHighlight) {
+          if (Math.abs(p.z) > 3) fill = c.pointReject;
+          else if (Math.abs(p.z) > 2) fill = c.pointWarn;
+        }
+        html += \`<circle cx="\${p.x.toFixed(1)}" cy="\${p.y.toFixed(1)}" r="\${cfg.pointRadius}" fill="\${fill}" stroke="\${c.bg}" stroke-width="2"><title>Ngày \${i+1}: \${p.v} \${cfg.unit} (Z=\${p.z.toFixed(2)})</title></circle>\`;
+        html += \`<text x="\${p.x.toFixed(1)}" y="\${padT+plotH+18}" text-anchor="middle" fill="\${c.text}" font-size="11">N\${i+1}</text>\`;
+      });
+
+      html += \`<text x="\${padL+plotW/2}" y="\${H-12}" text-anchor="middle" fill="\${c.text}" font-size="12" font-weight="700">\${cfg.xLabel}</text>\`;
+      svg.innerHTML = html;
+    }
+
+    renderLeveyJennings("ljChart", config);
+  <\/script>
+</body>
+</html>`;
+  }
+
+  function genReactSnippet() {
+    const valsStr = JSON.stringify(state.values);
+    const colsStr = JSON.stringify(state.colors, null, 4);
+    return `import React from "react";
+
+export interface LeveyJenningsColors {
+  bg: string; text: string; grid: string; axis: string;
+  zoneSafe: string; zoneWarn: string; zoneReject: string;
+  meanLine: string; sd1Line: string; sd2Line: string; sd3Line: string;
+  seriesLine: string; pointOk: string; pointWarn: string; pointReject: string;
+}
+
+export interface LeveyJenningsProps {
+  title?: string;
+  subtitle?: string;
+  xLabel?: string;
+  yLabel?: string;
+  mean: number;
+  sd: number;
+  unit?: string;
+  values: number[];
+  lineStyle?: "solid" | "dashed" | "points";
+  pointRadius?: number;
+  showZones?: boolean;
+  colors?: LeveyJenningsColors;
+}
+
+export const LeveyJenningsChart: React.FC<LeveyJenningsProps> = ({
+  title = ${JSON.stringify(state.title)},
+  subtitle = ${JSON.stringify(state.subtitle)},
+  xLabel = ${JSON.stringify(state.xLabel)},
+  yLabel = ${JSON.stringify(state.yLabel)},
+  mean = ${state.mean},
+  sd = ${state.sd},
+  unit = ${JSON.stringify(state.unit)},
+  values = ${valsStr},
+  lineStyle = ${JSON.stringify(state.lineStyle)},
+  pointRadius = ${state.pointRadius},
+  showZones = ${state.showZones},
+  colors = ${colsStr}
+}) => {
+  const W = 920, H = 410, padL = 115, padR = 40, padT = 76, padB = 58;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+  const n = values.length;
+
+  const xFor = (i: number) => padL + (n <= 1 ? plotW / 2 : (i / (n - 1)) * plotW);
+  const yFor = (v: number) => {
+    const z = Math.max(-3.5, Math.min(3.5, (v - mean) / sd));
+    return padT + ((3.5 - z) / 7) * plotH;
+  };
+
+  const pts = values.map((v, i) => ({ x: xFor(i), y: yFor(v), v, z: (v - mean) / sd }));
+  const pathD = pts.map((p, i) => \`\${i === 0 ? "M" : "L"} \${p.x.toFixed(1)} \${p.y.toFixed(1)}\`).join(" ");
+
+  return (
+    <svg viewBox={\`0 0 \${W} \${H}\`} style={{ width: "100%", height: "auto", background: colors.bg, borderRadius: 10 }}>
+      <text x={W / 2} y={28} textAnchor="middle" fill={colors.text} fontSize={17} fontWeight={800}>{title}</text>
+      <text x={W / 2} y={49} textAnchor="middle" fill={colors.axis} fontSize={12}>{subtitle}</text>
+
+      {showZones && (
+        <>
+          <rect x={padL} y={yFor(mean + 3.5 * sd)} width={plotW} height={yFor(mean + 3 * sd) - yFor(mean + 3.5 * sd)} fill={colors.zoneReject} />
+          <rect x={padL} y={yFor(mean + 3 * sd)} width={plotW} height={yFor(mean + 2 * sd) - yFor(mean + 3 * sd)} fill={colors.zoneWarn} />
+          <rect x={padL} y={yFor(mean + 2 * sd)} width={plotW} height={yFor(mean - 2 * sd) - yFor(mean + 2 * sd)} fill={colors.zoneSafe} />
+          <rect x={padL} y={yFor(mean - 2 * sd)} width={plotW} height={yFor(mean - 3 * sd) - yFor(mean - 2 * sd)} fill={colors.zoneWarn} />
+          <rect x={padL} y={yFor(mean - 3 * sd)} width={plotW} height={yFor(mean - 3.5 * sd) - yFor(mean - 3 * sd)} fill={colors.zoneReject} />
+        </>
+      )}
+
+      {[3, 2, 1, 0, -1, -2, -3].map((m) => {
+        const y = yFor(mean + m * sd);
+        const stroke = m === 0 ? colors.meanLine : Math.abs(m) === 3 ? colors.sd3Line : Math.abs(m) === 2 ? colors.sd2Line : colors.sd1Line;
+        return (
+          <g key={m}>
+            <line x1={padL} y1={y} x2={padL + plotW} y2={y} stroke={stroke} strokeWidth={m === 0 ? 2.2 : 1.5} strokeDasharray={m === 0 ? undefined : "5,4"} />
+            <text x={padL - 8} y={y + 4} textAnchor="end" fill={colors.text} fontSize={11}>
+              {(mean + m * sd).toFixed(2)} ({m === 0 ? "Mean" : \`\${m > 0 ? "+" : ""}\${m}SD\`})
+            </text>
+          </g>
+        );
+      })}
+
+      {lineStyle !== "points" && (
+        <path d={pathD} fill="none" stroke={colors.seriesLine} strokeWidth={2.5} strokeDasharray={lineStyle === "dashed" ? "7,5" : undefined} />
+      )}
+
+      {pts.map((p, i) => {
+        const fill = Math.abs(p.z) > 3 ? colors.pointReject : Math.abs(p.z) > 2 ? colors.pointWarn : colors.pointOk;
+        return (
+          <g key={i}>
+            <circle cx={p.x} cy={p.y} r={pointRadius} fill={fill} stroke={colors.bg} strokeWidth={2}>
+              <title>{\`Ngày \${i + 1}: \${p.v} \${unit} (Z = \${p.z.toFixed(2)})\`}</title>
+            </circle>
+            <text x={p.x} y={padT + plotH + 18} textAnchor="middle" fill={colors.text} fontSize={11}>N{i + 1}</text>
+          </g>
+        );
+      })}
+
+      <text x={padL + plotW / 2} y={H - 12} textAnchor="middle" fill={colors.text} fontSize={12} fontWeight={700}>{xLabel}</text>
+    </svg>
+  );
+};
+
+// Cách sử dụng:
+// <LeveyJenningsChart mean={${state.mean}} sd={${state.sd}} values={${valsStr}} />`;
+  }
+
+  function genVueSnippet() {
+    const valsStr = JSON.stringify(state.values);
+    const colsStr = JSON.stringify(state.colors, null, 2);
+    return `<template>
+  <svg :viewBox="\`0 0 \${W} \${H}\`" :style="{ width: '100%', height: 'auto', background: colors.bg, borderRadius: '10px' }">
+    <text :x="W / 2" y="28" text-anchor="middle" :fill="colors.text" font-size="17" font-weight="800">{{ title }}</text>
+    <text :x="W / 2" y="49" text-anchor="middle" :fill="colors.axis" font-size="12">{{ subtitle }}</text>
+
+    <g v-if="showZones">
+      <rect :x="padL" :y="yFor(mean + 3.5*sd)" :width="plotW" :height="yFor(mean + 3*sd) - yFor(mean + 3.5*sd)" :fill="colors.zoneReject" />
+      <rect :x="padL" :y="yFor(mean + 3*sd)" :width="plotW" :height="yFor(mean + 2*sd) - yFor(mean + 3*sd)" :fill="colors.zoneWarn" />
+      <rect :x="padL" :y="yFor(mean + 2*sd)" :width="plotW" :height="yFor(mean - 2*sd) - yFor(mean + 2*sd)" :fill="colors.zoneSafe" />
+      <rect :x="padL" :y="yFor(mean - 2*sd)" :width="plotW" :height="yFor(mean - 3*sd) - yFor(mean - 2*sd)" :fill="colors.zoneWarn" />
+      <rect :x="padL" :y="yFor(mean - 3*sd)" :width="plotW" :height="yFor(mean - 3.5*sd) - yFor(mean - 3*sd)" :fill="colors.zoneReject" />
+    </g>
+
+    <g v-for="m in [3, 2, 1, 0, -1, -2, -3]" :key="m">
+      <line :x1="padL" :y1="yFor(mean + m*sd)" :x2="padL + plotW" :y2="yFor(mean + m*sd)"
+            :stroke="m === 0 ? colors.meanLine : Math.abs(m) === 3 ? colors.sd3Line : Math.abs(m) === 2 ? colors.sd2Line : colors.sd1Line"
+            :stroke-width="m === 0 ? 2.2 : 1.5" :stroke-dasharray="m === 0 ? '' : '5,4'" />
+      <text :x="padL - 8" :y="yFor(mean + m*sd) + 4" text-anchor="end" :fill="colors.text" font-size="11">
+        {{ (mean + m * sd).toFixed(2) }} ({{ m === 0 ? 'Mean' : (m > 0 ? '+' + m : m) + 'SD' }})
+      </text>
+    </g>
+
+    <path v-if="lineStyle !== 'points'" :d="pathD" fill="none" :stroke="colors.seriesLine" stroke-width="2.5"
+          :stroke-dasharray="lineStyle === 'dashed' ? '7,5' : ''" />
+
+    <g v-for="(p, i) in pts" :key="i">
+      <circle :cx="p.x" :cy="p.y" :r="pointRadius" :fill="p.fill" :stroke="colors.bg" stroke-width="2">
+        <title>Ngày {{ i + 1 }}: {{ p.v }} {{ unit }} (Z = {{ p.z.toFixed(2) }})</title>
+      </circle>
+      <text :x="p.x" :y="padT + plotH + 18" text-anchor="middle" :fill="colors.text" font-size="11">N{{ i + 1 }}</text>
+    </g>
+
+    <text :x="padL + plotW / 2" :y="H - 12" text-anchor="middle" :fill="colors.text" font-size="12" font-weight="700">{{ xLabel }}</text>
+  </svg>
+</template>
+
+<script setup lang="ts">
+import { computed } from 'vue';
+
+const W = 920, H = 410, padL = 115, padR = 40, padT = 76, padB = 58;
+const plotW = W - padL - padR;
+const plotH = H - padT - padB;
+
+const title = ${JSON.stringify(state.title)};
+const subtitle = ${JSON.stringify(state.subtitle)};
+const xLabel = ${JSON.stringify(state.xLabel)};
+const unit = ${JSON.stringify(state.unit)};
+const mean = ${state.mean};
+const sd = ${state.sd};
+const lineStyle = ${JSON.stringify(state.lineStyle)};
+const pointRadius = ${state.pointRadius};
+const showZones = ${state.showZones};
+const values = ${valsStr};
+const colors = ${colsStr};
+
+const xFor = (i: number) => padL + (values.length <= 1 ? plotW / 2 : (i / (values.length - 1)) * plotW);
+const yFor = (v: number) => padT + ((3.5 - Math.max(-3.5, Math.min(3.5, (v - mean) / sd))) / 7) * plotH;
+
+const pts = computed(() =>
+  values.map((v, i) => {
+    const z = (v - mean) / sd;
+    const fill = Math.abs(z) > 3 ? colors.pointReject : Math.abs(z) > 2 ? colors.pointWarn : colors.pointOk;
+    return { x: xFor(i), y: yFor(v), v, z, fill };
+  })
+);
+
+const pathD = computed(() =>
+  pts.value.map((p, i) => \`\${i === 0 ? 'M' : 'L'} \${p.x.toFixed(1)} \${p.y.toFixed(1)}\`).join(' ')
+);
+<\/script>`;
+  }
+
+  function genAngularSnippet() {
+    const valsStr = JSON.stringify(state.values);
+    const colsStr = JSON.stringify(state.colors, null, 4);
+    return `import { Component, Input } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'vn-levey-jennings',
+  standalone: true,
+  imports: [CommonModule],
+  template: \`
+    <svg [attr.viewBox]="'0 0 ' + W + ' ' + H" [style.background]="colors.bg" style="width:100%;height:auto;border-radius:10px;">
+      <text [attr.x]="W/2" y="28" text-anchor="middle" [attr.fill]="colors.text" font-size="17" font-weight="800">{{ title }}</text>
+      <text [attr.x]="W/2" y="49" text-anchor="middle" [attr.fill]="colors.axis" font-size="12">{{ subtitle }}</text>
+
+      <g *ngFor="let m of sdLevels">
+        <line [attr.x1]="padL" [attr.y1]="yFor(mean + m*sd)" [attr.x2]="padL+plotW" [attr.y2]="yFor(mean + m*sd)"
+              [attr.stroke]="lineColor(m)" [attr.stroke-width]="m === 0 ? 2.2 : 1.5" [attr.stroke-dasharray]="m === 0 ? null : '5,4'" />
+        <text [attr.x]="padL - 8" [attr.y]="yFor(mean + m*sd) + 4" text-anchor="end" [attr.fill]="colors.text" font-size="11">
+          {{ (mean + m*sd).toFixed(2) }} ({{ m === 0 ? 'Mean' : (m > 0 ? '+' + m : m) + 'SD' }})
+        </text>
+      </g>
+
+      <path *ngIf="lineStyle !== 'points'" [attr.d]="pathD" fill="none" [attr.stroke]="colors.seriesLine" stroke-width="2.5" />
+
+      <g *ngFor="let p of points; let i = index">
+        <circle [attr.cx]="p.x" [attr.cy]="p.y" [attr.r]="pointRadius" [attr.fill]="p.fill" [attr.stroke]="colors.bg" stroke-width="2">
+          <title>Ngày {{ i + 1 }}: {{ p.v }} {{ unit }} (Z = {{ p.z.toFixed(2) }})</title>
+        </circle>
+        <text [attr.x]="p.x" [attr.y]="padT + plotH + 18" text-anchor="middle" [attr.fill]="colors.text" font-size="11">N{{ i + 1 }}</text>
+      </g>
+    </svg>
+  \`
+})
+export class LeveyJenningsComponent {
+  readonly W = 920; readonly H = 410;
+  readonly padL = 115; readonly padR = 40; readonly padT = 76; readonly padB = 58;
+  readonly plotW = this.W - this.padL - this.padR;
+  readonly plotH = this.H - this.padT - this.padB;
+  readonly sdLevels = [3, 2, 1, 0, -1, -2, -3];
+
+  @Input() title = ${JSON.stringify(state.title)};
+  @Input() subtitle = ${JSON.stringify(state.subtitle)};
+  @Input() unit = ${JSON.stringify(state.unit)};
+  @Input() mean = ${state.mean};
+  @Input() sd = ${state.sd};
+  @Input() lineStyle = ${JSON.stringify(state.lineStyle)};
+  @Input() pointRadius = ${state.pointRadius};
+  @Input() values: number[] = ${valsStr};
+  @Input() colors = ${colsStr};
+
+  yFor(v: number): number {
+    const z = Math.max(-3.5, Math.min(3.5, (v - this.mean) / this.sd));
+    return this.padT + ((3.5 - z) / 7) * this.plotH;
+  }
+
+  lineColor(m: number): string {
+    if (m === 0) return this.colors.meanLine;
+    if (Math.abs(m) === 3) return this.colors.sd3Line;
+    if (Math.abs(m) === 2) return this.colors.sd2Line;
+    return this.colors.sd1Line;
+  }
+
+  get points() {
+    const n = this.values.length;
+    return this.values.map((v, i) => {
+      const x = this.padL + (n <= 1 ? this.plotW / 2 : (i / (n - 1)) * this.plotW);
+      const y = this.yFor(v);
+      const z = (v - this.mean) / this.sd;
+      const fill = Math.abs(z) > 3 ? this.colors.pointReject : Math.abs(z) > 2 ? this.colors.pointWarn : this.colors.pointOk;
+      return { x, y, v, z, fill };
+    });
+  }
+
+  get pathD(): string {
+    return this.points.map((p, i) => \`\${i === 0 ? 'M' : 'L'} \${p.x.toFixed(1)} \${p.y.toFixed(1)}\`).join(' ');
+  }
+}`;
+  }
+
+  function genPythonSnippet() {
+    const c = state.colors;
+    const pyVals = `[${state.values.join(", ")}]`;
+    const lsMap = { solid: "-", dashed: "--", smooth: "-", step: "-", points: "None" };
+    const ls = lsMap[state.lineStyle] || "-";
+    const drawStyle = state.lineStyle === "step" ? ", drawstyle='steps-post'" : "";
+
+    return `"""
+Biểu đồ Levey-Jennings tùy biến — Sinh tự động từ VN-Lab-QC Playground
+Cài đặt: pip install matplotlib numpy
+"""
+import numpy as np
+import matplotlib.pyplot as plt
+
+# 1. Cấu hình dữ liệu & thông số chuẩn
+TITLE = ${JSON.stringify(state.title)}
+SUBTITLE = ${JSON.stringify(state.subtitle)}
+X_LABEL = ${JSON.stringify(state.xLabel)}
+Y_LABEL = ${JSON.stringify(state.yLabel)}
+MEAN = ${state.mean}
+SD = ${state.sd}
+VALUES = np.array(${pyVals})
+DAYS = np.arange(1, len(VALUES) + 1)
+
+# 2. Bảng màu tùy chỉnh từ giao diện Demo
+COLORS = {
+    "bg": "${c.bg}",
+    "text": "${c.text}",
+    "grid": "${c.grid}",
+    "zone_safe": "${c.zoneSafe}",
+    "zone_warn": "${c.zoneWarn}",
+    "zone_reject": "${c.zoneReject}",
+    "mean_line": "${c.meanLine}",
+    "sd1_line": "${c.sd1Line}",
+    "sd2_line": "${c.sd2Line}",
+    "sd3_line": "${c.sd3Line}",
+    "series_line": "${c.seriesLine}",
+    "point_ok": "${c.pointOk}",
+    "point_warn": "${c.pointWarn}",
+    "point_reject": "${c.pointReject}",
+}
+
+fig, ax = plt.subplots(figsize=(11, 5.2), dpi=150)
+fig.patch.set_facecolor(COLORS["bg"])
+ax.set_facecolor(COLORS["bg"])
+
+# 3. Tô màu các vùng kiểm soát (±2SD, ±3SD)
+if ${state.showZones ? "True" : "False"}:
+    ax.axhspan(MEAN - 2*SD, MEAN + 2*SD, color=COLORS["zone_safe"], zorder=0)
+    ax.axhspan(MEAN + 2*SD, MEAN + 3*SD, color=COLORS["zone_warn"], zorder=0)
+    ax.axhspan(MEAN - 3*SD, MEAN - 2*SD, color=COLORS["zone_warn"], zorder=0)
+    ax.axhspan(MEAN + 3*SD, MEAN + 3.5*SD, color=COLORS["zone_reject"], zorder=0)
+    ax.axhspan(MEAN - 3.5*SD, MEAN - 3*SD, color=COLORS["zone_reject"], zorder=0)
+
+# 4. Vẽ các đường kiểm chuẩn Mean, ±1SD, ±2SD, ±3SD
+ax.axhline(MEAN, color=COLORS["mean_line"], lw=2.0, zorder=2)
+for mult, col in [(1, COLORS["sd1_line"]), (-1, COLORS["sd1_line"]),
+                  (2, COLORS["sd2_line"]), (-2, COLORS["sd2_line"]),
+                  (3, COLORS["sd3_line"]), (-3, COLORS["sd3_line"])]:
+    ax.axhline(MEAN + mult*SD, color=col, lw=1.4, ls="--", zorder=2)
+
+# 5. Vẽ đường nối và tô màu điểm theo quy tắc Westgard
+if "${ls}" != "None":
+    ax.plot(DAYS, VALUES, color=COLORS["series_line"], lw=2.2, ls="${ls}"${drawStyle}, zorder=3)
+
+z_scores = (VALUES - MEAN) / SD
+pt_colors = [
+    COLORS["point_reject"] if abs(z) > 3 else (COLORS["point_warn"] if abs(z) > 2 else COLORS["point_ok"])
+    for z in z_scores
+]
+ax.scatter(DAYS, VALUES, c=pt_colors, s=${Math.round(state.pointRadius * state.pointRadius * 2.5)}, edgecolors=COLORS["bg"], linewidths=1.5, zorder=4)
+
+# 6. Thiết lập tiêu đề & nhãn trục
+ax.set_title(f"{TITLE}\\n{SUBTITLE}", fontsize=13, fontweight="bold", color=COLORS["text"], pad=12)
+ax.set_xlabel(X_LABEL, fontsize=10.5, fontweight="bold", color=COLORS["text"])
+ax.set_ylabel(Y_LABEL, fontsize=10.5, fontweight="bold", color=COLORS["text"])
+ax.set_ylim(MEAN - 3.5*SD, MEAN + 3.5*SD)
+ax.set_xticks(DAYS)
+ax.set_yticks([MEAN + m*SD for m in [-3, -2, -1, 0, 1, 2, 3]])
+ax.set_yticklabels([f"{MEAN + m*SD:.2f} ({'Mean' if m==0 else f'{m:+d}SD'})" for m in [-3, -2, -1, 0, 1, 2, 3]])
+ax.tick_params(colors=COLORS["text"])
+ax.grid(axis="x", color=COLORS["grid"], lw=0.8)
+
+plt.tight_layout()
+plt.savefig("levey_jennings_chart.png", dpi=300)
+plt.show()`;
+  }
+
+  function genRSnippet() {
+    const c = state.colors;
+    const rVals = `c(${state.values.join(", ")})`;
+    const lineGeom = state.lineStyle === "points"
+      ? "# Chỉ hiển thị điểm đo (Scatter Only)"
+      : state.lineStyle === "step"
+        ? `geom_step(color = "${c.seriesLine}", linewidth = 1.1) +`
+        : `geom_line(color = "${c.seriesLine}", linewidth = 1.1, linetype = "${state.lineStyle === "dashed" ? "dashed" : "solid"}") +`;
+
+    return `# Biểu đồ Levey-Jennings chuẩn hóa bằng R (ggplot2)
+# Cài đặt gói (nếu chưa có): install.packages("ggplot2")
+library(ggplot2)
+
+# 1. Dữ liệu & Thông số đích
+mean_target <- ${state.mean}
+sd_target   <- ${state.sd}
+values      <- ${rVals}
+
+df <- data.frame(
+  day = seq_along(values),
+  val = values,
+  z   = (values - mean_target) / sd_target
+)
+
+df$status <- ifelse(abs(df$z) > 3, "Vi phạm",
+             ifelse(abs(df$z) > 2, "Cảnh báo (1-2s)", "Đạt"))
+
+# 2. Vẽ biểu đồ Levey-Jennings với bảng màu tùy biến
+p <- ggplot(df, aes(x = day, y = val)) +
+  ${state.showZones ? `annotate("rect", xmin = -Inf, xmax = Inf, ymin = mean_target - 2*sd_target, ymax = mean_target + 2*sd_target, fill = "${c.zoneSafe}") +
+  annotate("rect", xmin = -Inf, xmax = Inf, ymin = mean_target + 2*sd_target, ymax = mean_target + 3*sd_target, fill = "${c.zoneWarn}") +
+  annotate("rect", xmin = -Inf, xmax = Inf, ymin = mean_target - 3*sd_target, ymax = mean_target - 2*sd_target, fill = "${c.zoneWarn}") +
+  annotate("rect", xmin = -Inf, xmax = Inf, ymin = mean_target + 3*sd_target, ymax = mean_target + 3.5*sd_target, fill = "${c.zoneReject}") +
+  annotate("rect", xmin = -Inf, xmax = Inf, ymin = mean_target - 3.5*sd_target, ymax = mean_target - 3*sd_target, fill = "${c.zoneReject}") +` : "# Tắt tô nền vùng kiểm soát"}
+  geom_hline(yintercept = mean_target, color = "${c.meanLine}", linewidth = 1.0) +
+  geom_hline(yintercept = mean_target + c(-1, 1) * sd_target, color = "${c.sd1Line}", linetype = "dotted") +
+  geom_hline(yintercept = mean_target + c(-2, 2) * sd_target, color = "${c.sd2Line}", linetype = "dashed") +
+  geom_hline(yintercept = mean_target + c(-3, 3) * sd_target, color = "${c.sd3Line}", linetype = "dashed") +
+  ${lineGeom}
+  geom_point(aes(color = status), size = ${(state.pointRadius * 0.65).toFixed(1)}) +
+  scale_color_manual(values = c(
+    "Đạt" = "${c.pointOk}",
+    "Cảnh báo (1-2s)" = "${c.pointWarn}",
+    "Vi phạm" = "${c.pointReject}"
+  )) +
+  scale_x_continuous(breaks = df$day) +
+  scale_y_continuous(
+    limits = c(mean_target - 3.5*sd_target, mean_target + 3.5*sd_target),
+    breaks = mean_target + (-3:3) * sd_target,
+    labels = sprintf("%.2f (%s)", mean_target + (-3:3)*sd_target, c("-3SD","-2SD","-1SD","Mean","+1SD","+2SD","+3SD"))
+  ) +
+  labs(
+    title = ${JSON.stringify(state.title)},
+    subtitle = ${JSON.stringify(state.subtitle)},
+    x = ${JSON.stringify(state.xLabel)},
+    y = ${JSON.stringify(state.yLabel)},
+    color = "Trạng thái QC"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(
+    plot.background = element_rect(fill = "${c.bg}", color = NA),
+    panel.background = element_rect(fill = "${c.bg}", color = NA),
+    panel.grid.major.x = element_line(color = "${c.grid}"),
+    panel.grid.minor = element_blank(),
+    text = element_text(color = "${c.text}"),
+    axis.text = element_text(color = "${c.text}"),
+    plot.title = element_text(face = "bold", hjust = 0.5),
+    plot.subtitle = element_text(hjust = 0.5),
+    legend.position = "top"
+  )
+
+print(p)
+ggsave("levey_jennings_r.png", plot = p, width = 10, height = 5, dpi = 300)`;
+  }
+
+  function genJsonSnippet() {
+    return JSON.stringify(getConfigJsonObject(), null, 2);
+  }
+
+  function getCurrentCodeText() {
+    switch (state.activeLang) {
+      case "html": return genHtmlSnippet();
+      case "react": return genReactSnippet();
+      case "vue": return genVueSnippet();
+      case "angular": return genAngularSnippet();
+      case "python": return genPythonSnippet();
+      case "r": return genRSnippet();
+      case "json": return genJsonSnippet();
+      default: return genHtmlSnippet();
+    }
+  }
+
+  function renderCodeSnippet() {
+    const code = getCurrentCodeText();
+    const meta = LANG_META[state.activeLang];
+    document.getElementById("codeOutput").textContent = code;
+    document.getElementById("snippetFileInfo").innerHTML = `📄 File: <strong>${meta.file}</strong> — ${meta.desc}`;
+    document.getElementById("snippetLinesInfo").innerText = `${code.split("\n").length} dòng`;
+  }
+
+  async function copyCurrentSnippet() {
+    const code = getCurrentCodeText();
+    try {
+      await navigator.clipboard.writeText(code);
+      showToast(`📋 Đã sao chép mã ${LANG_META[state.activeLang].file}!`);
+    } catch (e) {
+      showToast("⚠️ Không thể tự sao chép, vui lòng bôi đen và nhấn Ctrl+C.");
+    }
+  }
+
+  function downloadCurrentSnippet() {
+    const code = getCurrentCodeText();
+    const meta = LANG_META[state.activeLang];
+    const blob = new Blob([code], { type: "text/plain;charset=utf-8" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = meta.file;
+    a.click();
+    showToast(`⬇️ Đã tải tệp ${meta.file}!`);
+  }
+
+  // =========================================================================
+  // 9. TOAST & MASTER UPDATE
+  // =========================================================================
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById("toastBox");
+    el.innerText = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  function updateAll() {
+    renderChart();
+    renderPointsTable();
+    renderCodeSnippet();
+  }
+
+  // Initialize on load
+  window.addEventListener("DOMContentLoaded", () => {
+    syncInputsFromState();
+    updateAll();
+  });
+</script>
+</body>
+</html>
