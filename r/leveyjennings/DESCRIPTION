@@ -1,0 +1,30 @@
+Package: leveyjennings
+Type: Package
+Title: Levey-Jennings Quality Control Charts and Westgard Rules
+Version: 0.1.0
+Authors@R: person(
+    given = "Phuc Duy",
+    family = "Nguyen",
+    role = c("aut", "cre"),
+    email = "npduylab@gmail.com"
+  )
+Description: Constructs Levey-Jennings statistical quality control charts and
+    evaluates clinical laboratory internal quality control (IQC) runs using
+    Westgard multi-rule algorithms, Six Sigma metrics, and Grubbs' outlier
+    test. Supports customizable zero-dependency base R graphics as well as
+    'ggplot2' visualization across single-level, dual-level clinical chemistry,
+    and tri-level hematology workflows following Levey and Jennings (1950),
+    Westgard et al. (1981), and Grubbs (1969)
+    <doi:10.1080/00401706.1969.10490657>.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Language: en-US
+Imports:
+    graphics,
+    grDevices,
+    stats
+Suggests:
+    ggplot2
+URL: https://github.com/npduylab/leveyjennings, https://npduylab.com/qc/
+BugReports: https://github.com/npduylab/leveyjennings/issues
+NeedsCompilation: no

@@ -1,0 +1,7 @@
+^\.github$
+^\.gitignore$
+^cran-comments\.md$
+^LICENSE\.md$
+^README\.md$
+^leveyjennings\.Rproj$
+^\.Rproj\.user$

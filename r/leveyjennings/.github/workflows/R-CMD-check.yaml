@@ -1,0 +1,68 @@
+name: R-CMD-check
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  R-CMD-check:
+    runs-on: ${{ matrix.config.os }}
+    name: ${{ matrix.config.os }} (${{ matrix.config.r }})
+
+    strategy:
+      fail-fast: false
+      matrix:
+        config:
+          - {os: ubuntu-latest, r: 'release', build_tarball: true}
+          - {os: windows-latest, r: 'release', build_tarball: false}
+          - {os: macos-latest, r: 'release', build_tarball: false}
+
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+      R_KEEP_PKG_SOURCE: yes
+      _R_CHECK_FORCE_SUGGESTS_: false
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: r-lib/actions/setup-pandoc@v2
+
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: ${{ matrix.config.r }}
+          use-public-rspm: true
+
+      - name: Install suggested packages
+        run: install.packages("ggplot2")
+        shell: Rscript {0}
+
+      - name: Build CRAN source tarball
+        run: R CMD build --no-manual .
+        shell: bash
+
+      - name: Check package (--as-cran)
+        run: |
+          tarball=$(ls -1 leveyjennings_*.tar.gz | head -n 1)
+          echo "Checking $tarball"
+          R CMD check --as-cran --no-manual "$tarball"
+          echo "=== 00check.log ==="
+          cat leveyjennings.Rcheck/00check.log
+          if grep -E "Status:.*[1-9]+ (ERROR|WARNING)" leveyjennings.Rcheck/00check.log; then
+            echo "Found ERROR or WARNING in R CMD check!"
+            exit 1
+          fi
+        shell: bash
+
+      - name: Upload CRAN source tarball artifact
+        if: matrix.config.build_tarball
+        uses: actions/upload-artifact@v4
+        with:
+          name: cran-source-tarball
+          path: leveyjennings_*.tar.gz
+          if-no-files-found: error
