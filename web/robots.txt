@@ -1,4 +1,5 @@
 User-agent: *
+Allow: /
 Allow: /qc/
 Allow: /qc/vebieudo/
 Allow: /qc/demo/

@@ -42,8 +42,11 @@ vn-lab-qc/
 │   └── westgard_engine.py
 ├── r/                          # Bộ hàm thống kê R cho phân tích IQC & nghiên cứu khoa học
 │   └── westgard_iqc.R
-├── agent/                      # AI Agent Skill chẩn đoán sự cố nội kiểm & viết biên bản CAPA
-│   └── SKILL.md
+├── agent/                      # Universal AI Agent Skill dựng biểu đồ Levey-Jennings, Six Sigma & CAPA
+│   ├── SKILL.md                # Link chính (1-URL Skill) cho Claude, ChatGPT, Gemini & Coding Agent
+│   ├── README.md               # Hướng dẫn dán link Skill & cài đặt Custom GPT / Project / Gem
+│   ├── references/             # Đặc tả đồ họa SVG/Matplotlib 300 DPI, bảng TEa% CLIA & thư viện CAPA
+│   └── examples/               # Ca kiểm thử chuẩn xác minh độ chính xác 100%
 ├── spec/                       # Đặc tả chuẩn hóa thuật toán Westgard & Ma trận Sigma (JSON)
 │   └── westgard-rules-spec.json
 └── data/                       # Bộ dữ liệu nội kiểm mẫu 30 ngày (Glucose - 2 Levels)
