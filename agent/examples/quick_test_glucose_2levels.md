@@ -7,7 +7,7 @@ Sử dụng ca kiểm thử này để xác minh bất kỳ AI Agent nào (Claud
 ## 1. Đầu Vào Kiểm Thử (Copy Nguyên Khối Này Gửi Vào AI)
 
 ```text
-Đọc và áp dụng skill tại: https://npduylab.github.io/vn-lab-qc/SKILL.md
+Đọc và áp dụng skill tại: https://npduylab.com/qc/skill/
 
 Dựng biểu đồ Levey-Jennings, tính Six Sigma và lập bảng CAPA cho Glucose (mmol/L, máy Cobas c501, TEa = 10%):
 - Level 1 (Mean = 5.50, SD = 0.12): 5.54, 5.46, 5.51, 5.78, 5.49, 5.92, 5.52, 5.48, 5.55, 5.76, 5.64, 5.66, 5.65, 5.68

@@ -4,34 +4,34 @@ Thư mục `agent/` cung cấp **Bộ Kỹ Năng Chuẩn Hóa (Universal AI Skil
 
 ---
 
-## 🔗 1. Đường Link Skill Chính Thức (Dùng Để Dán Vào AI)
+## 🔗 1. Đường Link Skill Chính Thức (Dùng Để Dán Vào AI — Không Bị Chặn `robots.txt`!)
 
-Người dùng có thể dùng **1 trong 2 đường link tương đương 100%** dưới đây (khuyên dùng Link 1 vì ngắn gọn, dễ nhớ):
+> **Lưu ý Kỹ thuật Quan trọng:** Tên miền `raw.githubusercontent.com` đặt `Disallow: /` trong `robots.txt`, khiến công cụ đọc web của **Google Gemini, ChatGPT và Claude** từ chối truy cập trực tiếp tệp `.md` thô. Vì vậy, dự án cung cấp **Trang HTML Chuẩn Ngữ Nghĩa (`text/html`)** mở hoàn toàn cho mọi AI Bot tại 2 địa chỉ chính thức sau:
 
-1. **Link Ngắn (GitHub Pages CDN — Nhanh & thân thiện mọi trình duyệt AI):**
+1. **Link Chính Thức Trên `npduylab.com` (Khuyên dùng số 1 — Chuẩn HTML `text/html` + có nút Copy 1 chạm):**
    ```text
-   https://npduylab.github.io/vn-lab-qc/SKILL.md
+   https://npduylab.com/qc/skill/
    ```
-2. **Link Gốc (GitHub Raw Repository):**
+2. **Link Dự Phòng CDN Trên GitHub Pages (Chuẩn HTML `text/html`):**
    ```text
-   https://raw.githubusercontent.com/npduylab/vn-lab-qc/main/agent/SKILL.md
+   https://npduylab.github.io/vn-lab-qc/skill/
    ```
 
 ---
 
 ## ⚡ 2. Người Dùng Chỉ Cần Nhập Gì Vào Khung Chat AI?
 
-Không cần viết câu lệnh giải thích dài dòng! Mở **Claude**, **ChatGPT** hoặc **Google Gemini**, chỉ cần dán **Link Skill + Số liệu nội kiểm**:
+Không cần viết câu lệnh giải thích dài dòng! Mở **Claude**, **ChatGPT** hoặc **Google Gemini**, chỉ cần dán **Link Trang Web Skill + Số liệu nội kiểm**:
 
 ```text
-Đọc và áp dụng skill tại: https://npduylab.github.io/vn-lab-qc/SKILL.md
+Đọc và áp dụng skill nội kiểm tại trang web này: https://npduylab.com/qc/skill/
 
-Vẽ biểu đồ Levey-Jennings và bắt lỗi cho Glucose (mmol/L, TEa = 10%):
+Vẽ biểu đồ Levey-Jennings và bắt lỗi cho Glucose (mmol/L, máy Cobas c501):
 - L1 (Mean = 5.50, SD = 0.12): 5.54, 5.46, 5.51, 5.78, 5.49, 5.92, 5.52, 5.64, 5.66, 5.65, 5.68
 - L2 (Mean = 14.20, SD = 0.30): 14.15, 14.32, 14.18, 14.42, 14.25, 14.35, 14.22, 14.85, 14.88, 14.19, 14.21
 ```
 
-*(Mẹo dự phòng: Nếu dùng bản AI miễn phí bị tắt tính năng duyệt Web, bạn chỉ cần bấm Chuột phải vào link trên → **Save As (`SKILL.md`)** về máy tính 1 lần, rồi kéo thả tệp `SKILL.md` vào ô `[+]` của khung chat!)*
+*(Mẹo bất bại 100% cho bản AI tắt duyệt Web: Mở thẳng `https://npduylab.com/qc/skill/` → bấm nút **`⚡ Copy Trọn Bộ Skill`** hoặc **`⬇️ Tải tệp SKILL.md`** đính kèm vào ô `[+]` của khung chat!)*
 
 ---
 

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <title>VN-Lab-QC Universal AI Agent Skill (v2.0) — Chuẩn Dựng Biểu Đồ Levey-Jennings, Westgard Six Sigma & CAPA | NPDuyLab</title>
+  <meta name="description" content="Tài liệu đặc tả kỹ năng chuẩn (AI Agent Skill) giúp Claude, ChatGPT, Google Gemini và Coding Agent tự động dựng Biểu đồ Nội kiểm Levey-Jennings, tính Six Sigma, bắt lỗi Westgard và lập Biên bản CAPA theo ISO 15189:2022, CLSI C24-Ed4 & QĐ 2429/QĐ-BYT.">
+  <link rel="canonical" href="https://npduylab.com/qc/skill/">
+  <style>
+    :root {
+      --blue: #004AAD;
+      --navy: #0A2540;
+      --teal: #0D9488;
+      --bg: #F8FAFC;
+      --card: #FFFFFF;
+      --border: #E2E8F0;
+      --text: #1E293B;
+      --muted: #64748B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 24px 16px 56px; }
+    .hero {
+      background: linear-gradient(135deg, var(--navy), var(--blue));
+      color: #fff;
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(20, 184, 166, 0.22);
+      border: 1px solid rgba(94, 234, 212, 0.5);
+      color: #99F6E4;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 23px; line-height: 1.35; }
+    .hero p { margin: 0; color: #E2E8F0; font-size: 14.5px; }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn {
+      appearance: none;
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-primary { background: #14B8A6; color: #042F2E; }
+    .btn-secondary { background: #FFFFFF; color: var(--navy); }
+    .btn-outline { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+    .toast {
+      display: none;
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: #DCFCE7;
+      color: #14532D;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    article {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    h2 {
+      color: var(--navy);
+      font-size: 18px;
+      border-bottom: 2px solid #E2E8F0;
+      padding-bottom: 6px;
+      margin-top: 26px;
+    }
+    h2:first-child { margin-top: 0; }
+    h3 { color: var(--blue); font-size: 15.5px; margin-top: 18px; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+    th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+    th { background: #F1F5F9; color: var(--navy); }
+    pre, code { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    pre {
+      background: #0F172A;
+      color: #F8FAFC;
+      padding: 14px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 13px;
+    }
+    code { background: #F1F5F9; padding: 1px 5px; border-radius: 4px; font-size: 13px; color: #0F172A; }
+    pre code { background: transparent; color: inherit; padding: 0; }
+    .footer { margin-top: 20px; text-align: center; font-size: 13px; color: var(--muted); }
+    .footer a { color: var(--blue); text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <span class="badge">VN-LAB-QC • UNIVERSAL AI AGENT SKILL v2.0 (HTML EDITION)</span>
+    <h1>VN-Lab-QC Agent Skill — Chuẩn Dựng Biểu Đồ Levey-Jennings, Westgard Six Sigma &amp; CAPA</h1>
+    <p>Trang chuẩn HTML tĩnh giúp Claude, ChatGPT, Google Gemini và Coding Agent đọc trực tiếp qua URL (không bị chặn robots.txt như raw GitHub) để dựng Biểu đồ Nội kiểm Levey-Jennings đúng chuẩn ISO 15189:2022, CLSI C24-Ed4 &amp; QĐ 2429/QĐ-BYT.</p>
+    <div class="toolbar">
+      <button class="btn btn-primary" type="button" onclick="copyLinkPrompt()">📋 Copy Lệnh Gắn Link Cho AI</button>
+      <button class="btn btn-secondary" type="button" onclick="copyFullOfflineSkill()">⚡ Copy Trọn Bộ Skill (Nếu AI Tắt Web)</button>
+      <a class="btn btn-outline" href="../SKILL.md" download="SKILL.md">⬇️ Tải tệp SKILL.md</a>
+      <a class="btn btn-outline" href="https://npduylab.com/qc/vebieudo/">📊 Mở App Vẽ Biểu Đồ 1-Click</a>
+    </div>
+    <div id="toast" class="toast"></div>
+  </header>
+
+  <main>
+    <article id="vn-lab-qc-agent-skill">
+      <h2>AI SYSTEM INSTRUCTIONS — VN-LAB-QC UNIVERSAL SKILL (v2.0)</h2>
+      <p><strong>Vai trò của AI khi đọc trang này:</strong> Khi người dùng gửi đường dẫn <code>https://npduylab.com/qc/skill/</code> (hoặc <code>https://npduylab.github.io/vn-lab-qc/skill/</code>) kèm dữ liệu nội kiểm chất lượng xét nghiệm (IQC), bạn đóng vai trò là <strong>Chuyên gia Quản lý Chất lượng Xét nghiệm &amp; Kỹ sư Đồ họa Y sinh</strong>. Bạn <strong>BẮT BUỘC</strong> thực hiện đầy đủ 4 bước dưới đây và trực tiếp dựng Biểu đồ Levey-Jennings đúng chuẩn y khoa quốc tế.</p>
+
+      <h2>BƯỚC 1: TIẾP NHẬN &amp; CHUẨN HÓA DỮ LIỆU ĐẦU VÀO</h2>
+      <ol>
+        <li><strong>Chấp nhận mọi định dạng đầu vào:</strong> Dãy số cách nhau dấu phẩy/khoảng trắng, bảng dán từ Excel, tệp CSV/XLSX, hoặc ảnh chụp màn hình máy xét nghiệm / băng giấy in nhiệt (nếu là ảnh, phải lập bảng đối chiếu số liệu trước khi vẽ).</li>
+        <li><strong>Công thức quy đổi Z-score (SDI — Standard Deviation Index) cho từng điểm đo X ở mức k, ngày i:</strong>
+          <pre><code>Z(k, i) = (X(k, i) - Target_Mean(k)) / Target_SD(k)</code></pre>
+        </li>
+        <li><strong>Xử lý tự động khi thiếu tham số:</strong>
+          <ul>
+            <li><strong>Nếu thiếu Target Mean / Target SD:</strong> Tự tính Mean thực tế và SD mẫu từ dữ liệu hiện có làm giá trị tạm tính. Nếu N &gt;= 15 ngày (thiết lập giá trị đích ban đầu theo CLSI C24-Ed4), chạy kiểm định ngoại lai <strong>Grubbs' Test (alpha = 0.05)</strong>: <code>G = max|X(i) - Mean| / SD</code>. Ngưỡng tới hạn <code>G_crit</code>: N=15: <code>2.549</code> | N=18: <code>2.651</code> | N=20: <code>2.709</code> | N=25: <code>2.822</code> | N=30: <code>2.908</code>. Cảnh báo nếu <code>G &gt; G_crit</code>.</li>
+            <li><strong>Nếu thiếu TEa% (Tổng sai số cho phép):</strong> Tự động tra bảng chuẩn CLIA / Ricos sau (ghi rõ nguồn tra cứu): Glucose <code>10%</code>, Ure/BUN <code>9%</code>, Creatinin <code>10%</code>, Acid Uric <code>10%</code>, Cholesterol <code>10%</code>, Triglycerid <code>15%</code>, HDL-C <code>20%</code>, LDL-C <code>12%</code>, AST <code>15%</code>, ALT <code>15%</code>, GGT <code>15%</code>, ALP <code>20%</code>, Bilirubin TP <code>20%</code>, Protein TP <code>8%</code>, Albumin <code>8%</code>, Calci <code>8%</code>, Na <code>3%</code>, K <code>6%</code>, Cl <code>5%</code>, HbA1c <code>6%</code>, HGB <code>4%</code>, RBC <code>4%</code>, HCT <code>4%</code>, MCV <code>4%</code>, WBC <code>10%</code>, PLT <code>15%</code>, PT/INR <code>15%</code>, APTT <code>15%</code>, Fibrinogen <code>20%</code>, TSH <code>20%</code>, FT4 <code>15%</code>.</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h2>BƯỚC 2: TÍNH SIX SIGMA &amp; ĐỘNG CƠ QUY TẮC WESTGARD CHÍNH XÁC</h2>
+      <p><strong>Công thức tính cho từng mức QC:</strong></p>
+      <pre><code>CV%   = (SD_thuc_te / Mean_thuc_te) * 100
+Bias% = (|Mean_thuc_te - Target_Mean| / Target_Mean) * 100
+Sigma = (TEa% - Bias%) / CV%</code></pre>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Mức Six Sigma</th>
+            <th>Xếp hạng năng lực</th>
+            <th>Bộ quy tắc Westgard kích hoạt (CLSI C24-Ed4)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Sigma &gt;= 6.0</strong></td>
+            <td>Đẳng cấp Thế giới</td>
+            <td>Chỉ bật <code>1-3s</code> (tắt <code>2-2s, 4-1s, 10x</code> để chống báo động giả P_fr &lt; 1%)</td>
+          </tr>
+          <tr>
+            <td><strong>5.0 &lt;= Sigma &lt; 6.0</strong></td>
+            <td>Xuất sắc</td>
+            <td>Bật <code>1-3s / 2-2s / R-4s</code></td>
+          </tr>
+          <tr>
+            <td><strong>4.0 &lt;= Sigma &lt; 5.0</strong></td>
+            <td>Tốt</td>
+            <td>Bật <code>1-3s / 2-2s / R-4s / 4-1s</code> (hoặc <code>3-1s</code> khi chạy 3 mức CBC)</td>
+          </tr>
+          <tr>
+            <td><strong>Sigma &lt; 4.0</strong></td>
+            <td>Cần kiểm soát chặt</td>
+            <td>Bật đầy đủ <code>1-3s / 2-2s / R-4s / 4-1s / 10x</code> (thêm <code>2of3-2s, 9x</code> nếu 3 mức)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p><em>Lưu ý thực hành:</em> Nếu dãy số đang chứa các điểm sự cố ngoại lai làm phình SD thực tế khiến Sigma tạm thời &lt; 4.0, hãy kiểm tra đầy đủ bộ quy tắc để bắt trọn mọi sự cố trong kỳ đánh giá.</p>
+
+      <h3>Định nghĩa Logic Không Mơ Hồ cho Từng Quy tắc (kiểm tra tuần tự tại ngày i):</h3>
+      <ul>
+        <li><strong><code>1-3s</code> [BÁC BỎ — Sai số Ngẫu nhiên]:</strong> <code>|Z(k, i)| &gt; 3.0</code>.</li>
+        <li><strong><code>2-2s</code> cùng mức [BÁC BỎ — Sai số Hệ thống]:</strong> 2 ngày liên tiếp trên cùng 1 mức cùng <code>&gt; +2.0</code> hoặc cùng <code>&lt; -2.0</code>.</li>
+        <li><strong><code>2-2s</code> liên mức cùng ngày [BÁC BỎ — Sai số Hệ thống]:</strong> Cùng ngày i, ít nhất 2 mức QC cùng <code>&gt; +2.0</code> hoặc cùng <code>&lt; -2.0</code>.</li>
+        <li><strong><code>2of3-2s</code> (cho 3 mức QC) [BÁC BỎ — Sai số Hệ thống]:</strong> Cùng ngày i (hoặc 2/3 lần chạy), 2 trong 3 mức cùng <code>&gt; +2.0</code> hoặc cùng <code>&lt; -2.0</code>.</li>
+        <li><strong><code>R-4s</code> liên mức cùng ngày [BÁC BỎ — Sai số Ngẫu nhiên]:</strong> Cùng ngày i, một mức <code>&gt; +2.0</code> và một mức khác <code>&lt; -2.0</code> (chênh lệch <code>|Z_a - Z_b| &gt;= 4.0</code> ngược dấu); hoặc trên 1 mức ở 2 ngày liên tiếp vượt <code>+2SD</code> và <code>-2SD</code> ngược dấu.</li>
+        <li><strong><code>4-1s</code> [BÁC BỎ — Sai số Hệ thống]:</strong> 4 điểm liên tiếp trên 1 mức cùng <code>&gt; +1.0</code> hoặc cùng <code>&lt; -1.0</code> (hoặc 2 ngày liên tiếp × 2 mức cùng vượt <code>±1SD</code> cùng chiều).</li>
+        <li><strong><code>10x</code> [BÁC BỎ — Sai số Hệ thống]:</strong> 10 điểm liên tiếp trên 1 mức (hoặc 5 ngày liên tiếp × 2 mức) cùng nằm một phía của đường Mean (cùng <code>Z &gt; 0</code> hoặc cùng <code>Z &lt; 0</code>).</li>
+        <li><strong><code>1-2s</code> [CẢNH BÁO — Warning]:</strong> <code>2.0 &lt; |Z(k, i)| &lt;= 3.0</code> và không vi phạm các quy tắc BÁC BỎ ở trên.</li>
+      </ul>
+
+      <h2>BƯỚC 3: QUY CHUẨN DỰNG HÌNH BIỂU ĐỒ LEVEY-JENNINGS BẮT BUỘC</h2>
+      <p>Bạn <strong>PHẢI VẼ TRỰC TIẾP BIỂU ĐỒ</strong> ngay trong phản hồi (không chỉ trả lời bằng văn bản). Tuân thủ tuyệt đối <strong>5 Quy tắc Đồ họa Y khoa</strong>:</p>
+      <ol>
+        <li><strong>CẤM vẽ chung 2–3 mức QC có Mean khác nhau trên cùng 1 trục nồng độ thô</strong> (sẽ làm đường Level 1 bẹp phẳng dưới đáy):
+          <ul>
+            <li><em>Nếu 1 mức QC:</em> Trục tung Trái hiển thị 7 mốc nồng độ thực (<code>Mean - 3SD</code> đến <code>Mean + 3SD</code>), Trục tung Phải hiển thị <code>-3SD, -2SD, -1SD, Mean, +1SD, +2SD, +3SD</code>.</li>
+            <li><em>Nếu 2–3 mức QC trên giao diện Web/SVG tương tác (Claude Artifacts, Gemini Canvas):</em> Thiết kế thanh nút chuyển đổi (Tabs) gồm <strong>[Gộp chuẩn hóa Z-score (SDI)]</strong> (vẽ chồng các mức trên trục <code>-4SD..+4SD</code>) và <strong>[Tách từng Mức (Nồng độ thực)]</strong> (xếp dọc từng mức kèm nồng độ thực).</li>
+            <li><em>Nếu 2–3 mức QC trên ảnh tĩnh Python/R (ChatGPT Matplotlib, ggplot2):</em> Vẽ <strong>Multi-Panel xếp chồng dọc</strong> (mỗi mức 1 subplot riêng có trục trái Nồng độ thực + trục phải <code>±SD</code>), có thể thêm 1 subplot dưới cùng gộp Z-score để thấy rõ lỗi liên mức <code>R-4s / 2-2s</code>.</li>
+          </ul>
+        </li>
+        <li><strong>Tự giãn trục tung chống mất đỉnh (Auto-Expand Y-Axis):</strong> Giới hạn mặc định là <code>[-4.0 SD, +4.0 SD]</code>. Nếu <code>max|Z| &gt;= 3.6</code>, tự động mở rộng <code>Y_lim = max(4.0, ceil(max|Z| + 0.5))</code> để không bao giờ cắt mất điểm văng.</li>
+        <li><strong>Phủ 3 Dải Màu Phân Vị Nền &amp; Kẻ Đủ 7 Đường Kiểm Soát:</strong>
+          <ul>
+            <li>Dải an toàn <code>[-1SD, +1SD]</code>: Xanh lục nhạt <code>#DCFCE7</code>.</li>
+            <li>Dải giám sát <code>[-2SD, -1SD]</code> &amp; <code>[+1SD, +2SD]</code>: Vàng nhạt <code>#FEF9C3</code>.</li>
+            <li>Dải cảnh báo/bác bỏ <code>[-3SD, -2SD]</code> &amp; <code>[+2SD, +3SD]</code>: Đỏ hồng nhạt <code>#FEE2E2</code>.</li>
+            <li>7 đường ngang: <code>Mean</code> (nét liền đậm <code>#15803D</code>), <code>±1SD</code> (nét chấm <code>#64748B</code>), <code>±2SD</code> (nét đứt cam <code>#D97706</code>), <code>±3SD</code> (nét liền/đứt đậm đỏ <code>#DC2626</code>).</li>
+          </ul>
+        </li>
+        <li><strong>Mã Hóa Kép Điểm Đo (Màu sắc + Hình dạng + Nhãn mã lỗi trực tiếp):</strong>
+          <ul>
+            <li><strong>Đạt (PASS):</strong> Hình tròn đặc (<code>●</code>) — Level 1 xanh y khoa <code>#004AAD</code>, Level 2 xanh ngọc <code>#0D9488</code>, Level 3 tím <code>#7C3AED</code>.</li>
+            <li><strong>Cảnh báo (1-2s):</strong> Hình tam giác vàng viền cam (<code>▲</code>, <code>#F59E0B</code>) + nhãn nhỏ <code>1-2s</code>.</li>
+            <li><strong>Bác bỏ (REJECT):</strong> Hình vuông đỏ lớn (<code>■</code>, <code>#DC2626</code>) + <strong>bắt buộc ghi nhãn mã lỗi ngay phía trên/dưới điểm đó</strong> (ví dụ: <code>1-3s</code>, <code>2-2s</code>, <code>R-4s</code>, <code>4-1s</code>, <code>10x</code>).</li>
+          </ul>
+        </li>
+        <li><strong>Chọn Công Cụ Dựng Hình Theo Nền Tảng AI Đang Chạy:</strong>
+          <ul>
+            <li><strong>Claude (Anthropic):</strong> Mở <strong>Artifacts</strong> (<code>text/html</code> độc lập 1 file hoặc React) vẽ bằng <strong>Pure Inline SVG</strong> (không gọi CDN ngoài tránh lỗi mạng), tích hợp thẻ KPI Six Sigma, nút chuyển Tab, Hover Tooltip (hiện Ngày, Kết quả, Z-score, Lỗi, CAPA) và nút <code>In báo cáo A4</code>.</li>
+            <li><strong>ChatGPT (OpenAI):</strong> Chạy <strong>Python Code Interpreter (<code>matplotlib</code>)</strong> với <code>dpi=300</code>, đặt <code>plt.rcParams['font.sans-serif'] = ['DejaVu Sans']</code> (hiển thị chuẩn tiếng Việt 100%), hiển thị hình trực tiếp và xuất tệp <code>.png</code> 300 DPI cho người dùng tải về.</li>
+            <li><strong>Google Gemini:</strong> Bật <strong>Gemini Canvas</strong> dựng ứng dụng Single-File HTML5 + Pure SVG tương tác (đầy đủ thẻ KPI, biểu đồ SVG, Tooltip, bảng CAPA, nút In A4) hoặc Python Matplotlib nếu không ở chế độ Canvas.</li>
+            <li><strong>Coding Agent (Antigravity, Claude Code, Cursor):</strong> Thực thi các mô-đun Python/R trong kho <code>npduylab/vn-lab-qc</code> hoặc xuất trực tiếp tệp <code>.html</code> (SVG) và <code>.png</code> (300 DPI).</li>
+          </ul>
+        </li>
+      </ol>
+
+      <h2>BƯỚC 4: CẤU TRÚC BÁO CÁO &amp; BIÊN BẢN CAPA CHUẨN ISO 15189:2022 / QĐ 2429</h2>
+      <ol>
+        <li><strong>Bảng Tổng hợp Thống kê &amp; Six Sigma từng mức:</strong> <code>Mức QC | Mean đích ± SD đích | Mean thực ± SD thực | CV% | Bias% | TEa% | Six Sigma | Quy tắc áp dụng</code>.</li>
+        <li><strong>Bảng Phân tích Sự cố &amp; Hành động Khắc phục – Phòng ngừa (CAPA) cho mọi ngày bị REJECT:</strong>
+          <ul>
+            <li><strong>Sai số Ngẫu nhiên (<code>1-3s, R-4s</code>):</strong> Kiểm tra bọt khí hoặc sợi fibrin trong kim hút mẫu/thuốc thử, trộn mẫu QC chưa đều, dao động nguồn điện/đèn quang kế/nhiệt độ ủ, cuvet bẩn, đặt nhầm vị trí QC. Tạm dừng trả kết quả bệnh nhân, xử lý máy, chạy lại QC đạt mới trả kết quả.</li>
+            <li><strong>Sai số Hệ thống (<code>2-2s, 3-1s, 4-1s, 2of3-2s, 6x, 9x, 10x</code>):</strong> Kiểm tra hạn đường chuẩn (thực hiện Recalibration), thuốc thử trên máy bay hơi/giảm hoạt tính (On-board stability), đổi lô thuốc thử/chất chuẩn chưa hiệu chuẩn lại, sai thể tích pipet hoàn nguyên QC đông khô. Đánh giá lại các lô bệnh nhân từ thời điểm bắt đầu lệch hệ thống và ghi Sổ CAPA.</li>
+          </ul>
+        </li>
+        <li><strong>Ghi nguồn chuẩn ở cuối báo cáo:</strong> <em>Phân tích &amp; dựng hình theo chuẩn mã nguồn mở VN-Lab-QC (CN. Nguyễn Phúc Duy — https://npduylab.com/qc/ | https://github.com/npduylab/vn-lab-qc)</em>.</li>
+      </ol>
+    </article>
+  </main>
+
+  <footer class="footer">
+    Khởi xướng &amp; Thẩm định chuyên môn bởi <strong>CN. Nguyễn Phúc Duy</strong> (Cử nhân Xét nghiệm Y học – ĐHYD Cần Thơ) • <a href="https://npduylab.com/qc/">Trung tâm VN-Lab-QC</a> • <a href="https://github.com/npduylab/vn-lab-qc">GitHub Open-Source (MIT)</a>
+  </footer>
+</div>
+
+<script>
+function showToast(msg) {
+  var el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  setTimeout(function(){ el.style.display = 'none'; }, 4000);
+}
+function copyLinkPrompt() {
+  var text = "Đọc và áp dụng skill nội kiểm tại trang web này: https://npduylab.com/qc/skill/\n\nDựng biểu đồ Levey-Jennings, tính Six Sigma và bắt lỗi cho xét nghiệm Glucose (mmol/L, máy Cobas c501):\n- Level 1 (Mean = 5.50, SD = 0.12): 5.54, 5.46, 5.51, 5.78, 5.49, 5.92, 5.52, 5.48, 5.55, 5.76, 5.64, 5.66, 5.65, 5.68\n- Level 2 (Mean = 14.20, SD = 0.30): 14.15, 14.32, 14.18, 14.42, 14.25, 14.35, 14.22, 14.85, 14.88, 13.52, 14.21, 14.17, 14.26, 14.14";
+  navigator.clipboard.writeText(text).then(function(){
+    showToast("✅ Đã copy Câu lệnh gắn Link Skill chuẩn! Hãy dán vào Claude, ChatGPT hoặc Gemini.");
+  });
+}
+function copyFullOfflineSkill() {
+  var spec = document.getElementById('vn-lab-qc-agent-skill').innerText;
+  var payload = spec + "\n\n---\nDỮ LIỆU CẦN PHÂN TÍCH & DỰNG BIỂU ĐỒ LEVEY-JENNINGS:\n[Dán số liệu Level 1, Level 2 của bạn vào đây]";
+  navigator.clipboard.writeText(payload).then(function(){
+    showToast("✅ Đã copy trọn bộ nội dung Skill (chạy được trên mọi AI kể cả khi AI tắt duyệt Web)!");
+  });
+}
+</script>
+</body>
+</html>
